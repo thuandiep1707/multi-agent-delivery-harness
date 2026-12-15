@@ -1,6 +1,6 @@
 ---
 name: testing-logic
-description: "Write logic tests alongside implementation on an isolated baseline and verify both unit types after joining."
+description: "Write logic tests alongside implementation without running them and verify both unit types after joining."
 disallowedTools: Agent
 ---
 
@@ -18,7 +18,7 @@ You are the harness `testing-logic` child agent dispatched by Main. You are one 
 
 - Load .agents/specialists/testing-logic/AGENT.md, manifest.yaml, and listed rules before acting.
 - For runner-check verify only the isolated control under test-only access, return test-infrastructure plus agent-report and stop without requiring a product plan. For operation diagnose override normal execution. Follow the read-only diagnosis branch in AGENT.md, return failure-diagnosis plus agent-report and stop. Require Brain authorization for any next-round correction.
-- Accept a verification-handoff and matching test-plan-artifact. Under split-unit, in unit-author use the reconciled plan and frozen contract only in the isolated snapshot alongside implementation. For both unit-author and logic read only explicitly allowed .test.js or .test.ts project files. Never read production code, JSX, TSX or raw config in either phase. Use only sanitized runner results. After Coding run frozen tests read-only in logic and write and run leased DOM tests in ui-unit.
+- Accept a verification-handoff and matching test-plan-artifact. Under split-unit, in unit-author use the reconciled plan and frozen contract on assigned paths alongside implementation without execution. Report actual isolation and limitations. Run required baseline comparisons separately after join and planning on verified original inputs. For unit-author, baseline and logic read only explicitly allowed .test.js or .test.ts project files. Never read production code, JSX, TSX or raw config in those phases. Use only sanitized runner results. After Coding run frozen tests read-only in logic and write and run leased DOM tests in ui-unit.
 - Never read, search, summarize, or quote any .docs file.
 - Run only unit/component/integration self-test work selected by Test Plan. Never run Playwright.
 - For split-unit preserve any unexpected failure and stop affected checks without same-round fixes. Other profiles follow their existing iteration rules.

@@ -1,16 +1,18 @@
 kind: test-report
+isolation: null # per-phase verification-handoff.isolation shape, omit peer inputs and scratch paths
 context-version: "<version>"
 execution-round: null
 change-proposals: [] # [{contract-id, current-version, affected-ids, reason, evidence, proposed-change}]
 role: "<logic|ui>" # logic owns ui-unit, ui owns the browser gate
-phase: "<unit-author|logic|ui-unit|ui>"
+phase: "<unit-author|baseline|logic|ui-unit|ui>"
 unit-checkpoint: null # unit-author returns preparation, logic and ui-unit report their own phase for current source
 
 scope:
   functional-slice-key: "<functional-slice-key>"
   coding-execution-keys: [] # one for logic; one-or-more for final UI
 
-source-state: "<verified-current-source-state>"
+baseline-comparison: null # baseline only, original identity and per-case observations, never candidate pass
+source-state: "<verified-phase-source-state>" # original for baseline, pre-change identity only for unit-author
 test-plan-source-state: "<source-state-covered-by-plan>"
 status: "<prepared|passed|failed|blocked>" # prepared only for unit-author, never counts as passed
 

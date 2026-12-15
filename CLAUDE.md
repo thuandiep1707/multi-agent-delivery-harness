@@ -51,7 +51,7 @@ Resolve provider support before dispatch. Use the Haiku alias only when its reso
 | `document` | `opus` | `high` |
 | `manual` | `sonnet` | `high` |
 | `design` | `sonnet` | `medium` |
-| `testing-routine` | `sonnet` | `low` |
+| `testing-routine` (including conditional baseline comparison) | `sonnet` | `low` |
 | `testing-author` / `testing-correction` | `sonnet` | `medium` |
 | `testing-diagnosis` | `sonnet` | `high` |
 | Coding diagnosis | `sonnet` | `medium` minimum, retain `high` for complex |

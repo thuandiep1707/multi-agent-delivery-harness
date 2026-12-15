@@ -141,7 +141,7 @@ Classify each assertion by what it needs to observe. A single Coding key can inc
 
 | Unit type | Example | When Testing Logic writes it |
 | --- | --- | --- |
-| `logic-function` | Compute a discount, validate input, transform data or update state without rendering | Alongside implementation on an isolated baseline after freezing independent cases and the callable interface |
+| `logic-function` | Compute a discount, validate input, transform data or update state without rendering | Alongside implementation without execution after freezing independent cases and the callable interface |
 | `ui-unit` | Render a component, click a control and check its accessible name, disabled state or displayed result | After Coding, using the component and DOM with the project unit runner |
 
 A form that calculates a price and displays it needs separate calculation and rendering cases. Do not defer logic because it lives in a component file. A pure styling change without an observable DOM assertion may require browser verification alone. Testing UI still owns real-browser end-to-end verification at slice end. The `ui` route denotes that browser gate.
@@ -154,9 +154,9 @@ Use the structured scope gate in the parallel delivery rule. For proven presenta
 
 1. **Design and plan together (full path).** Dispatch one read-only Coding `contract` phase alongside independent Test Plan `unit-plan`. Coding owns callable interfaces. Test Plan owns scenarios and expected outcomes.
 2. **Reconcile and freeze (full path).** Test Plan maps cases to the contract in `reconcile` or confirms unchanged no-logic decision reuse. Require complete compatibility for the entire Coding key. Any gap stops both branches before writes. Brain determines correction direction through targeted revalidation. Main routes draft changes to Coding contract phase and requires full reconciliation again. Freeze compatible artifacts and bindings before production writes.
-3. **Implement and author together (full path).** Continue the finished Coding contract child by default for a separate `implement` turn under the compatibility rules alongside Testing Logic `unit-author` on an isolated baseline for new logic tests. Freeze tests and reconcile the two results before accepting implementation. Exemptions apply only to logic.
+3. **Implement and author together (full path).** Continue the finished Coding contract child by default for a separate `implement` turn under the compatibility rules alongside Testing Logic `unit-author` for new logic tests without execution. Follow project convention for direct writes or use private test-only staging when absent. Report actual isolation and limitations. Freeze tests and reconcile the two results before accepting implementation. Exemptions apply only to logic.
 4. **Plan after Coding.** Each accepted implementation result triggers exactly one post-change Test Plan (`plan`, normal runtime routing) using listed docs, actual diff, implementation report and checkpoint. Preserve frozen logic cases. Define UI unit targets from approved outcomes and the rendered interface. Use the implementation only to locate and exercise elements. Plan the separate browser targets. Require `both` when either unit type applies and `ui` only when neither applies, with reasons. Missing required DOM tooling blocks verification, never turns it into a browser-only pass.
-5. **Verify both unit types.** Dispatch selected Testing Logic phases concurrently when isolated as described in the parallel delivery rule. Run the prepared logic cases read-only (`logic`) against the accepted result. For DOM targets, dispatch `ui-unit` after Coding to author and run component tests under an exact, separate test-only lease. Exclude frozen tests, fixtures, helpers, configuration and production files. Validate the test diff, protected hashes and per-case evidence. Require a valid pass for every selected case, with reruns for changed or uncertain inputs and explicit proof of equivalence for any reused result. No skip, empty run, changed expectation or stale pass satisfies either phase.
+5. **Verify both unit types.** Dispatch selected Testing Logic phases concurrently when isolated as described in the parallel delivery rule. Resolve required baseline comparisons separately under the parallel delivery rule. Run the prepared logic cases read-only (`logic`) against the accepted result. For DOM targets, dispatch `ui-unit` after Coding to author and run component tests under an exact, separate test-only lease. Exclude frozen tests, fixtures, helpers, configuration and production files. Validate the test diff, protected hashes and per-case evidence. Require a valid pass for every selected case, with reruns for changed or uncertain inputs and explicit proof of equivalence for any reused result. No skip, empty run, changed expectation or stale pass satisfies either phase.
 6. **Complete and verify in the browser.** Persist the Coding result only after every required unit phase passes. Include separate evidence or reasons for each unit type and pending browser targets with owners. Aggregate browser targets into one real-browser gate per functional slice. Preserve the visual-gap gate, browser economy, explicit user waivers and Brain acceptance boundary. Generic checks cannot replace any required phase.
 
 Post-change dispatch under `split-unit` always retains pending browser targets. Validate this mapping before dispatch.
@@ -352,7 +352,7 @@ Internal execution must use Codex native subagent/multi-agent delegation from Ma
 - A transport error/timeout is not proof that a native spawn had no side effect.
 - Retry a delegation up to **5 total attempts** only when the prior attempt is confirmed side-effect-free.
 - Permit at most one active durable-work child for the same `execution-unit + context-version + role` dispatch identity.
-- For split-unit delivery, count author and runner limits per execution round. Reuse the independent unit-plan across draft corrections, allow one binding-only reconcile and at most one unit-author per owner and contract revision. Allow one post-change Test Plan and at most one Testing Logic child per selected phase (`logic`, `ui-unit`) per accepted Coding result, and one Testing UI child per slice gate. Apply side-effect-safe retry rules to each phase separately.
+- For split-unit delivery, count author and runner limits per execution round. Reuse the independent unit-plan across draft corrections, allow one binding-only reconcile and at most one unit-author per owner and contract revision. Allow one post-change Test Plan and at most one Testing Logic child per selected phase (`logic`, `ui-unit`, conditional `baseline`) per accepted Coding result, and one Testing UI child per slice gate. Apply side-effect-safe retry rules to each phase separately.
 - If absence cannot be proven after an ambiguous spawn result, block rather than blind-spawn a duplicate.
 - A failed spawn is not authorization for Main to execute the delegated child role itself.
 
@@ -640,7 +640,7 @@ Main explicitly selects model and effort on every dispatch. Use operation before
 | `testing-diagnosis` | `gpt-6-luna` | high | operation diagnose, always fresh |
 | `testing-correction` | `gpt-6-luna` | medium | Brain-approved test replacement lease, unit-author or ui-unit |
 | `testing-author` | `gpt-6-luna` | medium | unit-author or ui-unit |
-| `testing-routine` | `gpt-6-luna` | low | runner-check or read-only logic execution |
+| `testing-routine` | `gpt-6-luna` | low | runner-check, conditional baseline or read-only logic execution |
 
 Testing UI and Brain retain their configured high effort. Never infer a model ID from a version number. Use the Claude adapter table for Claude Code.
 

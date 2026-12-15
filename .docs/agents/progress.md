@@ -57,7 +57,7 @@ NEW/REPLAN
 -> Main routes dependency-ready durable execution units
 -> Design when required
 -> freeze direct-ui scope when proven, otherwise run parallel contract design and unit-plan then reconcile and freeze
--> Coding alongside isolated logic test authoring when applicable, then join
+-> Coding alongside logic test authoring without execution when applicable, then join
 -> post-change Test Plan from relevant docs, unit checkpoint and actual source diff
 -> run frozen logic tests and author and run DOM unit tests when required, then browser verification at slice end
 -> production defect returns to the same Coding work item

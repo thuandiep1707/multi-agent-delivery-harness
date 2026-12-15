@@ -12,6 +12,9 @@ deferred-dom-requirements: [] # preserved even with exempt logic
 requirements: [] # stable references to approved rules/examples
 test-infrastructure-ref: null # recoverable scope, approval, inputs and verification evidence
 target-evidence: [] # [{id, source-inputs, contract, tests, fixtures, runner, environment, result-ref}]
+placement: null # direct | test-only-cache
+isolation-by-phase: [] # [{phase, level, runtime-enforced, workspace-separated, read-policy, write-scope, evidence, limitations}]
+baseline-comparison: null # {required, reason, original-source-id, case-ids, status, evidence-ref} separate from candidate
 transfer: [] # [{path, preimage, result-hash, verified}] no temporary paths
 source-baseline: "<recoverable pre-change source identity>"
 compatibility: null # compatible required for full freeze, null for direct-ui
@@ -37,9 +40,9 @@ cases: # nonempty for prepared, [] for exempt
     public-interface: ""
     assertion-evidence: []
     test-selector: ""
-    baseline-outcome: ""
+    baseline-outcome: null # populated only from separate comparison evidence
     evidence: []
-# baseline-outcome: expected-failure | existing-pass (explain) | missing-approved-symbol (prove runner works)
+# Record reproduction, preservation, non-reproduction or unavailable evidence with reason.
 protected-files: # tests and supporting files, [] for exempt
   - path: ""
     sha256: ""

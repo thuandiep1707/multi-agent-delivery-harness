@@ -116,7 +116,7 @@ $frontend-delivery
 → Design when required
 → Proven presentation/DOM-only work freezes direct-ui scope without a draft or pre-change plan
 → Otherwise Coding designs the contract alongside independent Test Plan, then fresh reconciliation and freeze
-→ Coding implementation (normally the same Coding child after contract) alongside isolated Testing Logic authoring when required
+→ Coding implementation (normally the same Coding child after contract) alongside Testing Logic authoring without execution when required
 → Main validates and joins the results
 → after each accepted Coding result: post-change Test Plan
 → Logic target: run frozen cases read-only

@@ -32,7 +32,7 @@ Do not load every reference by default.
 
 ## Split-unit execution
 
-For `unit-author`, use the isolated pre-change snapshot and reconciled bindings and only non-DOM logic/function targets. Follow the specialist preparation rules, report expected failures as `prepared` and stop. For split-unit `logic`, the checkpoint fixes the command, case identities and protected files. Execute read-only and report any mismatch. For `ui-unit`, author and run only leased DOM-dependent component tests after Coding using the existing harness. The edit loop below never applies to frozen tests.
+For `unit-author`, use assigned test paths and reconciled bindings and only non-DOM logic/function targets. Follow the specialist preparation rules, return `prepared` without execution and stop. Conditional `baseline` runs frozen tests separately after join on verified original inputs. For split-unit `logic`, the checkpoint fixes the command, case identities and protected files. Execute read-only and report any mismatch. For `ui-unit`, author and run only leased DOM-dependent component tests after Coding using the existing harness. The edit loop below never applies to frozen tests.
 
 ## Iteration
 

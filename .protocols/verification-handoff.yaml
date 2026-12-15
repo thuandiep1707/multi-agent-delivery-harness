@@ -7,18 +7,27 @@ context-version: "<version>"
 preflight: null # direct-ui | full for split-unit
 scope-sha256: null # required for direct-ui instead of a contract digest
 profile: "split-unit"
-phase: "<runner-check|unit-plan|reconcile|unit-author|plan|logic|ui-unit|ui>"
+phase: "<runner-check|unit-plan|reconcile|unit-author|plan|baseline|logic|ui-unit|ui>"
 execution-round: null # assigned at freeze
 runner-metadata: null # approved command, framework, aliases, dependency metadata, sanitized outcomes only
 control-target: null # runner-check only: layer, selector, expected discovery, disposable paths
 test-placement: null # sanitized convention, runner-supported language and exact eligible test paths
 contract-version: null # required only on full path except for runner-check and aggregated UI under split-unit
 confirmed-examples: [] # unit-plan or direct-ui post-change plan, no proposed interface or implementation
-implementation-contract: null # draft for reconcile, frozen for unit-author and logic
-frozen-digests: null # unit-author and logic, see unit-checkpoint
-isolated-source-root: null # runner-check or unit-author, private snapshot
-isolation-verified: false # Main must verify before runner-check, unit-author and logic
-unit-checkpoint: null # required for split-unit plan/logic/ui-unit, see unit-checkpoint.yaml
+implementation-contract: null # draft for reconcile, frozen for unit-author, baseline and logic
+frozen-digests: null # unit-author, baseline and logic, see unit-checkpoint
+placement: null # direct | test-only-cache for unit-author
+assigned-root: null # transient only, no peer paths
+isolation:
+  level: null # enforced | workspace | instruction
+  runtime-enforced: false
+  workspace-separated: false
+  read-policy: null
+  write-scope: []
+  evidence: []
+  limitations: []
+baseline-comparison: null # {reason, original-source-id, case-ids, runner-ref} only for baseline
+unit-checkpoint: null # required for split-unit plan/baseline/logic/ui-unit, filtered per role, see unit-checkpoint.yaml
 
 parent:
   functional-slice-key: "<functional-slice-key>"
@@ -37,7 +46,7 @@ source:
 
 implementation-evidence:
   implementation-report: null # post-change plan and ui-unit only, never logic
-  test-plan-artifact: null # initial cases for reconcile, bound cases for unit-author, post-change plan for logic/ui-unit
+  test-plan-artifact: null # initial cases for reconcile, bound cases for unit-author, filtered post-change plan for baseline/logic, post-change plan for ui-unit
   durable-ui-targets: []       # final UI path; persisted from completed Coding results
   previous-test-reports: []
 
@@ -45,7 +54,7 @@ verification:
   objective: "<developer self-verification objective>"
   included: []
   excluded: []
-  allowed-test-write-paths: [] # runner-check disposable only, logic read-only, ui-unit only leased DOM tests
+  allowed-test-write-paths: [] # runner-check disposable only, unit-author exact tests, baseline/logic read-only, ui-unit only leased DOM tests
   # Gate economy (AGENTS.md "UI gate economy"). Main fills these; Test Plan and Testing UI must stay inside them.
   target-budget: "<requested behavior + direct regression risk of the fix; list allowed targets>"
   viewports: [] # project-configured set only, e.g. ["1920x1080", "1440x900", "1366x768"]

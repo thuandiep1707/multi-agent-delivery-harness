@@ -19,3 +19,5 @@ Apply this rule to every Scrum Master Jira operation.
 - Execution ownership is derived from the project's actual ownership/workflow fields plus durable Jira state. Do not invent a second durable lock or ownership database.
 - Resolve project-specific workflow states through Jira metadata/transitions. Harness terms such as `acceptance-ready`, `terminal`, and `non-terminal` are semantics, not literal Jira status names.
 - If a Jira mutation fails or returns an ambiguous outcome, report the exact failure in `jira-work-report`. Never claim a mutation succeeded without connector confirmation.
+
+For split-unit owner checkpoints preserve placement, actual isolation levels and limitations per phase, and separate comparison evidence when required. Exclude private paths and raw runner output. Prepared tests and baseline results never prove candidate success.

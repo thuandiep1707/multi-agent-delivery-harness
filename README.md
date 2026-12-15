@@ -149,7 +149,7 @@ Freeze UI scope and outcomes          Contract design ║ Independent cases
         │                             Reconcile every case before freeze
         └──────────────────────────────┘
         ↓
-Coding implements  ║  Testing Logic authors on an isolated baseline when required
+Coding implements  ║  Testing Logic authors without execution when required
         ↓
 Verify production scope and join any required frozen tests
         ↓
@@ -345,7 +345,7 @@ It does not start by splitting a feature into Design / Coding / Testing buckets 
 
 [Dispatch budgets](.agents/rules/parallel-unit-delivery.md#dispatch-budget-for-a-first-successful-implementation) are 2 for presentation, 3 for DOM behavior, 7 for logic and 8 for mixed work. These count turns, including continuation of the same Coding child after contract freeze. Only complete, current Brain evidence can authorize direct UI delivery. Both paths keep independent post-change planning and the slice browser gate.
 
-Test Plan, Testing Logic, and Testing UI are transient developer self-verification attached to the owning Coding work item. They never become separate Jira work items in the bundled frontend delivery workflow. Under the default `split-unit` profile, [failure attribution](.agents/rules/failure-attribution.md) requires evidence checks, independent read-only diagnosis when needed and mandatory Brain review at round end. Corrections wait for the next round, even when both specialists agree. For one Coding work item, [parallel delivery](.agents/rules/parallel-unit-delivery.md) requires separate source access for implementation and new logic tests. Missing isolation blocks that pair. Verify required runner capabilities once per project scope and refresh when inputs change. Missing DOM tooling cannot waive a required test. A logic exemption never waives a required DOM test. Follow [unit-test selection and placement](.agents/rules/unit-test-scope.md). Keep compatible project conventions. Otherwise store unit tests under `tests/**/*.test.ts` or `tests/**/*.test.js` at the project root. See [the verification rules](AGENTS.md#configured-frontend-verification-profile-split-unit).
+Test Plan, Testing Logic, and Testing UI are transient developer self-verification attached to the owning Coding work item. They never become separate Jira work items in the bundled frontend delivery workflow. Under the default `split-unit` profile, [failure attribution](.agents/rules/failure-attribution.md) requires evidence checks, independent read-only diagnosis when needed and mandatory Brain review at round end. Corrections wait for the next round, even when both specialists agree. For one Coding work item, [parallel delivery](.agents/rules/parallel-unit-delivery.md) separates test authoring from execution. Write logic tests directly under compatible conventions or stage only tests privately when conventions are absent. Report enforced access, separate workspace or instruction-only limits per phase. Run frozen tests after join and planning. Reconstruct original source only for required comparisons. Verify required runner capabilities once per project scope and refresh when inputs change. Missing DOM tooling cannot waive a required test. A logic exemption never waives a required DOM test. Follow [unit-test selection and placement](.agents/rules/unit-test-scope.md). Keep compatible project conventions. Otherwise store unit tests under `tests/**/*.test.ts` or `tests/**/*.test.js` at the project root. See [the verification rules](AGENTS.md#configured-frontend-verification-profile-split-unit).
 
 Completing all executable execution units makes the functional-slice boundary `acceptance-ready`; this is a harness semantic state, not a literal Jira status. Brain performs final acceptance first; only an accepted result followed by finalization may transition that boundary through a project-valid transition to the project's terminal/completed workflow state.
 
@@ -413,7 +413,7 @@ Runtime-resource events and child/resource ledgers are transient control-plane e
 | `design` | Bounded external design-provider execution |
 | `test-plan` | Plan independent cases alongside contract design, then DOM unit tests and browser checks after Coding |
 | `coding` | Bounded production implementation using only routed capabilities |
-| `testing-logic` | Write isolated logic tests alongside implementation and DOM unit tests after Coding, and verify both |
+| `testing-logic` | Write logic tests without execution alongside implementation and DOM unit tests after Coding, and verify both |
 | `testing-ui` | Aggregated transient Playwright/real-browser end-to-end gate for one functional slice, covering UI targets from one-or-more Coding work items |
 | `document` | Create, review, and finalize the development-ready specification package for `$docs-development-ready` |
 | `manual` | Outline, write, illustrate, and publish the end-user manual for `$user-manual` |

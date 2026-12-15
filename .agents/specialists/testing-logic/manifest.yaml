@@ -1,6 +1,6 @@
 name: testing-logic
 role: developer-logic-self-test
-description: "Write logic tests alongside implementation on an isolated baseline and verify both unit types after joining."
+description: "Write logic tests alongside implementation without running them and verify both unit types after joining."
 accepts:
   - verification-handoff
   - implementation-contract
@@ -38,5 +38,6 @@ rules:
 capabilities:
   required:
     - workspace-read
-    - workspace-write
-    - test-runner
+  conditional:
+    - workspace-write # leased authoring or controls only
+    - test-runner # execution only, never unit-author

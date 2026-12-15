@@ -29,3 +29,5 @@ Keep both unit types in working project source. Reuse established paths and nami
 - DOM coverage of the same module → `tests/features/order/price.ui.test.ts`
 
 Use separate exact paths for concurrent writers. Never let logic roles read UI tests, even when the extension matches. Reject collisions, incompatible conventions or undiscoverable paths before granting a lease. Ask for a scoped resolution instead of moving files or widening read access. A temporary browser driver belongs in private scratch space unless durable E2E authoring was requested. Never use a cache-only copy as the delivered unit test.
+
+For parallel logic authoring use exact direct leases under a verified convention. Only when absent, mirror the final paths in private test-only staging for Main to transfer at join. Only joined, verified paths can establish the convention on later runs. DOM tests use direct leases after Coding.

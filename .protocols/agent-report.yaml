@@ -1,4 +1,5 @@
 kind: agent-report
+isolation: null # per-phase verification-handoff.isolation shape, omit peer inputs and scratch paths
 # For transient verification roles, this is the parent Coding Jira execution key.
 jira-execution-key: "<execution-unit-key>"
 context-version: "<version>"
