@@ -13,6 +13,17 @@ authority:
 scope:
   included: []
   excluded: []
+execution-characteristics: # per approved scope, unknown facts stay null
+  - scope-refs: []
+    context-version: null
+    source-baseline: null
+    outcome-refs: []
+    evidence-refs: []
+    presentation-change: null
+    dom-interaction-change: null
+    independent-business-logic: null
+    public-interface-change: null
+    uncertainty: null
 requirements:
   functional: []
   non-functional: []

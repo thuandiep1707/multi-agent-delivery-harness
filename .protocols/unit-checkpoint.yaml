@@ -2,16 +2,19 @@
 kind: unit-checkpoint
 coding-execution-key: "<owner>"
 context-version: "<version>"
+preflight: null # direct-ui | full for split-unit
+scope-sha256: null # required for direct-ui instead of a contract digest
 execution-round: null
 change-proposals: [] # [{contract-id, current-version, affected-ids, reason, evidence, proposed-change}]
-contract-version: "<approved contract and case revision>"
+contract-version: null # required for full path only
+scope-evidence: null # direct-ui: approved scope, outcome references, baseline, flags and provenance
 deferred-dom-requirements: [] # preserved even with exempt logic
 requirements: [] # stable references to approved rules/examples
 test-infrastructure-ref: null # recoverable scope, approval, inputs and verification evidence
 target-evidence: [] # [{id, source-inputs, contract, tests, fixtures, runner, environment, result-ref}]
 transfer: [] # [{path, preimage, result-hash, verified}] no temporary paths
 source-baseline: "<recoverable pre-change source identity>"
-compatibility: null # compatible required for frozen
+compatibility: null # compatible required for full freeze, null for direct-ui
 failure-reviews: [] # [{failure-id, recurrence-key, round, evidence-digest, state, decision-ref, consumed-round, previous-hashes, replacement-hashes}]
 review-outcome: null # latest Brain direction if reviewed
 decision: "<pending|frozen>"

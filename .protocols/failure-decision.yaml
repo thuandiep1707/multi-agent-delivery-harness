@@ -2,7 +2,8 @@ kind: failure-decision
 failure-id: "<stable id>"
 coding-execution-key: "<owner>"
 context-version: "<version>"
-contract-version: "<version>"
+contract-version: null # full path only
+scope-sha256: null # direct-ui identity instead of contract-version
 execution-round: null # failed round
 source-state: "<identity>"
 evidence-digest: "<reviewed evidence identity>"

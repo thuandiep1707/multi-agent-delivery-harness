@@ -23,6 +23,7 @@ work-graph:
       parent-key: ""
       workflow-state: ""
       target-agent: ""
+      execution-characteristics: null # exact linked Brain scope facts only, null if unclear
       dependencies: []
   runnable-execution-units: []
   blocked-execution-units: []

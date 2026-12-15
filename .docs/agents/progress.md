@@ -56,8 +56,7 @@ NEW/REPLAN
 -> close Scrum Master
 -> Main routes dependency-ready durable execution units
 -> Design when required
--> Coding contract design alongside independent unit-plan
--> reconcile bindings and freeze inputs
+-> freeze direct-ui scope when proven, otherwise run parallel contract design and unit-plan then reconcile and freeze
 -> Coding alongside isolated logic test authoring when applicable, then join
 -> post-change Test Plan from relevant docs, unit checkpoint and actual source diff
 -> run frozen logic tests and author and run DOM unit tests when required, then browser verification at slice end

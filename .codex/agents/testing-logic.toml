@@ -1,7 +1,5 @@
 name = "testing-logic"
 description = "Write logic tests alongside implementation on an isolated baseline and verify both unit types after joining."
-model = "gpt-6-luna"
-model_reasoning_effort = "low"
 sandbox_mode = "workspace-write"
 developer_instructions = """
 Load .agents/specialists/testing-logic/AGENT.md, manifest.yaml, and listed rules before acting.

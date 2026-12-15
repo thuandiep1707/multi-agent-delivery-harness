@@ -1,6 +1,6 @@
 # Parallel code and unit tests for one Coding key
 
-Main applies this rule only in split-unit delivery. Keep one active Coding child at most. No cross-key scheduling, new role, Jira item or global concurrency change. Start each branch with a fresh native child without inherited chat context. Continuation within a branch follows the conditions below. Reserve capacity for both and send both handoffs before waiting for results. Handle either completion order. On dispatch failure reconcile actual child state before retrying. Preserve valid work and report unavailable prerequisites without pretending the pair ran.
+Main applies this rule only in split-unit delivery. Keep one active Coding child at most. No cross-key scheduling, new role, Jira item or global concurrency change. Start independent branches with fresh native children without inherited chat context. Use the planned Coding continuation below for implementation. Reserve capacity for both and send both handoffs before waiting for results. Handle either completion order. On dispatch failure reconcile actual child state before retrying. Preserve valid work and report unavailable prerequisites without pretending the pair ran.
 
 ## 0. Scope, setup and dispatch economy
 
@@ -12,13 +12,46 @@ For missing required unit infrastructure, use a bounded setup step on the same a
 2. Testing Logic `runner-check` verifies discovery and execution for each needed unit capability via an isolated control. Use an existing eligible test or a temporary minimal control under the intended test path in a disposable snapshot. Include a render check for DOM capability. Require a nonzero passing count and cleanup. Never treat runner checks as product evidence. Block failed setup, record exact limitations and route any correction via Brain.
 3. Preserve setup evidence in source configuration and owner checkpoint. Recapture the baseline and refresh affected planning inputs before freeze. If a new need surfaces after freeze, report the blocker at round end, then perform authorized setup before the next round. Reuse unchanged verified setup across tasks within the same project scope.
 
-### Dispatch budget
+### Dispatch budget for a first successful implementation
 
-For explicit presentation or DOM-only scope with existing independent evidence of no logic (approved scope and a still-valid no-logic contract for that same scope), Test Plan still runs unit-plan. If it confirms exemption, reuse the compatible decision with unchanged identities, empty bindings and preserved DOM references. Skip duplicate contract and reconcile dispatches only on this verified reuse path. Otherwise run full preflight. Never infer exemption from task size. A new logic discovery stops the shortcut. Always retain one post-change plan. Presentation-only skips both unit runs, DOM-only skips logic, logic-only skips DOM, mixed runs both. Always preserve the required slice browser gate.
+Count each spawn or continuation once. These targets exclude shared Brain, Jira, Design, setup, failure handling and slice browser work. Never skip required evidence to hit a number.
 
-Prefer reuse of valid artifacts over agent history. Record a continuation decision before retirement and never keep an idle child solely for potential future work. A finished, unretired child may continue only for the same role, runtime profile and compatible read boundary with fresh handoff, unchanged authority and no cross-branch context. Coding contract to implementation and author to runner are candidates only when these conditions and isolation are proven. Reconciliation, diagnosis, Brain acceptance and switches between DOM and logic always use fresh contexts. Preserve model routing and retry limits. Capture phase, elapsed time, actual dispatch count and available usage in existing transient reports, never estimate missing usage or persist a performance ledger.
+| Scope | Pre-change | Build | Post-change | Dispatches |
+| --- | --- | --- | --- | --- |
+| presentation | none | implement | plan | 2 |
+| ui-behavior | none | implement | plan, ui-unit | 3 |
+| logic | contract, unit-plan, reconcile | implement, unit-author | plan, logic | 7 |
+| mixed | contract, unit-plan, reconcile | implement, unit-author | plan, logic, ui-unit | 8 |
 
-## 1. Independent design and cases
+## 1. Scope selection
+
+Main uses only Brain's structured `execution-characteristics` matched to this whole key by scope references, context-version and verified baseline. Brain supplies facts during existing analysis. Test Plan retains sole authority over test selection. Never derive eligibility from issue text, task size, source extension or a missing field. On resume recheck provenance. Require existing authority, user examples, active Jira state, dependencies, visual evidence and any approved runner setup before writes.
+
+| Scope example | Required route |
+| --- | --- |
+| Change button color only, confirmed inputs | presentation |
+| Open an existing dialog on click, no public interface change | ui-behavior |
+| New price calculation with no DOM change | logic |
+| Price calculation plus displayed result | mixed |
+| Missing flags, stale baseline, changed public boundary or unresolved impact | full preflight, never direct-ui |
+
+**Direct UI path.** Require both presentation and DOM flags to be known booleans. Require explicit `independent-business-logic: false`, `public-interface-change: false`, `uncertainty: false`, approved observable outcomes, complete evidence references and a current baseline. With those prerequisites, DOM interaction true selects ui-behavior. Otherwise require explicit DOM false and presentation true for presentation. Any missing, contradictory, stale or unknown fact uses the full path below. Unresolved authority always blocks. Neither contract drafting nor pre-change Test Plan nor binding reconciliation is required when there is no callable business boundary. This exception never permits partial logic coverage.
+
+Main records the no-logic reason, immutable scope, source identity, context, outcome references and round before the production lease. Freeze their canonical digest (sorted JSON keys, compact separators, UTF-8, array order preserved) as `scope-sha256`. Use `preflight: direct-ui`, an exempt logic checkpoint, authoring status exempt and empty case and binding lists. Persist the scope evidence, outcome references and digest through the existing checkpoint. On resume revalidate against the original inputs and any verified implementation delta. No synthetic contract, contract hash, draft version, reconciliation pass or test-author child. For a known DOM target check the approved runner prerequisites before writes. Start at Coding implement, validate the production-only diff and report against the frozen scope, and join with the explicit exemption. Run exactly one fresh post-change plan for each accepted implementation, then the applicable DOM checks and required slice browser gate. Test Plan derives expectations from approved outcomes and uses the actual diff only to find interactions, selectors and impact. New DOM coverage may increase the budget. Missing DOM tooling is never an exemption.
+
+**Escape.** Coding stops before any unapproved logic or interface write. If a mismatch appears later, withhold completion and invalidate the direct exemption. Preserve edits and the original baseline. Send the gap to Brain at the round boundary, then run full preflight on corrected scope before further production writes. Use an isolated original baseline for independent planning and authoring. Block if that baseline cannot be recovered. Never use candidate code to supply independent expected outcomes.
+
+**Full path.** Apply sections 1a and 2 to logic, mixed and uncertain scopes. Only skip redundant steps for still-valid frozen artifacts with identical owner, authorized scope, baseline and version. Preserve the preflight stop rule on every gap.
+
+### Context and child economy
+
+Default to one Coding child in two separate turns for `contract` → `implement`. Before releasing the first result, record it as finished with a planned continuation, release its resources and retain it only until the immediate preflight concludes. Give no production permission until successful reconciliation and freeze. Continue with a new implementation handoff and exact lease only for the same key, role, profile, authority, baseline and revision with no independent cases, test artifacts or cross-branch context. Reconfirm read restrictions and unchanged inputs. Otherwise retire and spawn fresh. Never send the reconciliation transcript. If blocked, paused, revised, retired or unresumable, use a fresh child. Never create concurrent Coding children.
+
+Apply the context budget in AGENTS.md. Prefer fresh for logic execution. Always use fresh contexts for independent planning, reconciliation, post-change planning, diagnosis, Brain arbitration, acceptance and changes between logic and DOM. No continuation may carry an incompatible read scope or silently change the model or effort.
+
+For every phase send only identity, applicable controls, required evidence and routed inputs. Omit unused template branches and comments. Keep restrictions, required fields, explicit false values and meaningful empty lists. Use stable references where the role may resolve them. Never relay whole Jira descriptions, child history, raw logs or irrelevant rule packages. Execution receives only approved selectors, relevant case assertions, hashes, command and sanitized outcomes. Collect actual phase metrics in transient Main state. Count starts separately from continuations and separate elapsed time from tokens. Missing metrics remain unknown.
+
+## 1a. Independent design and cases## 1. Independent design and cases
 
 Start after authority, examples, dependency, Jira active-state and required visual gates. Capture one bounded source baseline including relevant staged, unstaged and untracked inputs. Bind both branches to owner, context-version, baseline and contract-version assigned by Main.
 

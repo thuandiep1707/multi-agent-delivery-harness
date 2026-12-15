@@ -144,13 +144,14 @@ capability + dependency routing
         ↓
 Design when required and approved runner setup when needed
         ↓
-Coding designs callable interfaces  ║  Test Plan defines independent cases
+Proven presentation or DOM only      Other or uncertain scope
+Freeze UI scope and outcomes          Contract design ║ Independent cases
+        │                             Reconcile every case before freeze
+        └──────────────────────────────┘
         ↓
-Reconcile every case. Any gap stops the item for Brain review before freeze
+Coding implements  ║  Testing Logic authors on an isolated baseline when required
         ↓
-Coding implements  ║  Testing Logic writes tests on an isolated baseline
-        ↓
-Verify both results and transfer frozen tests
+Verify production scope and join any required frozen tests
         ↓
 Test Plan specifies DOM unit tests and browser targets from requirements and the actual diff
         ↓
@@ -342,6 +343,8 @@ Scrum Master discovers the current project's available Jira work types, fields, 
 
 It does not start by splitting a feature into Design / Coding / Testing buckets or by file/component ownership.
 
+[Dispatch budgets](.agents/rules/parallel-unit-delivery.md#dispatch-budget-for-a-first-successful-implementation) are 2 for presentation, 3 for DOM behavior, 7 for logic and 8 for mixed work. These count turns, including continuation of the same Coding child after contract freeze. Only complete, current Brain evidence can authorize direct UI delivery. Both paths keep independent post-change planning and the slice browser gate.
+
 Test Plan, Testing Logic, and Testing UI are transient developer self-verification attached to the owning Coding work item. They never become separate Jira work items in the bundled frontend delivery workflow. Under the default `split-unit` profile, [failure attribution](.agents/rules/failure-attribution.md) requires evidence checks, independent read-only diagnosis when needed and mandatory Brain review at round end. Corrections wait for the next round, even when both specialists agree. For one Coding work item, [parallel delivery](.agents/rules/parallel-unit-delivery.md) requires separate source access for implementation and new logic tests. Missing isolation blocks that pair. Verify required runner capabilities once per project scope and refresh when inputs change. Missing DOM tooling cannot waive a required test. A logic exemption never waives a required DOM test. Follow [unit-test selection and placement](.agents/rules/unit-test-scope.md). Keep compatible project conventions. Otherwise store unit tests under `tests/**/*.test.ts` or `tests/**/*.test.js` at the project root. See [the verification rules](AGENTS.md#configured-frontend-verification-profile-split-unit).
 
 Completing all executable execution units makes the functional-slice boundary `acceptance-ready`; this is a harness semantic state, not a literal Jira status. Brain performs final acceptance first; only an accepted result followed by finalization may transition that boundary through a project-valid transition to the project's terminal/completed workflow state.
@@ -415,7 +418,7 @@ Runtime-resource events and child/resource ledgers are transient control-plane e
 | `document` | Create, review, and finalize the development-ready specification package for `$docs-development-ready` |
 | `manual` | Outline, write, illustrate, and publish the end-user manual for `$user-manual` |
 
-Specialists do not own Jira mutation. Design/Coding may read only the exact Jira keys allowlisted by their `issue-handoff`, but do not read product docs directly. Test Plan may read only the relevant document paths explicitly listed in its `verification-handoff` plus phase-specific baseline or diff evidence; Testing roles remain Jira-independent. Test Plan selects `logic | none` before implementation and `both | ui` after Coding under split-unit; Main follows that route mechanically and Scrum Master is not involved in self-test routing.
+Specialists do not own Jira mutation. Design/Coding may read only the exact Jira keys allowlisted by their `issue-handoff`, but do not read product docs directly. Test Plan may read only the relevant document paths explicitly listed in its `verification-handoff` plus phase-specific baseline or diff evidence; Testing roles remain Jira-independent. Test Plan selects `logic | none` before implementation on the full path and `both | ui` after Coding under split-unit; Main follows that route mechanically and Scrum Master is not involved in self-test routing.
 
 ## Repository Structure
 

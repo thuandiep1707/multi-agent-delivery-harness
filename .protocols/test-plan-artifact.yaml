@@ -2,7 +2,8 @@ kind: test-plan-artifact
 coding-execution-key: "<coding-execution-key>"
 context-version: "<version>"
 phase: "<unit-plan|reconcile|plan>"
-contract-version: null
+contract-version: null # full path only
+scope-sha256: null # direct-ui identity instead of contract-version
 bindings: [] # reconcile only: [{case-id, interface-id, argument-mapping, result-path}]
 compatibility: null # reconcile: compatible | partial | incompatible | ambiguous
 case-checks: [] # [{case-id, C01, C02, C03, C04, C05, C06}] all required to pass

@@ -1,11 +1,14 @@
 kind: implementation-report
 jira-execution-key: "<execution-unit-key>"
 context-version: "<version>"
+preflight: null # direct-ui | full for split-unit
+scope-sha256: null # required for direct-ui instead of a contract digest
 execution-round: null
 change-proposals: [] # [{contract-id, current-version, affected-ids, reason, evidence, proposed-change}]
 status: "<completed|blocked|failed>"
 contract-version: null
 contract-sha256: null
+scope-conformance: null # direct-ui: matched | scope-change-required
 contract-conformance: null # matched | change-required, describe affected interface IDs in deviations
 implemented-behavior: []
 changed-files: []

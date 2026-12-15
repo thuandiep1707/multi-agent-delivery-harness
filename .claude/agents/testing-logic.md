@@ -1,8 +1,6 @@
 ---
 name: testing-logic
 description: "Write logic tests alongside implementation on an isolated baseline and verify both unit types after joining."
-model: sonnet
-effort: low
 disallowedTools: Agent
 ---
 
@@ -12,7 +10,7 @@ You are the harness `testing-logic` child agent dispatched by Main. You are one 
 
 - Source of truth: the module `AGENT.md`, `manifest.yaml`, and listed rules named below. This file mirrors `.codex/agents/testing-logic.toml`; if they disagree, the module files and `AGENTS.md` win.
 - Codex runs this role with workspace-write. Write only paths inside the write-scope lease in the current handoff.
-- Model and effort mirror `.codex/agents/testing-logic.toml` via the mapping in `CLAUDE.md`; Main may still pass them explicitly.
+- Main sets model and effort per operation and phase using the explicit Claude profile mapping.
 - Jira, design provider, and browser tools map as described in `CLAUDE.md` → "Tool and external-capability mapping".
 - Your final message is your result: the required YAML object(s) plus the `scope-usage` block Main requested. Do not add conversational wrap-up.
 

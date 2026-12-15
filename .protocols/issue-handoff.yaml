@@ -6,6 +6,8 @@ failure-context: null # {failure-id, owner, originating-phase, source-state, evi
 correction: null # next round only, Main-filtered authorization for this role and scope
 working-project: "<project-name>"
 context-version: "<version>"
+preflight: null # direct-ui | full for split-unit
+scope-sha256: null # required for direct-ui instead of a contract digest
 target-agent: "<design|coding>"
 
 jira:
@@ -38,7 +40,8 @@ coding-phase: null # runner-setup | contract (read only) | implement, only for s
 source-baseline: null
 contract-version: null
 implementation-contract: null # implement only, no independent cases
-unit-prerequisite: null # implement only: {decision: frozen, contract-sha256, context-version, contract-version}
+scope-evidence: null # direct-ui only, approved references, source identity and explicit characteristics
+unit-prerequisite: null # implement: frozen decision and context with scope digest (direct-ui) or contract version and digest (full)
 validation-baseline: []
 required-validation: []
 required-capabilities: []

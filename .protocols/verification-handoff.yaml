@@ -4,14 +4,16 @@ failure-context: null # {failure-id, owner, originating-phase, source-state, evi
 correction: null # next round only, Main-filtered authorization for this role and scope
 working-project: "<project-name>"
 context-version: "<version>"
+preflight: null # direct-ui | full for split-unit
+scope-sha256: null # required for direct-ui instead of a contract digest
 profile: "split-unit"
 phase: "<runner-check|unit-plan|reconcile|unit-author|plan|logic|ui-unit|ui>"
 execution-round: null # assigned at freeze
 runner-metadata: null # approved command, framework, aliases, dependency metadata, sanitized outcomes only
 control-target: null # runner-check only: layer, selector, expected discovery, disposable paths
 test-placement: null # sanitized convention, runner-supported language and exact eligible test paths
-contract-version: null # required except for runner-check and aggregated UI under split-unit
-confirmed-examples: [] # unit-plan, no proposed interface or implementation
+contract-version: null # required only on full path except for runner-check and aggregated UI under split-unit
+confirmed-examples: [] # unit-plan or direct-ui post-change plan, no proposed interface or implementation
 implementation-contract: null # draft for reconcile, frozen for unit-author and logic
 frozen-digests: null # unit-author and logic, see unit-checkpoint
 isolated-source-root: null # runner-check or unit-author, private snapshot
