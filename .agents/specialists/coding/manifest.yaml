@@ -3,9 +3,11 @@ role: frontend-implementation-specialist
 description: Implement one bounded frontend specialist execution unit from a transient Jira-derived handoff using only the internal capabilities selected for this execution unit.
 accepts:
   - issue-handoff
+  - implementation-contract
   - design-artifact
   - product-source
 produces:
+  - implementation-contract
   - source-code-change
   - implementation-report
   - agent-report
@@ -13,6 +15,7 @@ produces:
 context:
   allowed:
     - transient-issue-handoff
+    - implementation-contract
     - bounded-jira-read-context
     - approved-dependency-evidence
     - <working-project>/**
@@ -33,5 +36,5 @@ rules:
 capabilities:
   required:
     - workspace-read
-    - workspace-write
+    - workspace-write # implementation only, contract phase has no write lease
     - jira-read

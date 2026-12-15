@@ -1,13 +1,15 @@
 ---
 name: plan-frontend-testing
-description: Plan pre-change unit cases from approved contracts and post-change verification from bounded implementation evidence. Use only for Test Plan; do not write or execute tests.
+description: Plan pre-change unit cases from approved requirements and post-change verification from bounded implementation evidence. Use only for Test Plan; do not write or execute tests.
 ---
 
 # Plan Frontend Testing
 
 ## Purpose
 
-For `unit-plan`, follow the pre-change phase in the Test Plan module. Return only non-DOM unit cases grounded in the approved contract (`logic`) or a justified presentation exemption (`none`). Stop before the post-change instructions below.
+For `unit-plan`, follow the pre-change phase in the Test Plan module. Return only non-DOM unit cases grounded in requirements without access to the proposed contract (`logic`) or a justified presentation exemption (`none`). Stop before the post-change instructions below.
+
+For `reconcile`, bind the independent cases to the callable contract without revising their meaning. Return the preserved plan with bindings or explicit gaps and stop.
 
 For split-unit `plan`, keep `test-write-scope.logic` empty. Include `logic` for frozen cases and `ui-unit` for component interactions or rendered state. Give only `ui-unit` a separate component test lease. Include deferred DOM requirements even when logic was exempt. Select `both` for any nonempty `unit-phases`, otherwise `ui`. Always retain the separate browser gate. Apply the broader route choices below only under other authorized profiles.
 

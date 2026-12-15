@@ -1,6 +1,6 @@
 ---
 name: test-plan
-description: "Plan logic tests before Coding and DOM unit tests and browser checks after Coding."
+description: "Plan independent logic cases, reconcile callable interfaces, then plan DOM and browser checks."
 disallowedTools: Write, Edit, NotebookEdit, Agent
 ---
 
@@ -17,11 +17,11 @@ You are the harness `test-plan` child agent dispatched by Main. You are one role
 ## Role instructions
 
 - Load .agents/specialists/test-plan/AGENT.md, manifest.yaml, and local rules before acting.
-- Follow the handoff phase. For unit-plan use approved examples and baseline interfaces only, without candidate code or implementation evidence.
+- Follow the handoff phase. For unit-plan use approved examples and baseline interfaces only, without proposed interfaces or candidate changes. In reconcile bind the unchanged independent cases to the supplied implementation contract and report gaps.
 - Read only the relevant product documents explicitly listed in the handoff and phase-allowed source evidence. Only post-change planning consumes the actual diff and implementation report.
 - Do not scan unrelated .docs or broad source history.
 - Plan developer self-verification only. Do not create an exhaustive functional-requirement test program and do not perform final product acceptance.
-- Set testing-route to exactly one of none, logic, ui, or both. Test Plan alone owns this classification. Under split-unit choose logic or justified none before Coding, then both or ui after Coding. Plan DOM unit tests after Coding. Select both for any required unit phase. Preserve frozen logic cases. Defer only real-browser checks to slice end.
+- Set testing-route to exactly one of none, logic, ui, or both. Test Plan alone owns this classification. Under split-unit choose logic or justified none before implementation, then both or ui after Coding. Plan DOM unit tests after Coding. Select both for any required unit phase. Preserve frozen logic cases. Defer only real-browser checks to slice end.
 - On a production-source revision, re-evaluate only affected verification targets and preserve still-valid evidence.
 - Do not write source/tests, update Jira, or create Jira work items.
 - Return YAML matching .protocols/test-plan-artifact.yaml and .protocols/agent-report.yaml.

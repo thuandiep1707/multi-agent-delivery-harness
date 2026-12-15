@@ -2,9 +2,13 @@ kind: verification-handoff
 working-project: "<project-name>"
 context-version: "<version>"
 profile: "split-unit"
-phase: "<unit-plan|unit-author|plan|logic|ui-unit|ui>"
+phase: "<unit-plan|reconcile|unit-author|plan|logic|ui-unit|ui>"
 contract-version: null # required except for aggregated UI under split-unit
-approved-contract: null # unit-plan only: public interface and confirmed examples
+confirmed-examples: [] # unit-plan, no proposed interface or implementation
+implementation-contract: null # reconcile and unit-author only
+frozen-digests: null # unit-author, see unit-checkpoint
+isolated-source-root: null # unit-author only, private baseline snapshot
+isolation-verified: false # Main must verify before unit-author
 unit-checkpoint: null # required for split-unit plan/logic/ui-unit, see unit-checkpoint.yaml
 
 parent:
@@ -17,14 +21,14 @@ documents:
 
 source:
   baseline: "<pre-change-source-state>"
-  current: "<current-source-state>" # unit-plan/unit-author: baseline only, no candidate diff or implementation evidence
+  current: "<current-source-state>" # unit-plan/reconcile/unit-author: baseline only, no candidate diff or implementation evidence
   changed-files: []
   diff-evidence: []
   allowed-read-paths: []
 
 implementation-evidence:
   implementation-report: null # plan/logic/ui-unit path
-  test-plan-artifact: null     # unit-author, logic or ui-unit path
+  test-plan-artifact: null # initial cases for reconcile, bound cases for unit-author, post-change plan for logic/ui-unit
   durable-ui-targets: []       # final UI path; persisted from completed Coding results
   previous-test-reports: []
 

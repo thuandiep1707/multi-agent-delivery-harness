@@ -29,7 +29,7 @@ Do not broaden the Test Plan scope, infer additional product requirements, or tu
 
 ## Execution timing and no-loop lifecycle
 
-- Under split-unit, Testing Logic authors only non-DOM logic/function tests before Coding (`unit-author`). Expected baseline failures are preparation evidence. After Coding, use the `both` plan's `unit-phases` to dispatch each selected phase once. In `logic`, run prepared tests read-only. In `ui-unit`, write and run DOM-dependent component tests under a distinct lease, even if logic was exempt. Never revise a frozen assertion or helper. Report suspected frozen test defects to Main.
+- Under split-unit, Testing Logic authors only non-DOM logic/function tests on an isolated baseline alongside production implementation (`unit-author`) using the frozen contract and reconciled cases. Expected baseline failures are preparation evidence. After Coding, use the `both` plan's `unit-phases` to dispatch each selected phase once. In `logic`, run prepared tests read-only. In `ui-unit`, write and run DOM-dependent component tests under a distinct lease, even if logic was exempt. Never revise a frozen assertion or helper. Report suspected frozen test defects to Main.
 - Under other profiles, follow the selected Logic timing and lease. Allow at most one Testing Logic child per phase and plan artifact.
 - Testing UI runs once at slice end using the aggregated UI targets.
 - For one functional-slice UI gate, Main dispatches at most one Testing UI child using the aggregated UI-relevant Test Plan artifacts.
@@ -51,7 +51,7 @@ Return to Main only when:
 - required external/runtime capability is unavailable; or
 - cleanup cannot be completed.
 
-A routine mismatch within the lease must not trigger a new Test Plan or new Testing child. A Testing result also never triggers Test Plan directly; the next post-change Test Plan cycle starts only after Main accepts a later Coding result.
+A routine mismatch within the lease must not trigger a new Test Plan or new Testing child. A Testing result also never triggers Test Plan directly; the next post-change Test Plan cycle starts only after Main accepts a later implementation result. Corrections of proven case errors use the separate versioned pre-change planning path.
 
 A production defect ends the current Testing child. Return the defect evidence in `test-report` with the affected Coding work-item key(s). Main sends that confirmed evidence to Scrum Master `progress-sync`, which records `[REVISION]` on the same affected Coding work item(s) and keeps/returns them to the project-valid active state. Main then redispatches Coding on those same work items. Testing never reopens or mutates Jira directly.
 

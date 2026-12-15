@@ -27,7 +27,7 @@ scenarios:
 
 failure-analysis:
   - failure: ""
-    cause: "<test-only-mismatch|production-defect|harness-environment|authority-ambiguous|unknown>"
+    cause: "<test-only-mismatch|case-error|contract-drift|production-defect|harness-environment|authority-ambiguous|unknown>"
     attribution: "<current-change|pre-existing|unknown>"
     affected-coding-execution-keys: []
     evidence: []

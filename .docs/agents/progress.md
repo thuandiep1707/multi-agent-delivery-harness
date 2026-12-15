@@ -56,8 +56,9 @@ NEW/REPLAN
 -> close Scrum Master
 -> Main routes dependency-ready durable execution units
 -> Design when required
--> unit-plan and independent logic/function preparation or justified exemption
--> Coding execution + Main reconciliation
+-> Coding contract design alongside independent unit-plan
+-> reconcile bindings and freeze inputs
+-> Coding alongside isolated logic test authoring when applicable, then join
 -> post-change Test Plan from relevant docs, unit checkpoint and actual source diff
 -> run frozen logic tests and author and run DOM unit tests when required, then browser verification at slice end
 -> production defect returns to the same Coding work item

@@ -95,7 +95,7 @@ Developer self-verification (Test Plan, Testing Logic, Testing UI) is transient 
 
 For a Coding work item, `progress-sync` may perform only confirmed lifecycle mutations supplied by Main:
 - before Coding dispatch, transition the same item from its project-valid todo/open state to the resolved active/in-progress state when a transition is required;
-- only after an accepted Coding result and post-change planning, persist the final Coding `[RESULT]` and complete the item when Main confirms all required per-item checks. Under split-unit require a current pass or justified omission for each of logic and ui-unit and include the unit checkpoint. A pre-change `none` or `prepared` never completes Coding;
+- only after an accepted Coding result and post-change planning, persist the final Coding `[RESULT]` and complete the item when Main confirms all required per-item checks. Under split-unit require a current pass or justified omission for each of logic and ui-unit and include the unit checkpoint. Require Main-confirmed join evidence. Neither a contract report nor unjoined tests complete Coding;
 - when `ui|both` was selected, include in that Coding `[RESULT]` the bounded pending UI verification targets and their owning Coding key so the functional-slice UI gate is recoverable after pause/resume;
 - after the functional-slice Testing UI gate passes, persist one compact UI-verification `[RESULT]` on the functional-slice boundary;
 - when Testing Logic or Testing UI reports a production defect, write a concise durable `[REVISION]` comment on every affected existing Coding work item and keep or return those same items to the resolved active/in-progress state.

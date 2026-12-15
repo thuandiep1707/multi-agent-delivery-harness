@@ -1,0 +1,18 @@
+kind: implementation-contract
+coding-execution-key: "<owner>"
+context-version: "<version>"
+contract-version: "<revision>"
+source-baseline: "<pre-change identity>"
+status: "<ready|no-logic|blocked>"
+interfaces: # [] for no-logic
+  - id: "<boundary>"
+    requirement-refs: []
+    module: "<project-relative path>"
+    export: "<symbol>"
+    kind: "<function|hook|store|other>"
+    parameters: [] # ordered name, type, unit, optionality
+    returns: {} # type, meaning and unit
+    execution: "<sync|async>"
+    errors: []
+    source: "<existing|proposed>"
+reason: null

@@ -139,18 +139,20 @@ Classify each assertion by what it needs to observe. A single Coding key can inc
 
 | Unit type | Example | When Testing Logic writes it |
 | --- | --- | --- |
-| `logic-function` | Compute a discount, validate input, transform data or update state without rendering | Before Coding, from approved examples and a callable JS/TS contract |
+| `logic-function` | Compute a discount, validate input, transform data or update state without rendering | Alongside implementation on an isolated baseline after freezing independent cases and the callable interface |
 | `ui-unit` | Render a component, click a control and check its accessible name, disabled state or displayed result | After Coding, using the component and DOM with the project unit runner |
 
 A form that calculates a price and displays it needs separate calculation and rendering cases. Do not defer logic because it lives in a component file. A pure styling change without an observable DOM assertion may require browser verification alone. Testing UI still owns real-browser end-to-end verification at slice end. The `ui` route denotes that browser gate.
 
-Test Plan owns classification. Main checks phase, owner, context, evidence and allowed route, and returns inconsistent results for reconciliation. The two planning phases have different inputs. Never trigger either from a working-tree diff or a test failure alone.
+Test Plan owns classification. Main checks phase, owner, context, evidence and allowed route, and returns inconsistent results for reconciliation. Independent planning, binding reconciliation and post-change planning have distinct inputs. Never trigger either from a working-tree diff or a test failure alone.
 
-1. **Plan before Coding.** Once authority, examples, dependencies and any required Design evidence are ready, dispatch Test Plan once per Coding key and approved contract version (`unit-plan`, `test-plan-standard` runtime). Supply listed requirements, confirmed examples, public interface, bounded pre-change baseline and runner evidence. Use fresh children without inherited implementation context for planning and authoring before Coding. Exclude implementation reports and candidate changes. Expect `logic` for any non-DOM unit behavior or `none` with a reason when there is none. Record required DOM behaviors for later planning without writing UI tests. A missing expected outcome, callable boundary or runner for a required logic test blocks that work. Do not require a JS function for a UI-only change. Never infer an expectation from implementation.
-2. **Prepare before Coding.** For `logic`, dispatch Testing Logic (`unit-author`) with that plan and an exact test-only lease. Require a prepared report covering every selected case. A baseline failure attributable to missing requested behavior is expected evidence, never a production revision or a pass. Require a working runner and explain any already-passing case. Block on unrelated setup failures that prevent proof. For `none`, Main records the reason in an exempt checkpoint and skips only logic/function preparation and execution. The exemption never waives UI unit tests.
-3. **Freeze before dispatch.** For prepared cases, verify the author diff including new files, release the lease after cleanup, and independently check SHA-256 for all selected tests, fixtures, helpers and runner configuration. Match every planned case ID, input, requirement reference and expectation to the preparation report. For both prepared and exempt checkpoints carry forward deferred DOM requirement references. Retain the unit checkpoint defined in `.protocols/unit-checkpoint.yaml`. For either route pass the checkpoint state and contract version in `issue-handoff.unit-prerequisite`. Capture a fresh Coding baseline including those tests. Exclude protected files from every writable lease, including overlapping work by other agents. Coding receives the contract, examples and forbidden paths. It cannot edit, disable or bypass tests. Verify hashes and scope again on return and after execution. Missing files or drift block completion until reconciled.
+Main must apply [.agents/rules/parallel-unit-delivery.md](.agents/rules/parallel-unit-delivery.md) for dispatch, isolation, evidence, attribution and recovery within one Coding key.
+
+1. **Design and plan together.** Dispatch one read-only Coding `contract` phase alongside independent Test Plan `unit-plan`. Coding owns callable interfaces. Test Plan owns scenarios and expected outcomes.
+2. **Reconcile and freeze.** Test Plan maps cases to the contract in `reconcile`. Main checks identities and freezes both artifacts and bindings before production writes.
+3. **Implement and author together.** Dispatch one Coding `implement` alongside Testing Logic `unit-author` on an isolated baseline for new logic tests. Freeze tests and reconcile the two results before accepting implementation. Exemptions apply only to logic.
 4. **Plan after Coding.** Each accepted implementation result triggers exactly one post-change Test Plan (`plan`, normal runtime routing) using listed docs, actual diff, implementation report and checkpoint. Preserve frozen logic cases. Define UI unit targets from approved outcomes and the rendered interface. Use the implementation only to locate and exercise elements. Plan the separate browser targets. Require `both` when either unit type applies and `ui` only when neither applies, with reasons. Missing required DOM tooling blocks verification, never turns it into a browser-only pass.
-5. **Verify both unit types.** For each selected phase dispatch a fresh Testing Logic child. Run the prepared logic cases read-only (`logic`) against the accepted result. For DOM targets, dispatch `ui-unit` after Coding to author and run component tests under an exact, separate test-only lease. Exclude frozen tests, fixtures, helpers, configuration and production files. Validate the test diff, protected hashes and per-case evidence. Require every selected case to execute and pass on current source. No skip, empty run, changed expectation or stale pass satisfies either phase.
+5. **Verify both unit types.** Dispatch selected Testing Logic phases concurrently when isolated as described in the parallel delivery rule. Run the prepared logic cases read-only (`logic`) against the accepted result. For DOM targets, dispatch `ui-unit` after Coding to author and run component tests under an exact, separate test-only lease. Exclude frozen tests, fixtures, helpers, configuration and production files. Validate the test diff, protected hashes and per-case evidence. Require every selected case to execute and pass on current source. No skip, empty run, changed expectation or stale pass satisfies either phase.
 6. **Complete and verify in the browser.** Persist the Coding result only after every required unit phase passes. Include separate evidence or reasons for each unit type and pending browser targets with owners. Aggregate browser targets into one real-browser gate per functional slice. Preserve the visual-gap gate, browser economy, explicit user waivers and Brain acceptance boundary. Generic checks cannot replace any required phase.
 
 Post-change dispatch under `split-unit` always retains pending browser targets. Validate this mapping before dispatch.
@@ -162,13 +164,12 @@ Post-change dispatch under `split-unit` always retains pending browser targets. 
 | exempt | yes | `both` | `ui-unit` |
 | exempt | no | `ui` | none |
 
-A partial checkpoint cannot authorize Coding. Match every deferred DOM requirement to a post-change target or an explicit reason it requires a real browser. Preserve both phases' evidence when merging reports for the same source.
+Only a frozen decision or validated reuse can authorize implementation. A partial checkpoint cannot authorize verification. Match every deferred DOM requirement to a post-change target or an explicit reason it requires a real browser. Preserve both phases' evidence when merging reports for the same source.
 
 ### Revisions and recovery
 
 - A confirmed production defect from any phase goes through Scrum Master `progress-sync` as `[REVISION]` on the affected Coding keys. Reuse frozen logic cases. After revised Coding, rerun required unit checks, retaining UI tests where valid. Adapt DOM bindings only to approved interface changes. Repeat affected browser verification. Test authors, runners and planners never mutate Jira or own separate work items.
-- On pause, blocker, revision or completion, include the compact unit checkpoint or partial preparation state with the existing Jira checkpoint. Keep test files in working source. Never persist transient handoffs or a second workflow store. On resume verify owner, contract, baseline provenance and hashes before reuse. Retain valid completed evidence for unchanged scope. For in-flight logic changes without prior proof, prepare against a recoverable isolated pre-change baseline before further Coding. If unavailable, block and report the gap. Never claim retroactive test-first evidence.
-- A changed requirement goes through targeted revalidation/replan first. A proven frozen logic test defect requires independent reconciliation against approved examples. Block the affected item, record the reason and replace only invalid cases under a new version against the pre-change baseline. Repeat preparation before further Coding and invalidate affected passes. A failing implementation alone cannot authorize changing a test.
+- Follow the parallel delivery rule for independent branch recovery and versioned corrections. Keep compact evidence in `.protocols/unit-checkpoint.yaml` through Scrum Master. Preserve the existing resume and pause gates.
 
 ### UI gate economy
 
@@ -259,7 +260,7 @@ Main may:
 - choose the next dependency-ready specialist execution unit;
 - compose bounded transient `issue-handoff` objects for durable product work using compact Jira identity, exact Jira read allowlists, and transient execution controls; compose `verification-handoff` objects for transient developer self-verification;
 - route only manifest-allowed internal capabilities justified by current evidence;
-- capture mechanical Git baseline/diff evidence;
+- capture mechanical Git baseline/diff evidence and transfer verified test files unchanged under the parallel delivery rule;
 - reserve and release transient write-scope leases;
 - reconcile specialist reports against assigned scope and required evidence;
 - supervise runtime-resource cleanup;
@@ -344,7 +345,7 @@ Internal execution must use Codex native subagent/multi-agent delegation from Ma
 - A transport error/timeout is not proof that a native spawn had no side effect.
 - Retry a delegation up to **5 total attempts** only when the prior attempt is confirmed side-effect-free.
 - Permit at most one active durable-work child for the same `execution-unit + context-version + role` dispatch identity.
-- For split-unit delivery, allow one unit-plan and at most one unit-author per owner and contract version. Allow one post-change Test Plan and at most one Testing Logic child per selected phase (`logic`, `ui-unit`) per accepted Coding result, and one Testing UI child per slice gate. Apply side-effect-safe retry rules to each phase separately.
+- For split-unit delivery, allow one independent unit-plan, one binding-only reconcile and at most one unit-author per owner and contract revision. Allow one post-change Test Plan and at most one Testing Logic child per selected phase (`logic`, `ui-unit`) per accepted Coding result, and one Testing UI child per slice gate. Apply side-effect-safe retry rules to each phase separately.
 - If absence cannot be proven after an ambiguous spawn result, block rather than blind-spawn a duplicate.
 - A failed spawn is not authorization for Main to execute the delegated child role itself.
 
@@ -461,9 +462,9 @@ For `new`:
 4. Scrum Master discovers the current Jira project schema, creates/reconciles the semantic work graph, performs authorized Jira mutations, and returns compact `jira-work-report`.
 5. Main retires Scrum Master and routes the smallest valid internal capabilities for dependency-ready execution units.
 6. Before dispatching a Coding work item, Main uses Scrum Master `progress-sync` when needed to move that same Jira work item from its project-valid todo/open state into the resolved active/in-progress state.
-7. Before Coding, enforce the split-unit logic/function preparation and freeze above. Main dispatches dependency-ready specialists, respecting runtime capacity and write-scope leases.
+7. Run the split-unit pairs and join above for one Coding key at a time. Preserve the specialist capacity and lease rules.
 8. For each returned durable-work specialist result, Main verifies assigned scope, context-version, protocol/evidence validity, source diff, runtime cleanup, and that the child is no longer running.
-9. Each accepted Coding result triggers exactly one post-change Test Plan cycle. Main composes a bounded `verification-handoff` from the relevant docs, source diff/current source, and implementation report.
+9. Each accepted Coding implementation result triggers exactly one post-change Test Plan cycle. Main composes a bounded `verification-handoff` from the relevant docs, source diff/current source, and implementation report.
 10. Follow the split-unit plan. Run frozen logic tests read-only when present. Write and run required DOM unit tests after Coding, even with a logic exemption.
 11. On a production defect, apply the revision path above and retain the original unit expectations.
 12. When all required unit phases pass or both are justifiably omitted, Main dispatches Scrum Master `progress-sync` to persist the Coding `[RESULT]` and complete that Coding work item. If Test Plan selected UI, the `[RESULT]` must also persist the bounded pending UI verification targets and their owning Coding key so they survive pause/resume.
@@ -608,7 +609,7 @@ Test Plan owns the phase-specific routes above. Main routes valid results mechan
 
 ### Test Plan runtime profiles
 
-Test Plan remains one logical role. Main must select its runtime model and reasoning effort before every post-change Test Plan dispatch using only structured workflow/implementation evidence already available for the accepted Coding result. The Test Plan agent config must not pin a model or reasoning effort that overrides this routing.
+Test Plan remains one logical role. Use `test-plan-standard` for unit-plan and reconcile. Select the profile before every post-change Test Plan dispatch using only structured workflow/implementation evidence already available for the accepted Coding result. The Test Plan agent config must not pin a model or reasoning effort that overrides this routing.
 
 | Profile | Model | Reasoning effort | Promotion trigger |
 | --- | --- | --- | --- |

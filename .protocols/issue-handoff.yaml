@@ -28,7 +28,11 @@ dependencies:
 internal-capabilities: []
 acceptance-criteria: []
 verification-profile: null # split-unit for Coding
-unit-prerequisite: null # Coding: {contract-version, state: prepared|exempt}, logic only, defer DOM tests until after Coding
+coding-phase: null # contract (read only) | implement, only for split-unit Coding
+source-baseline: null
+contract-version: null
+implementation-contract: null # implement only, no independent cases
+unit-prerequisite: null # implement only: {decision: frozen, contract-sha256, context-version, contract-version}
 validation-baseline: []
 required-validation: []
 required-capabilities: []

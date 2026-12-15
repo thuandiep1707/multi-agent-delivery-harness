@@ -14,6 +14,7 @@ reconciliation:
 completed-scope: []
 remaining-scope: []
 validation-state: []
+unit-checkpoint: null # split-unit branch states and recoverable evidence, no scratch paths
 blockers: []
 next:
   jira-key: ""

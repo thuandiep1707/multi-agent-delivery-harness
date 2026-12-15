@@ -1,10 +1,12 @@
 kind: test-plan-artifact
 coding-execution-key: "<coding-execution-key>"
 context-version: "<version>"
-phase: "<unit-plan|plan>"
+phase: "<unit-plan|reconcile|plan>"
 contract-version: null
+bindings: [] # reconcile only: [{case-id, interface-id, argument-mapping, result-path}]
+binding-gaps: [] # unresolved => blocked, preserve original cases
 exemption-reason: null # required for unit-plan none
-deferred-dom-requirements: [] # unit-plan only, requirement references for post-change planning
+deferred-dom-requirements: [] # retain through reconcile, requirement references for post-change planning
 unit-phases: [] # post-change subset of [logic, ui-unit]. Nonempty => both, empty => ui
 unit-omissions: {} # post-change reasons keyed by omitted unit phase
 plan-mode: "<initial|delta-revalidation>"
@@ -21,7 +23,7 @@ source:
 testing-route: "<none|logic|ui|both>"
 
 verification-timing:
-  logic: "<prepare-before-coding|after-coding|not-required>"
+  logic: "<author-alongside-coding|after-coding|not-required>"
   ui-unit: "<after-coding|not-required>"
   ui: "<functional-slice-end|not-required>" # browser only
 
@@ -31,7 +33,7 @@ verification-targets:
     evidence-source: []
     unit-type: null # logic-function | ui-unit. Leave null for browser targets
     test-layers: [] # unit|component|integration|browser
-    scenarios: [] # unit cases: [{id, input, expected, requirement-ref, public-interface}]
+    scenarios: [] # unit cases: [{id, input, expected, requirement-ref}]
     evidence-required: []
 
 test-write-scope:

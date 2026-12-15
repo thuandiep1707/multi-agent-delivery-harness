@@ -1,8 +1,9 @@
 name: testing-logic
 role: developer-logic-self-test
-description: "Write logic tests before Coding, then run them and author DOM unit tests after Coding."
+description: "Write logic tests alongside implementation on an isolated baseline and verify both unit types after joining."
 accepts:
   - verification-handoff
+  - implementation-contract
   - unit-checkpoint
   - test-plan-artifact
   - product-source
@@ -16,6 +17,7 @@ produces:
 context:
   allowed:
     - transient-verification-handoff
+    - implementation-contract
     - unit-checkpoint
     - approved-test-plan-evidence
     - bounded-product-source

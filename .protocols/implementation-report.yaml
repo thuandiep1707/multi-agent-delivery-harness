@@ -2,6 +2,9 @@ kind: implementation-report
 jira-execution-key: "<execution-unit-key>"
 context-version: "<version>"
 status: "<completed|blocked|failed>"
+contract-version: null
+contract-sha256: null
+contract-conformance: null # matched | change-required, describe affected interface IDs in deviations
 implemented-behavior: []
 changed-files: []
 public-contracts: [] # changed logical contracts crossing the assigned implementation ownership boundary; exclude local/internal interfaces and implementation-only refactors

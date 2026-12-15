@@ -44,7 +44,7 @@ Chỉ các entry point dưới `.agents/skills/` được expose cho user qua `$
 
 | Capability | Responsibility |
 | --- | --- |
-| `plan-frontend-testing` | Plan logic cases before Coding and DOM unit tests and browser checks after Coding |
+| `plan-frontend-testing` | Plan logic cases alongside contract design and DOM unit tests and browser checks after Coding |
 
 ### Coding
 

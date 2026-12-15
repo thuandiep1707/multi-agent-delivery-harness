@@ -1,10 +1,11 @@
 name: test-plan
 role: developer-self-verification-planner
-description: "Plan logic tests before Coding and DOM unit tests and browser checks after Coding."
+description: "Plan independent logic cases, reconcile callable interfaces, then plan DOM and browser checks."
 accepts:
   - verification-handoff
   - unit-checkpoint
-  - approved-contract
+  - implementation-contract
+  - confirmed-examples
   - implementation-report
   - previous-test-plan
   - previous-test-reports
@@ -14,8 +15,9 @@ produces:
 context:
   allowed:
     - transient-verification-handoff
+    - implementation-contract
     - unit-checkpoint
-    - approved-contract
+    - confirmed-examples
     - handoff-listed-relevant-documents
     - bounded-source-diff
     - bounded-source-read

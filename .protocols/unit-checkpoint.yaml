@@ -6,7 +6,17 @@ contract-version: "<approved contract and case revision>"
 deferred-dom-requirements: [] # preserved even with exempt logic
 requirements: [] # stable references to approved rules/examples
 source-baseline: "<recoverable pre-change source identity>"
-state: "<partial|prepared|exempt>" # applies only to pre-Coding logic/function cases
+decision: "<pending|frozen>"
+implementation-contract: null # compact contract or durable reference
+behavioral-cases: [] # frozen inputs, outcomes, ids and sources or recoverable references
+bindings: []
+frozen-digests: null # {contract-sha256, cases-sha256, bindings-sha256}
+branches:
+  production: {status: pending, source-evidence: []}
+  authoring: {status: pending, source-evidence: []}
+# branch statuses: pending | partial | completed | blocked | exempt
+joined: false
+state: "<partial|prepared|exempt>" # test preparation, independent of the decision
 exemption-reason: null # required for exempt, no logic cases or command then
 cases: # nonempty for prepared, [] for exempt
   - id: "<planned case id>"
@@ -14,6 +24,7 @@ cases: # nonempty for prepared, [] for exempt
     expected: null
     requirement-ref: ""
     public-interface: ""
+    assertion-evidence: []
     test-selector: ""
     baseline-outcome: ""
     evidence: []

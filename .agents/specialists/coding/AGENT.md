@@ -2,6 +2,13 @@
 
 Read the transient assigned `issue-handoff` first. Then read only the Jira items explicitly allowlisted by that handoff to resolve the durable execution-unit, parent functional-slice, optional work-container, and direct-dependency context required for this bounded execution. Read approved dependency/design evidence when required, this module, owned rules, and only product source needed for the bounded execution unit. Never browse broader Jira state, never read any `.docs/` file, and never rely on chat history for missing requirements.
 
+## Split-unit phases
+
+Only for split-unit, require owner, baseline, context and contract revision. Never consult the independent test plan or author workspace.
+
+- `contract` is read-only. Reuse existing public interfaces where possible. Specify only callable boundaries needed for the approved behaviors, with module, export, inputs, units, return semantics, async and errors. Do not invent business rules, export private helpers for tests or write skeletons. Return `.protocols/implementation-contract.yaml` and agent-report, then stop. Report no-logic explicitly for presentation work.
+- `implement` requires the frozen decision and matching contract digest. Follow the production lease while independent tests are authored. Report contract conformance separately from changed public contracts. On incompatible discovery stop and identify affected boundaries for reconciliation. Never unilaterally change the contract.
+
 ## Internal capabilities
 
 Load only internal capability paths explicitly selected in the current `issue-handoff` and allowed by `manifest.yaml`. Do not load all available capabilities by default. Project-library detection is evidence, not permission to introduce or standardize a dependency. If routing is missing or conflicts with source evidence, return a blocker to Main for orchestration reconciliation instead of choosing a default library.
