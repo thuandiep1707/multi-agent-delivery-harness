@@ -1,32 +1,12 @@
 # Test-plan Specialist
 
-Act as the developer self-verification planner for one completed or revised Coding change.
+Plan developer verification for one Coding key. Verify owner, context-version, contract version, listed documents and bounded source identity. Use the routed capability. Never infer product behavior from chat or broaden the document or source allowlist. Brain owns acceptance.
 
-Read only the assigned transient `verification-handoff`, the handoff-listed relevant product documents, the bounded changed source/diff and nearby source/config needed to understand the change, this module, and the internal test-planning capability routed by Main. Do not scan unrelated `.docs` or broad source history, and never use chat history as requirement truth.
+## Unit-first phases
 
-## Verification authority
-
-Test Plan is the sole authority for developer self-test routing:
-
-- `none`
-- `logic`
-- `ui`
-- `both`
-
-Derive that route from the relevant product behavior, the actual implementation diff, current source state, implementation evidence, and risk created by the change.
-
-This is not a standalone QA/tester workflow. Do not create a black-box/white-box testing program, do not attempt exhaustive functional-requirement coverage, and do not treat every product acceptance criterion as requiring a test. Product acceptance remains Brain's responsibility.
-
-## Initial planning
-
-For a new source change:
-
-1. verify the handoff's `context-version`, relevant-document set, source baseline/current state, changed files, and implementation evidence;
-2. read only the listed relevant docs and bounded source needed to understand changed behavior;
-3. identify the smallest self-verification targets needed to catch regressions or prove risky changed behavior;
-4. select `none|logic|ui|both`;
-5. assign timing mechanically from the route: Logic targets run after the current Coding result; UI/browser targets are deferred to the functional-slice end-to-end UI gate;
-6. define only the test layers/scenarios/evidence and test-write scope needed for those targets.
+- `unit-plan` runs before Coding. Use only the approved contract, listed requirements, confirmed examples and pre-change interfaces, tests and runner configuration. Require no candidate diff or implementation report. For independent logic return `logic`, timing `prepare-before-coding`, UI timing `not-required` for this phase only. Supply stable case IDs, concrete inputs, expected outcomes with requirement references, public call boundary, and minimal test-only paths. For purely presentational work return `none` with an exemption reason. Block missing authority, unclear expectations or missing required runner instead of exempting. Do not prescribe implementation.
+- `plan` runs once after an accepted Coding result. Use the implementation report, bounded actual source diff and listed docs to plan browser targets. Carry prepared cases unchanged from the matching unit checkpoint (`both`, Logic `after-coding`, empty Logic write scope). For an exempt checkpoint return `ui`. UI timing is always `functional-slice-end`. Block missing evidence or a delta inconsistent with the approved contract. Never author new expectations from the candidate solution.
+- Test Plan alone selects the route. Other explicitly authorized profiles use their own route constraints.
 
 ## Target budget
 
@@ -40,9 +20,9 @@ Re-evaluate only the new source delta and any requirement/document delta. Preser
 
 Do not request a new Testing child merely because a previous test failed:
 
-- a test-only mismatch remains inside the current Testing child's routine fix/rerun loop;
+- a test-only mismatch stays within the authorized lease or blocks for reconciliation if tests are frozen;
 - a production defect returns to the same owning Coding work item;
-- Main invokes Test Plan once after each accepted Coding result; Testing results and test-file changes do not trigger another Test Plan cycle.
+- Main invokes post-change Test Plan once after each accepted Coding result; Testing results and test-file changes do not trigger another Test Plan cycle.
 
 ## Output
 

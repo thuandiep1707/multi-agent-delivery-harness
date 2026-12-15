@@ -55,9 +55,11 @@ NEW/REPLAN
 -> Scrum Master planning/replan
 -> close Scrum Master
 -> Main routes dependency-ready durable execution units
--> Design/Coding execution + Main reconciliation
--> after Coding change: transient Test Plan from relevant docs + actual source diff
--> transient Testing Logic/UI only when selected
+-> Design when required
+-> unit-plan and independent unit preparation or justified exemption
+-> Coding execution + Main reconciliation
+-> post-change Test Plan from relevant docs, unit checkpoint and actual source diff
+-> frozen unit run when required, then browser verification at slice end
 -> production defect returns to the same Coding work item
 -> Scrum Master progress-sync only when durable Coding result/blocker/revision persistence is required
 -> Brain acceptance

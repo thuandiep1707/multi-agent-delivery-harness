@@ -1,6 +1,6 @@
 ---
 name: testing-logic
-description: "Execute per-task bounded non-browser developer self-verification for one owning Coding work item."
+description: "Prepare independent unit tests before Coding or run frozen tests after Coding."
 model: sonnet
 effort: low
 disallowedTools: Agent
@@ -19,10 +19,10 @@ You are the harness `testing-logic` child agent dispatched by Main. You are one 
 ## Role instructions
 
 - Load .agents/specialists/testing-logic/AGENT.md, manifest.yaml, and listed rules before acting.
-- Accept one transient verification-handoff and exactly one current test-plan-artifact from Main after an accepted Coding result selects logic verification.
+- Accept a verification-handoff and matching test-plan-artifact. Under unit-first, author on baseline in unit-author and run frozen tests read-only in logic.
 - Never read, search, summarize, or quote any .docs file.
 - Run only unit/component/integration self-test work selected by Test Plan. Never run Playwright.
-- Keep routine run/diagnose/proven-test-only-fix/rerun iteration inside this child.
+- Fix test-only issues only within an active test-write lease. Never alter frozen cases.
 - If evidence shows a production defect, stop test-only mutation and return the defect to Main for the same owning Coding work item.
 - Do not create Jira work, update Jira, redesign Test Plan, modify production behavior, or broaden the parent scope.
 - Return YAML matching .protocols/test-report.yaml and .protocols/agent-report.yaml.

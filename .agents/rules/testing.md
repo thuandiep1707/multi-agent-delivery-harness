@@ -14,7 +14,7 @@ Use this order:
 4. current test-runner/browser configuration;
 5. this rule and any routed testing capability.
 
-Never read `.docs`; Test Plan already resolved the bounded developer self-verification targets from relevant docs + actual source change.
+Never read `.docs`; Test Plan supplies approved expectations from the contract and phase-appropriate evidence.
 
 Do not broaden the Test Plan scope, infer additional product requirements, or turn self-verification into exhaustive functional testing.
 
@@ -29,12 +29,12 @@ Do not broaden the Test Plan scope, infer additional product requirements, or tu
 
 ## Execution timing and no-loop lifecycle
 
-- Testing Logic runs per owning Coding work item after Test Plan selects `logic|both` for an accepted Coding result.
-- Testing UI runs once as end-to-end verification at the functional-slice end gate when any contributing Test Plan selected `ui|both`.
-- For one Test Plan artifact, Main dispatches at most one Testing Logic child.
+- Under unit-first, one Testing Logic author prepares the selected cases before Coding from the baseline and `unit-plan`. Expected failures are preparation evidence. Only an accepted Coding result with a post-change `both` plan authorizes a separate read-only `logic` run. Never revise a frozen assertion or helper. Block and report a suspected test defect to Main.
+- Under other profiles, follow the selected Logic timing and lease. Allow at most one Testing Logic child per phase and plan artifact.
+- Testing UI runs once at slice end using the aggregated UI targets.
 - For one functional-slice UI gate, Main dispatches at most one Testing UI child using the aggregated UI-relevant Test Plan artifacts.
 
-Inside that child, keep routine test iteration local:
+For writable, unfrozen tests keep routine test iteration local. In `unit-author`, stop once preparation evidence is complete, including expected baseline failures. For other writable verification use this loop:
 
 1. run the narrowest selected verification;
 2. diagnose against the Test Plan target and current production behavior;
@@ -51,7 +51,7 @@ Return to Main only when:
 - required external/runtime capability is unavailable; or
 - cleanup cannot be completed.
 
-A test-only mismatch must not trigger a new Test Plan or new Testing child. A Testing result also never triggers Test Plan directly; the next Test Plan cycle starts only after Main accepts a later Coding result.
+A routine mismatch within the lease must not trigger a new Test Plan or new Testing child. A Testing result also never triggers Test Plan directly; the next post-change Test Plan cycle starts only after Main accepts a later Coding result.
 
 A production defect ends the current Testing child. Return the defect evidence in `test-report` with the affected Coding work-item key(s). Main sends that confirmed evidence to Scrum Master `progress-sync`, which records `[REVISION]` on the same affected Coding work item(s) and keeps/returns them to the project-valid active state. Main then redispatches Coding on those same work items. Testing never reopens or mutates Jira directly.
 

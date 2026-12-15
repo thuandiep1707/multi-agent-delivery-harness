@@ -1,6 +1,9 @@
 kind: test-plan-artifact
 coding-execution-key: "<coding-execution-key>"
 context-version: "<version>"
+phase: "<unit-plan|plan>"
+contract-version: null
+exemption-reason: null # required for unit-plan none
 plan-mode: "<initial|delta-revalidation>"
 
 documents:
@@ -15,7 +18,7 @@ source:
 testing-route: "<none|logic|ui|both>"
 
 verification-timing:
-  logic: "<after-coding|not-required>"
+  logic: "<prepare-before-coding|after-coding|not-required>"
   ui: "<functional-slice-end|not-required>"
 
 verification-targets:
@@ -23,7 +26,7 @@ verification-targets:
     behavior-or-risk: ""
     evidence-source: []
     test-layers: [] # unit|component|integration|browser
-    scenarios: []
+    scenarios: [] # unit cases: [{id, input, expected, requirement-ref, public-interface}]
     evidence-required: []
 
 test-write-scope:

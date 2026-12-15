@@ -45,6 +45,7 @@ results:
     summary: ""
     validation-state: []
     pending-ui-targets: []
+    unit-checkpoint: null # latest owner evidence including from handoff/revision/blocker when resuming
 
 pause-checkpoint: null
 blockers: []

@@ -31,6 +31,10 @@ Load detailed references only when required by the selected target:
 
 Do not load every reference by default.
 
+## Unit-first execution
+
+For `unit-author`, use the pre-change baseline and only unit targets. Follow the specialist preparation rules, report expected failures as `prepared` and stop. For unit-first `logic`, the checkpoint fixes the command, case identities and protected files. Execute read-only and report any mismatch. The edit loop below never applies to frozen tests.
+
 ## Iteration
 
 Keep routine run/diagnose/proven-test-only-fix/rerun work inside the same Testing Logic child.

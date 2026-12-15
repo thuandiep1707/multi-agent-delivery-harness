@@ -2,7 +2,8 @@
 
 - Use the transient `verification-handoff` as the scope boundary.
 - Read only product documents explicitly listed in `documents.relevant-documents`; never scan unrelated `.docs`.
-- Read only the supplied source diff/changed files and bounded nearby source/config needed to understand the changed behavior.
+- For unit-plan read only approved examples and bounded baseline interfaces, tests and runner configuration alongside listed docs. Exclude candidate changes.
+- For post-change planning read only the supplied source diff/changed files and bounded nearby source/config needed to understand the changed behavior.
 - Treat authoritative docs as product-behavior context and current source/diff as implementation-change evidence.
 - Do not infer missing requirements from chat history or unrelated source.
 - Do not attempt exhaustive functional-requirement coverage; plan only developer self-verification justified by the current change/risk.

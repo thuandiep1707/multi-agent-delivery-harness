@@ -1,13 +1,15 @@
 ---
 name: plan-frontend-testing
-description: Plan the smallest developer self-verification scope for one Coding change from bounded relevant product docs, the actual source diff/current source, implementation evidence, and prior verification evidence. Use only for Test Plan; do not write or execute tests.
+description: Plan pre-change unit cases from approved contracts and post-change verification from bounded implementation evidence. Use only for Test Plan; do not write or execute tests.
 ---
 
 # Plan Frontend Testing
 
 ## Purpose
 
-Plan developer self-verification for the current implementation change.
+For `unit-plan`, follow the pre-change phase in the Test Plan module. Return only unit cases grounded in the approved contract (`logic`) or a justified presentation exemption (`none`). Stop before the post-change instructions below.
+
+For unit-first `plan`, preserve the frozen cases and empty Logic write scope. Select `both` for prepared cases or `ui` for an exemption, including on revisions. Apply the following risk selection to UI only. Broader routes apply only to other authorized profiles.
 
 This capability does not define a standalone tester/QA workflow. It does not attempt exhaustive functional-requirement testing and does not replace Brain final acceptance.
 

@@ -1,11 +1,15 @@
 kind: verification-handoff
 working-project: "<project-name>"
 context-version: "<version>"
-phase: "<plan|logic|ui>"
+profile: "unit-first"
+phase: "<unit-plan|unit-author|plan|logic|ui>"
+contract-version: null # required except for aggregated UI under unit-first
+approved-contract: null # unit-plan only: public interface and confirmed examples
+unit-checkpoint: null # required for unit-first plan/logic, see unit-checkpoint.yaml
 
 parent:
   functional-slice-key: "<functional-slice-key>"
-  coding-execution-keys: [] # exactly one for plan/logic; one-or-more aggregated owners for final UI
+  coding-execution-keys: [] # exactly one for each non-UI phase; one-or-more aggregated owners for final UI
 
 documents:
   relevant-documents: []
@@ -13,14 +17,14 @@ documents:
 
 source:
   baseline: "<pre-change-source-state>"
-  current: "<current-source-state>"
+  current: "<current-source-state>" # unit-plan/unit-author: baseline only, no candidate diff or implementation evidence
   changed-files: []
   diff-evidence: []
   allowed-read-paths: []
 
 implementation-evidence:
   implementation-report: null # plan/logic path
-  test-plan-artifact: null     # logic path
+  test-plan-artifact: null     # unit-author or logic path
   durable-ui-targets: []       # final UI path; persisted from completed Coding results
   previous-test-reports: []
 

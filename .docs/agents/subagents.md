@@ -23,7 +23,7 @@ Lifecycle state remains separate from execution intent.
 | Brain | `brain` | Analyze authoritative product context, detect implementation environment, targeted revalidation, and final acceptance |
 | Scrum Master | `scrum-master` | Create/reconcile Jira work graph and perform authorized durable Jira mutations; return compact Jira work state to Main |
 | Design | `design` | Use connected design provider and return design evidence |
-| Test plan | `test-plan` | Transiently decide the smallest developer self-verification route/scope for a Coding change from bounded relevant docs + actual source diff |
+| Test plan | `test-plan` | Transiently decide the smallest developer self-verification route/scope for a Coding change from approved examples before Coding and the bounded diff after Coding |
 | Coding | `coding` | Implement one bounded durable Coding execution unit using routed internal capabilities |
 | Testing Logic | `testing-logic` | Transient per-Coding-work-item non-browser self-test gate selected by Test Plan |
 | Testing UI | `testing-ui` | Transient end-to-end real-browser gate for the functional slice using deferred UI targets |
@@ -91,7 +91,7 @@ Functional slices remain scope/acceptance boundaries. Durable product specialist
 
 Test Plan and Testing Logic are transiently attached to an owning Coding work item; Testing UI is a transient functional-slice end gate aggregating UI targets from completed Coding work items. None of them is a separate Jira work item or expands the durable work graph.
 
-Test Plan remains one logical agent. Main selects its runtime compute profile before each dispatch from the structured signals already available for that accepted Coding result; the authoritative profile mapping and promotion rules live in `AGENTS.md`. Runtime routing does not change Test Plan verification authority, context boundaries, or protocol behavior.
+Test Plan remains one logical agent. Main selects its runtime compute profile before each dispatch using standard for unit-plan and structured implementation signals after Coding; the authoritative profile mapping and promotion rules live in `AGENTS.md`. Runtime routing does not change Test Plan verification authority, context boundaries, or protocol behavior.
 
 
 Scrum Master creates or reconciles the Jira graph. Main decides execution order from confirmed Jira work state and dependency readiness.
@@ -102,7 +102,7 @@ Brain may read authoritative documentation plus bounded source/config evidence r
 
 Scrum Master receives the approved analysis/workflow request necessary to create or reconcile Jira state and returns a compact Jira work report.
 
-Design/Coding remain bounded by their durable issue handoff and may resolve durable execution context only from the exact Jira keys allowlisted by that handoff. Test Plan is the explicit exception to the normal specialist document boundary: it may read only the relevant product documents listed in its transient verification handoff plus the bounded actual source diff/current source needed to plan self-verification. Testing Logic/UI do not read product docs and consume Test Plan's bounded targets. No specialist may use chat history as requirement truth.
+Design/Coding remain bounded by their durable issue handoff and may resolve durable execution context only from the exact Jira keys allowlisted by that handoff. Test Plan is the explicit exception to the normal specialist document boundary: it may read only the relevant product documents listed in its transient verification handoff plus the bounded baseline or post-change diff needed to plan self-verification. Testing Logic/UI do not read product docs and consume Test Plan's bounded targets. No specialist may use chat history as requirement truth.
 
 ## Delivery sequence
 
@@ -113,11 +113,12 @@ $frontend-delivery
 → close Brain
 → Scrum Master creates/reconciles Jira work graph
 → close Scrum Master
-→ Main dispatches dependency-ready durable product work
-   ├─ Coding
-   └─ Design
-→ after each accepted Coding result: transient Test Plan
-→ Logic target: Testing Logic now, per Coding work item
+→ Design when required
+→ Test Plan on approved contract and baseline
+→ Testing Logic prepares unit tests before Coding unless presentation-only exemption
+→ Main freezes tests and dispatches Coding
+→ after each accepted Coding result: post-change Test Plan
+→ Logic target: run frozen cases read-only
 → UI target: persist pending UI evidence with Coding result
 → after all durable work in slice: one end-to-end Testing UI gate
 → production defect -> `[REVISION]` on affected existing Coding work item(s)

@@ -44,7 +44,7 @@ Chỉ các entry point dưới `.agents/skills/` được expose cho user qua `$
 
 | Capability | Responsibility |
 | --- | --- |
-| `plan-frontend-testing` | Decide the smallest developer self-verification route/scope from bounded relevant docs + actual Coding source change |
+| `plan-frontend-testing` | Plan unit cases from approved examples before Coding and browser checks from the actual change |
 
 ### Coding
 

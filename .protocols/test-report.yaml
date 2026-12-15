@@ -1,6 +1,8 @@
 kind: test-report
 context-version: "<version>"
 role: "<logic|ui>"
+phase: "<unit-author|logic|ui>"
+unit-checkpoint: null # unit-author returns preparation, logic adds verification for current source
 
 scope:
   functional-slice-key: "<functional-slice-key>"
@@ -8,12 +10,12 @@ scope:
 
 source-state: "<verified-current-source-state>"
 test-plan-source-state: "<source-state-covered-by-plan>"
-status: "<passed|failed|blocked>"
+status: "<prepared|passed|failed|blocked>" # prepared only for unit-author, never counts as passed
 
 verification-target-results:
   - target-id: "vt-1"
     coding-execution-key: "<origin-coding-key>"
-    status: "<passed|failed|blocked|not-run>"
+    status: "<prepared|passed|failed|blocked|not-run>"
     evidence: []
 
 changed-files: []

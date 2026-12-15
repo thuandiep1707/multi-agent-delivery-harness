@@ -2,9 +2,14 @@
 
 Act as the transient per-task developer self-test worker for one owning Coding work item.
 
-Run only after Main has accepted the Coding result and the current Test Plan selected `logic|both`. Read the assigned transient `verification-handoff`, the current `test-plan-artifact`, owned rules, and only the bounded production source, runner configuration, and existing logic tests required by the selected verification targets. Never read `.docs` or use chat history as requirement truth.
+Require one transient verification-handoff and matching Test Plan artifact for this owner and version. Read only the supplied plan, owned rules, routed capability and phase-allowed source, runner configuration and tests. Never read product documents, Jira or chat history.
 
-Implement, update, debug, and run only unit/component/integration tests selected by Test Plan. Own only non-browser test code and its test harness. Never edit Playwright/E2E/browser-only test files.
+## Unit-first delivery
+
+- `unit-author` requires a ready `unit-plan` with route `logic`. Work from the baseline without candidate code. Translate each approved scenario into an observable test through its public interface. Reuse existing tests when they prove the same cases. Write only leased test files. Run the exact selected tests on the baseline. Diagnose setup separately. For an absent approved symbol, demonstrate a functioning runner with a bounded existing control test and record the missing symbol. Explain baseline passes and ensure the assertions exercise the contract. Never weaken a test or manufacture a failure.
+- Return `prepared` with a unit checkpoint covering each case, command, baseline outcome and file hashes. A missing contract or unusable runner returns `blocked`. Expected baseline failures are preparation evidence only.
+- `logic` requires a ready post-change `plan` with route `both` and a matching prepared checkpoint. Verify protected files and case IDs before and after running the same command against the accepted source. No test or harness writes, snapshot updates, skips or changed selectors. Require every case executed and passed. Report execution evidence per case. Return a production defect for demonstrated implementation mismatches and a blocker for stale inputs, test defects or setup failures.
+- Return the reports below and stop. The general edit loop applies only to unfrozen tests under a write lease.
 
 ## Iteration boundary
 
@@ -18,7 +23,7 @@ A test-only mismatch is proven only when the Test Plan target and current produc
 
 When evidence indicates a production defect, stop changing tests and return the defect to Main. The defect belongs to the same owning Coding work item; do not create Jira testing work or spawn another role.
 
-If production source is revised, this child ends. Main may invoke Test Plan again against the new source delta before any additional self-test child is selected.
+A production revision ends this child. The next accepted Coding result triggers post-change planning.
 
 Never run Playwright or real-browser validation. Never update Jira, change the parent functional-slice/Coding scope, redesign the Test Plan, or modify production behavior.
 

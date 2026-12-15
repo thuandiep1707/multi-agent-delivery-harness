@@ -1,8 +1,10 @@
 name: test-plan
 role: developer-self-verification-planner
-description: Decide the smallest developer self-test route and scope for one Coding change from bounded relevant docs plus the actual source change.
+description: "Plan unit cases before Coding and browser verification from the accepted change."
 accepts:
   - verification-handoff
+  - unit-checkpoint
+  - approved-contract
   - implementation-report
   - previous-test-plan
   - previous-test-reports
@@ -12,6 +14,8 @@ produces:
 context:
   allowed:
     - transient-verification-handoff
+    - unit-checkpoint
+    - approved-contract
     - handoff-listed-relevant-documents
     - bounded-source-diff
     - bounded-source-read

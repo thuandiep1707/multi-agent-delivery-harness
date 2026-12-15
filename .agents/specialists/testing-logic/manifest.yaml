@@ -1,12 +1,14 @@
 name: testing-logic
 role: developer-logic-self-test
-description: Execute per-task bounded non-browser developer self-verification for one owning Coding work item after Test Plan selects logic coverage.
+description: "Prepare independent unit tests before Coding or run frozen tests after Coding."
 accepts:
   - verification-handoff
+  - unit-checkpoint
   - test-plan-artifact
   - product-source
   - test-runner-configuration
 produces:
+  - unit-checkpoint
   - test-code-change
   - test-report
   - agent-report
@@ -14,6 +16,7 @@ produces:
 context:
   allowed:
     - transient-verification-handoff
+    - unit-checkpoint
     - approved-test-plan-evidence
     - bounded-product-source
     - existing-logic-tests
