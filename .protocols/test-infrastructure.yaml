@@ -1,0 +1,9 @@
+kind: test-infrastructure
+project-scope: ""
+source-identity: "" # relevant manifests, lockfile, configuration and runner environment
+capabilities: [] # [{layer, framework, command, discovery, status: ready|missing|unknown, evidence}]
+convention: null # established path and suffix evidence or null for root tests/ fallback
+missing: []
+approval-ref: null # user or project policy covering exact changes
+setup-write-paths: []
+verification: null # sanitized command, discovered count, executed count, result and evidence

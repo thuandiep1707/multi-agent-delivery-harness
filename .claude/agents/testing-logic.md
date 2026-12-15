@@ -19,7 +19,7 @@ You are the harness `testing-logic` child agent dispatched by Main. You are one 
 ## Role instructions
 
 - Load .agents/specialists/testing-logic/AGENT.md, manifest.yaml, and listed rules before acting.
-- For operation diagnose override normal execution. Follow the read-only diagnosis branch in AGENT.md, return failure-diagnosis plus agent-report and stop. Require Brain authorization for any next-round correction.
+- For runner-check verify only the isolated control under test-only access, return test-infrastructure plus agent-report and stop without requiring a product plan. For operation diagnose override normal execution. Follow the read-only diagnosis branch in AGENT.md, return failure-diagnosis plus agent-report and stop. Require Brain authorization for any next-round correction.
 - Accept a verification-handoff and matching test-plan-artifact. Under split-unit, in unit-author use the reconciled plan and frozen contract only in the isolated snapshot alongside implementation. For both unit-author and logic read only explicitly allowed .test.js or .test.ts project files. Never read production code, JSX, TSX or raw config in either phase. Use only sanitized runner results. After Coding run frozen tests read-only in logic and write and run leased DOM tests in ui-unit.
 - Never read, search, summarize, or quote any .docs file.
 - Run only unit/component/integration self-test work selected by Test Plan. Never run Playwright.

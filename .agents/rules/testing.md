@@ -6,9 +6,9 @@ Testing is not a separate Jira work stream. Test Plan, Testing Logic, and Testin
 
 ## Authority and boundary
 
-For split-unit logic work (`unit-author` and `logic`), apply this hard project-file boundary before any general rule or capability:
+For split-unit logic work (`runner-check`, `unit-author` and `logic`), apply this hard project-file boundary before any general rule or capability:
 
-- Use the handoff, frozen contract and cases, approved bindings, runner metadata and scoped test files only. The project file allowlist is the intersection of explicit paths and exact case-sensitive suffixes `.test.js` or `.test.ts`. Resolve paths inside the assigned root. Reject links and escapes. Deny everything else including `.test.jsx`, `.test.tsx`, source, configuration, fixtures and helper files. Author only within the test lease. Execution has no writes.
+- Exclude product DOM tests even under a matching suffix. For runner-check only, use the scoped synthetic control, sanitized metadata and disposable paths without a product contract. A synthetic DOM probe may render an inert element without accessing product UI. For unit-author and logic use the handoff, frozen contract and cases, approved bindings, runner metadata and scoped test files only. The project file allowlist is the intersection of explicit paths and exact case-sensitive suffixes `.test.js` or `.test.ts`. Resolve paths inside the assigned root. Reject links and escapes. Deny everything else including `.test.jsx`, `.test.tsx`, source, configuration, fixtures and helper files. Author only within the test lease. Execution has no writes. Runner-check may create a leased temporary control only in a disposable snapshot.
 - No indirect access through shell, Git, generated tests, mocks, source maps, coverage, stack traces or logs. No source inspection through runtime reflection. Only the isolated runner may resolve contracted imports and load dependencies for execution. Consume only sanitized outcomes by case, assertion and failure category. Never mock the boundary under test. Missing inputs or unenforceable restrictions block the affected phase.
 - Only post-Coding UI phases (`ui-unit` and browser `ui`) may inspect explicitly listed component, markup, styling and UI framework files needed for their targets. Use a separate context. Do not transfer UI source back to logic roles.
 
@@ -71,15 +71,7 @@ Pre-existing or unknown failures are reported as limitations/blockers only when 
 
 ## Test placement
 
-Preserve the working repository's established conventions.
-
-Typical examples only:
-
-- logic: scoped `<name>.test.js` or `<name>.test.ts`. UI components may use JSX or TSX;
-- integration: established module/integration test location;
-- browser: established Playwright/E2E location.
-
-Do not invent a new project-wide test layout from this harness.
+Apply `.agents/rules/unit-test-scope.md` for split-unit project placement. Preserve compatible repository conventions first, then use root `tests/**/*.test.ts` or `tests/**/*.test.js`. Keep permanent unit tests in product source. Other profiles retain their existing conventions.
 
 ## Test design
 

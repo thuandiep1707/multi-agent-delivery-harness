@@ -5,6 +5,7 @@ context-version: "<version>"
 agent: "<agent-name>"
 status: "<completed|blocked|failed>"
 summary: ""
+phase-metrics: null # transient optional {phase, elapsed-ms, dispatch-count}, Main records actuals only
 outputs: []
 changes: []
 validation:

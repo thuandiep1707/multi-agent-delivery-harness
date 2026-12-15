@@ -5,15 +5,17 @@ correction: null # next round only, Main-filtered authorization for this role an
 working-project: "<project-name>"
 context-version: "<version>"
 profile: "split-unit"
-phase: "<unit-plan|reconcile|unit-author|plan|logic|ui-unit|ui>"
+phase: "<runner-check|unit-plan|reconcile|unit-author|plan|logic|ui-unit|ui>"
 execution-round: null # assigned at freeze
 runner-metadata: null # approved command, framework, aliases, dependency metadata, sanitized outcomes only
-contract-version: null # required except for aggregated UI under split-unit
+control-target: null # runner-check only: layer, selector, expected discovery, disposable paths
+test-placement: null # sanitized convention, runner-supported language and exact eligible test paths
+contract-version: null # required except for runner-check and aggregated UI under split-unit
 confirmed-examples: [] # unit-plan, no proposed interface or implementation
 implementation-contract: null # draft for reconcile, frozen for unit-author and logic
 frozen-digests: null # unit-author and logic, see unit-checkpoint
-isolated-source-root: null # unit-author only, private baseline snapshot
-isolation-verified: false # Main must verify before unit-author and logic
+isolated-source-root: null # runner-check or unit-author, private snapshot
+isolation-verified: false # Main must verify before runner-check, unit-author and logic
 unit-checkpoint: null # required for split-unit plan/logic/ui-unit, see unit-checkpoint.yaml
 
 parent:
@@ -41,7 +43,7 @@ verification:
   objective: "<developer self-verification objective>"
   included: []
   excluded: []
-  allowed-test-write-paths: [] # logic read-only, ui-unit only leased DOM tests
+  allowed-test-write-paths: [] # runner-check disposable only, logic read-only, ui-unit only leased DOM tests
   # Gate economy (AGENTS.md "UI gate economy"). Main fills these; Test Plan and Testing UI must stay inside them.
   target-budget: "<requested behavior + direct regression risk of the fix; list allowed targets>"
   viewports: [] # project-configured set only, e.g. ["1920x1080", "1440x900", "1366x768"]

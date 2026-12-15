@@ -7,6 +7,7 @@ accepts:
   - design-artifact
   - product-source
 produces:
+  - test-infrastructure
   - failure-diagnosis
   - implementation-contract
   - source-code-change
@@ -30,6 +31,7 @@ internal-capabilities:
   - .agents/capabilities/frontend/nextjs-tanstack-query/CAPABILITY.md
   - .agents/capabilities/frontend/shadcn/CAPABILITY.md
 rules:
+  - .agents/rules/unit-test-scope.md
   - .agents/specialists/coding/rules/context-boundary.md
   - .agents/specialists/coding/rules/component-decomposition-gate.md
   - .agents/rules/frontend-coding.md

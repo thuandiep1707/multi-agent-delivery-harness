@@ -9,6 +9,7 @@ accepts:
   - product-source # UI component phase only
   - test-runner-configuration # sanitized metadata only for logic
 produces:
+  - test-infrastructure
   - failure-diagnosis
   - unit-checkpoint
   - test-code-change
@@ -31,6 +32,7 @@ context:
 internal-capabilities:
   - .agents/capabilities/frontend/testing/CAPABILITY.md
 rules:
+  - .agents/rules/unit-test-scope.md
   - .agents/rules/testing.md
   - .agents/rules/runtime-resource-lifecycle.md
 capabilities:

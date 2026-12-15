@@ -21,6 +21,7 @@ architecture-direction:
   summary: ""
   decisions: []
   protected-boundaries: []
+test-infrastructure: null # .protocols/test-infrastructure.yaml, scoped to affected project/package
 implementation-environment:
   detected: []
   unresolved: []

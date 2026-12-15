@@ -101,6 +101,7 @@ Record one entry per logical changed boundary contract rather than per symbol or
 Coding validates only what the current handoff and working project's established repository contract assign to Coding. Do not prescribe a second generic lint/format/typecheck/build matrix in the harness.
 
 - Use targeted implementation checks when they are explicitly required to prove the assigned production change.
+- Runner setup is a separate configuration-only assignment requiring explicit approval, exclusive paths and independent verification. It never grants production or test writes.
 - For split-unit delivery require a matching frozen `unit-prerequisite` before writing production files. Report missing evidence to Main. Follow the approved contract and examples. Respect forbidden test, fixture, helper and configuration paths. Never disable checks, branch on test execution, change expectations, or write or run independent tests.
 - Testing Logic owns independent logic tests alongside implementation, post-change DOM unit tests and both unit runs. Testing UI owns the slice browser gate. Separate repository checks cannot replace either gate.
 - Return the implemented behavior and bounded source evidence needed by Test Plan. Missing UI runtime/browser setup remains a blocker for Main to reconcile, never a reason to claim UI passed or bypass required validation. UI defects return through Scrum Master's durable `[REVISION]` and a new bounded Coding assignment; Coding does not reroute testing itself.

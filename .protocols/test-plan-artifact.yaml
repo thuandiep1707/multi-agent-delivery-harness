@@ -29,6 +29,9 @@ verification-timing:
   ui-unit: "<after-coding|not-required>"
   ui: "<functional-slice-end|not-required>" # browser only
 
+behavior-assessments: [] # [{id, evidence-ref, changed-symbols, layers, distinct-proof, omission-reasons}]
+required-runner-capabilities: []
+impact-evidence: [] # [{target-id, affected-inputs, action: rerun|reuse|blocked, evidence}]
 verification-targets:
   - id: "vt-1"
     behavior-or-risk: ""

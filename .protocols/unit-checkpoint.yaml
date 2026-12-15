@@ -7,6 +7,9 @@ change-proposals: [] # [{contract-id, current-version, affected-ids, reason, evi
 contract-version: "<approved contract and case revision>"
 deferred-dom-requirements: [] # preserved even with exempt logic
 requirements: [] # stable references to approved rules/examples
+test-infrastructure-ref: null # recoverable scope, approval, inputs and verification evidence
+target-evidence: [] # [{id, source-inputs, contract, tests, fixtures, runner, environment, result-ref}]
+transfer: [] # [{path, preimage, result-hash, verified}] no temporary paths
 source-baseline: "<recoverable pre-change source identity>"
 compatibility: null # compatible required for frozen
 failure-reviews: [] # [{failure-id, recurrence-key, round, evidence-digest, state, decision-ref, consumed-round, previous-hashes, replacement-hashes}]

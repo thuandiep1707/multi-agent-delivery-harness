@@ -8,6 +8,10 @@ Internal capabilities are not user-facing workflows. Load only capability paths 
 
 For new frontend analysis, use `.agents/capabilities/common/discover-project-stack/CAPABILITY.md` as a cheap evidence pass when implementation-environment knowledge is relevant. Detection is not technology selection: record `unresolved` instead of defaulting to shadcn, Lucide, Zustand, TanStack Query, or another library when evidence is absent.
 
+## Test infrastructure under split-unit
+
+During relevant stack discovery report test-infrastructure evidence per affected package from manifest, lockfile, configuration and representative test paths. Distinguish JS/TS execution, DOM environment, providers, test discovery and browser capabilities. Identify the existing convention or its absence. Report gaps, bounded setup needs and any exact existing approval reference. Never infer approval from installed packages. Verify only changed evidence on resume. Setup and verification stay with the assigned specialists.
+
 ## Analysis mode
 
 1. Apply `.agents/rules/working-project-instruction-boundary.md` before reading any working-project
