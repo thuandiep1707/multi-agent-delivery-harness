@@ -4,6 +4,9 @@ context-version: "<version>"
 phase: "<unit-plan|plan>"
 contract-version: null
 exemption-reason: null # required for unit-plan none
+deferred-dom-requirements: [] # unit-plan only, requirement references for post-change planning
+unit-phases: [] # post-change subset of [logic, ui-unit]. Nonempty => both, empty => ui
+unit-omissions: {} # post-change reasons keyed by omitted unit phase
 plan-mode: "<initial|delta-revalidation>"
 
 documents:
@@ -19,19 +22,22 @@ testing-route: "<none|logic|ui|both>"
 
 verification-timing:
   logic: "<prepare-before-coding|after-coding|not-required>"
-  ui: "<functional-slice-end|not-required>"
+  ui-unit: "<after-coding|not-required>"
+  ui: "<functional-slice-end|not-required>" # browser only
 
 verification-targets:
   - id: "vt-1"
     behavior-or-risk: ""
     evidence-source: []
+    unit-type: null # logic-function | ui-unit. Leave null for browser targets
     test-layers: [] # unit|component|integration|browser
     scenarios: [] # unit cases: [{id, input, expected, requirement-ref, public-interface}]
     evidence-required: []
 
 test-write-scope:
-  logic: []
-  ui: []
+  logic: [] # empty after Coding
+  ui-unit: [] # separate component-test paths after Coding only
+  ui: [] # browser
 
 reused-evidence: []
 invalidated-evidence: []

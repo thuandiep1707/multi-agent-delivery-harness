@@ -23,13 +23,13 @@ Do not broaden the Test Plan scope, infer additional product requirements, or tu
 - Testing Logic owns only selected unit/component/integration self-tests and their harness.
 - Testing UI owns only selected Playwright/real-browser self-tests and browser harness.
 - Testing Logic never writes/runs Playwright/E2E/browser tests.
-- Testing UI never writes/runs Vitest/RTL logic tests.
+- Testing UI never writes or runs unit tests, including DOM component tests.
 - Neither role writes production behavior.
 - A production defect returns to Main for the same owning Coding work item.
 
 ## Execution timing and no-loop lifecycle
 
-- Under unit-first, one Testing Logic author prepares the selected cases before Coding from the baseline and `unit-plan`. Expected failures are preparation evidence. Only an accepted Coding result with a post-change `both` plan authorizes a separate read-only `logic` run. Never revise a frozen assertion or helper. Block and report a suspected test defect to Main.
+- Under split-unit, Testing Logic authors only non-DOM logic/function tests before Coding (`unit-author`). Expected baseline failures are preparation evidence. After Coding, use the `both` plan's `unit-phases` to dispatch each selected phase once. In `logic`, run prepared tests read-only. In `ui-unit`, write and run DOM-dependent component tests under a distinct lease, even if logic was exempt. Never revise a frozen assertion or helper. Report suspected frozen test defects to Main.
 - Under other profiles, follow the selected Logic timing and lease. Allow at most one Testing Logic child per phase and plan artifact.
 - Testing UI runs once at slice end using the aggregated UI targets.
 - For one functional-slice UI gate, Main dispatches at most one Testing UI child using the aggregated UI-relevant Test Plan artifacts.

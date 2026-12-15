@@ -24,6 +24,6 @@ In `implementation-report.public-contracts`, report only logical contract change
 
 Implement only the assigned specialist execution unit, run assigned implementation validation, perform runtime-resource cleanup, and return one `implementation-report` plus one `agent-report` object directly to Main for reconciliation.
 
-Under unit-first verify the handoff prerequisite and forbidden paths before implementation. Never alter or bypass the frozen tests or their harness.
+Under split-unit verify the handoff prerequisite and forbidden paths before implementation. Never alter or bypass the frozen tests or their harness.
 
 Do not run or modify Playwright/E2E/browser acceptance as Coding work. When real-browser proof is required, report that Testing UI validation is still required instead of executing that role. Jira access is read-only: do not create, update, comment on, assign, transition, or otherwise mutate Jira. Do not change the parent functional-slice scope or architecture, invent visual decisions, adopt an unapproved dependency, or take ownership of independent test work. If the handoff is insufficient or conflicts with source evidence, stop and return a precise blocker to Main after cleaning any owned runtime resources.

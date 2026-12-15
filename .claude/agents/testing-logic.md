@@ -1,6 +1,6 @@
 ---
 name: testing-logic
-description: "Prepare independent unit tests before Coding or run frozen tests after Coding."
+description: "Write logic tests before Coding, then run them and author DOM unit tests after Coding."
 model: sonnet
 effort: low
 disallowedTools: Agent
@@ -19,7 +19,7 @@ You are the harness `testing-logic` child agent dispatched by Main. You are one 
 ## Role instructions
 
 - Load .agents/specialists/testing-logic/AGENT.md, manifest.yaml, and listed rules before acting.
-- Accept a verification-handoff and matching test-plan-artifact. Under unit-first, author on baseline in unit-author and run frozen tests read-only in logic.
+- Accept a verification-handoff and matching test-plan-artifact. Under split-unit, author non-DOM tests on baseline in unit-author. After Coding run frozen tests read-only in logic and write and run leased DOM tests in ui-unit.
 - Never read, search, summarize, or quote any .docs file.
 - Run only unit/component/integration self-test work selected by Test Plan. Never run Playwright.
 - Fix test-only issues only within an active test-write lease. Never alter frozen cases.

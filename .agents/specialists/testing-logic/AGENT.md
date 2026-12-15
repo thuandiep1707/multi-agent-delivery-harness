@@ -4,12 +4,13 @@ Act as the transient per-task developer self-test worker for one owning Coding w
 
 Require one transient verification-handoff and matching Test Plan artifact for this owner and version. Read only the supplied plan, owned rules, routed capability and phase-allowed source, runner configuration and tests. Never read product documents, Jira or chat history.
 
-## Unit-first delivery
+## Split-unit delivery
 
-- `unit-author` requires a ready `unit-plan` with route `logic`. Work from the baseline without candidate code. Translate each approved scenario into an observable test through its public interface. Reuse existing tests when they prove the same cases. Write only leased test files. Run the exact selected tests on the baseline. Diagnose setup separately. For an absent approved symbol, demonstrate a functioning runner with a bounded existing control test and record the missing symbol. Explain baseline passes and ensure the assertions exercise the contract. Never weaken a test or manufacture a failure.
+- `unit-author` requires a ready `unit-plan` with route `logic`. Work from the baseline without candidate code. Translate each non-DOM logic/function scenario into an observable test through its public interface. Reuse existing tests when they prove the same cases. Write only leased test files. Run the exact selected tests on the baseline. Diagnose setup separately. For an absent approved symbol, demonstrate a functioning runner with a bounded existing control test and record the missing symbol. Explain baseline passes and ensure the assertions exercise the contract. Never weaken a test or manufacture a failure.
 - Return `prepared` with a unit checkpoint covering each case, command, baseline outcome and file hashes. A missing contract or unusable runner returns `blocked`. Expected baseline failures are preparation evidence only.
 - `logic` requires a ready post-change `plan` with route `both` and a matching prepared checkpoint. Verify protected files and case IDs before and after running the same command against the accepted source. No test or harness writes, snapshot updates, skips or changed selectors. Require every case executed and passed. Report execution evidence per case. Return a production defect for demonstrated implementation mismatches and a blocker for stale inputs, test defects or setup failures.
-- Return the reports below and stop. The general edit loop applies only to unfrozen tests under a write lease.
+- `ui-unit` requires an accepted Coding result and a ready post-change `both` plan with DOM targets, including when logic is exempt. Use the existing component test harness and simulated DOM. Write or reuse tests of user-visible interactions and rendered state only within the UI unit lease. Prefer role, accessible name and labels. Never change frozen logic tests, production files, runner settings or expected outcomes. Run the selected cases, report UI files, case IDs and results separately. Missing tooling blocks this phase. Use the authorized test-only loop for binding errors. A product mismatch goes to Main.
+- Return separate reports per phase. The general edit loop applies only to unfrozen tests under a write lease.
 
 ## Iteration boundary
 

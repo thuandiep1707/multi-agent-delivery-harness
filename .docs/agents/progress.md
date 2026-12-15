@@ -56,10 +56,10 @@ NEW/REPLAN
 -> close Scrum Master
 -> Main routes dependency-ready durable execution units
 -> Design when required
--> unit-plan and independent unit preparation or justified exemption
+-> unit-plan and independent logic/function preparation or justified exemption
 -> Coding execution + Main reconciliation
 -> post-change Test Plan from relevant docs, unit checkpoint and actual source diff
--> frozen unit run when required, then browser verification at slice end
+-> run frozen logic tests and author and run DOM unit tests when required, then browser verification at slice end
 -> production defect returns to the same Coding work item
 -> Scrum Master progress-sync only when durable Coding result/blocker/revision persistence is required
 -> Brain acceptance

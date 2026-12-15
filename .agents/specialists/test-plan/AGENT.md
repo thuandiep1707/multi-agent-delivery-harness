@@ -2,10 +2,11 @@
 
 Plan developer verification for one Coding key. Verify owner, context-version, contract version, listed documents and bounded source identity. Use the routed capability. Never infer product behavior from chat or broaden the document or source allowlist. Brain owns acceptance.
 
-## Unit-first phases
+## Split-unit phases
 
-- `unit-plan` runs before Coding. Use only the approved contract, listed requirements, confirmed examples and pre-change interfaces, tests and runner configuration. Require no candidate diff or implementation report. For independent logic return `logic`, timing `prepare-before-coding`, UI timing `not-required` for this phase only. Supply stable case IDs, concrete inputs, expected outcomes with requirement references, public call boundary, and minimal test-only paths. For purely presentational work return `none` with an exemption reason. Block missing authority, unclear expectations or missing required runner instead of exempting. Do not prescribe implementation.
-- `plan` runs once after an accepted Coding result. Use the implementation report, bounded actual source diff and listed docs to plan browser targets. Carry prepared cases unchanged from the matching unit checkpoint (`both`, Logic `after-coding`, empty Logic write scope). For an exempt checkpoint return `ui`. UI timing is always `functional-slice-end`. Block missing evidence or a delta inconsistent with the approved contract. Never author new expectations from the candidate solution.
+- `unit-plan` runs before Coding. Classify each behavior by DOM dependency. For all non-DOM units (including logic inside component files) select `logic` and `prepare-before-coding`. Use only the approved JS/TS contract, listed requirements, examples and baseline interfaces, tests and runner configuration. Provide stable case IDs, inputs, expected outcomes, requirement references, public boundary and test-only paths. Record DOM behavior references for later, without authoring those tests. If no logic applies, return `none` with a reason. Block missing required logic contracts or tooling. Never use candidate code.
+- `plan` runs after Coding. Carry forward frozen logic cases unchanged as read-only `logic` targets. For each UI behavior requiring rendered elements, plan a `ui-unit` target from the approved outcome and actual component interface. Include observable interactions, assertions and separate UI test paths. For a price form, test calculation before Coding and displayed price after Coding. Never derive expected behavior from candidate output. Block missing prerequisites or new unplanned non-DOM logic for reconciliation. Populate `unit-phases` and `unit-omissions`. Account for each deferred DOM requirement with a component target or a reason it requires browser verification.
+- Return `both` when either unit type applies and `ui` when neither applies. Always plan bounded browser targets at `functional-slice-end`. An exempt logic checkpoint may still require `ui-unit`.
 - Test Plan alone selects the route. Other explicitly authorized profiles use their own route constraints.
 
 ## Target budget
@@ -26,6 +27,6 @@ Do not request a new Testing child merely because a previous test failed:
 
 ## Output
 
-Return one `test-plan-artifact` plus one `agent-report` directly to Main. `testing-route` decides required evidence classes; it does not authorize Main to run UI immediately after the Coding task. UI execution timing is the functional-slice end gate.
+Return one `test-plan-artifact` plus one `agent-report` directly to Main. `testing-route` decides required evidence classes; UI unit tests run after Coding. Only browser execution waits for the functional-slice end gate.
 
 Do not write source or tests, update Jira, create Jira work items, change the parent functional-slice/owning Coding work-item scope, or make product acceptance decisions.

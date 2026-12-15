@@ -115,11 +115,12 @@ $frontend-delivery
 → close Scrum Master
 → Design when required
 → Test Plan on approved contract and baseline
-→ Testing Logic prepares unit tests before Coding unless presentation-only exemption
+→ Testing Logic prepares non-DOM logic tests before Coding when applicable
 → Main freezes tests and dispatches Coding
 → after each accepted Coding result: post-change Test Plan
 → Logic target: run frozen cases read-only
-→ UI target: persist pending UI evidence with Coding result
+→ DOM unit target: Testing Logic writes and runs component tests after Coding
+→ Browser target: persist pending UI evidence with Coding result
 → after all durable work in slice: one end-to-end Testing UI gate
 → production defect -> `[REVISION]` on affected existing Coding work item(s)
 → Main verifies reports, source scope, runtime cleanup, and that the child is no longer running

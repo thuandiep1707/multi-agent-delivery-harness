@@ -7,9 +7,9 @@ description: Plan pre-change unit cases from approved contracts and post-change 
 
 ## Purpose
 
-For `unit-plan`, follow the pre-change phase in the Test Plan module. Return only unit cases grounded in the approved contract (`logic`) or a justified presentation exemption (`none`). Stop before the post-change instructions below.
+For `unit-plan`, follow the pre-change phase in the Test Plan module. Return only non-DOM unit cases grounded in the approved contract (`logic`) or a justified presentation exemption (`none`). Stop before the post-change instructions below.
 
-For unit-first `plan`, preserve the frozen cases and empty Logic write scope. Select `both` for prepared cases or `ui` for an exemption, including on revisions. Apply the following risk selection to UI only. Broader routes apply only to other authorized profiles.
+For split-unit `plan`, keep `test-write-scope.logic` empty. Include `logic` for frozen cases and `ui-unit` for component interactions or rendered state. Give only `ui-unit` a separate component test lease. Include deferred DOM requirements even when logic was exempt. Select `both` for any nonempty `unit-phases`, otherwise `ui`. Always retain the separate browser gate. Apply the broader route choices below only under other authorized profiles.
 
 This capability does not define a standalone tester/QA workflow. It does not attempt exhaustive functional-requirement testing and does not replace Brain final acceptance.
 
@@ -35,7 +35,7 @@ Choose exactly one route:
 - `none`: no additional Logic/UI self-test is justified for the current Coding change;
 - `logic`: unit/component/integration self-test is required after this Coding result;
 - `ui`: real-browser UI self-test is required at the functional-slice end gate;
-- `both`: run Logic after this Coding result and retain UI/browser targets for the functional-slice end gate.
+- `both`: run the selected non-browser phases after this Coding result and retain UI/browser targets for the functional-slice end gate.
 
 Test Plan alone owns this classification. Main and Scrum Master must not reinterpret it. Timing is fixed by the harness: Logic is per Coding result; UI is end-to-end at the functional-slice end gate.
 

@@ -1,8 +1,8 @@
 kind: test-report
 context-version: "<version>"
-role: "<logic|ui>"
-phase: "<unit-author|logic|ui>"
-unit-checkpoint: null # unit-author returns preparation, logic adds verification for current source
+role: "<logic|ui>" # logic owns ui-unit, ui owns the browser gate
+phase: "<unit-author|logic|ui-unit|ui>"
+unit-checkpoint: null # unit-author returns preparation, logic and ui-unit report their own phase for current source
 
 scope:
   functional-slice-key: "<functional-slice-key>"

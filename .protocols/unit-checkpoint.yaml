@@ -3,10 +3,11 @@ kind: unit-checkpoint
 coding-execution-key: "<owner>"
 context-version: "<version>"
 contract-version: "<approved contract and case revision>"
+deferred-dom-requirements: [] # preserved even with exempt logic
 requirements: [] # stable references to approved rules/examples
 source-baseline: "<recoverable pre-change source identity>"
-state: "<partial|prepared|exempt>"
-exemption-reason: null # required for exempt, no cases or command then
+state: "<partial|prepared|exempt>" # applies only to pre-Coding logic/function cases
+exemption-reason: null # required for exempt, no logic cases or command then
 cases: # nonempty for prepared, [] for exempt
   - id: "<planned case id>"
     input: null
@@ -21,4 +22,6 @@ protected-files: # tests and supporting files, [] for exempt
   - path: ""
     sha256: ""
 command: null # exact bounded runner invocation, credential-free
-verification: null # after run: {source-state, status, executed-case-ids, evidence}
+verification: # Main merges phase reports for the same source, never discards the other phase
+  logic: null # {source-state, status, executed-case-ids, evidence} or omission reason
+  ui-unit: null # {source-state, status, executed-case-ids, files, evidence} or omission reason

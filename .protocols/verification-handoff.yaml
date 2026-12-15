@@ -1,11 +1,11 @@
 kind: verification-handoff
 working-project: "<project-name>"
 context-version: "<version>"
-profile: "unit-first"
-phase: "<unit-plan|unit-author|plan|logic|ui>"
-contract-version: null # required except for aggregated UI under unit-first
+profile: "split-unit"
+phase: "<unit-plan|unit-author|plan|logic|ui-unit|ui>"
+contract-version: null # required except for aggregated UI under split-unit
 approved-contract: null # unit-plan only: public interface and confirmed examples
-unit-checkpoint: null # required for unit-first plan/logic, see unit-checkpoint.yaml
+unit-checkpoint: null # required for split-unit plan/logic/ui-unit, see unit-checkpoint.yaml
 
 parent:
   functional-slice-key: "<functional-slice-key>"
@@ -23,8 +23,8 @@ source:
   allowed-read-paths: []
 
 implementation-evidence:
-  implementation-report: null # plan/logic path
-  test-plan-artifact: null     # unit-author or logic path
+  implementation-report: null # plan/logic/ui-unit path
+  test-plan-artifact: null     # unit-author, logic or ui-unit path
   durable-ui-targets: []       # final UI path; persisted from completed Coding results
   previous-test-reports: []
 
@@ -32,7 +32,7 @@ verification:
   objective: "<developer self-verification objective>"
   included: []
   excluded: []
-  allowed-test-write-paths: []
+  allowed-test-write-paths: [] # logic read-only, ui-unit only leased DOM tests
   # Gate economy (AGENTS.md "UI gate economy"). Main fills these; Test Plan and Testing UI must stay inside them.
   target-budget: "<requested behavior + direct regression risk of the fix; list allowed targets>"
   viewports: [] # project-configured set only, e.g. ["1920x1080", "1440x900", "1366x768"]

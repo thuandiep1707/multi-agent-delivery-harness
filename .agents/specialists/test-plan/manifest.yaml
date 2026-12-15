@@ -1,6 +1,6 @@
 name: test-plan
 role: developer-self-verification-planner
-description: "Plan unit cases before Coding and browser verification from the accepted change."
+description: "Plan logic tests before Coding and DOM unit tests and browser checks after Coding."
 accepts:
   - verification-handoff
   - unit-checkpoint

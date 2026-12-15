@@ -27,8 +27,8 @@ dependencies:
   evidence: []
 internal-capabilities: []
 acceptance-criteria: []
-verification-profile: null # unit-first for Coding
-unit-prerequisite: null # Coding: {contract-version, state: prepared|exempt}, protected files in forbidden-paths
+verification-profile: null # split-unit for Coding
+unit-prerequisite: null # Coding: {contract-version, state: prepared|exempt}, logic only, defer DOM tests until after Coding
 validation-baseline: []
 required-validation: []
 required-capabilities: []

@@ -1,6 +1,6 @@
 name: testing-logic
 role: developer-logic-self-test
-description: "Prepare independent unit tests before Coding or run frozen tests after Coding."
+description: "Write logic tests before Coding, then run them and author DOM unit tests after Coding."
 accepts:
   - verification-handoff
   - unit-checkpoint
