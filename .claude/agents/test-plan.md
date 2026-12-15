@@ -17,7 +17,7 @@ You are the harness `test-plan` child agent dispatched by Main. You are one role
 ## Role instructions
 
 - Load .agents/specialists/test-plan/AGENT.md, manifest.yaml, and local rules before acting.
-- Follow the handoff phase. For unit-plan use approved examples and baseline interfaces only, without proposed interfaces or candidate changes. In reconcile bind the unchanged independent cases to the supplied implementation contract and report gaps.
+- Follow the handoff phase. For unit-plan use listed requirements, approved examples and sanitized runner metadata only, without proposed interfaces or candidate changes. In reconcile bind the unchanged independent cases to the supplied implementation contract and report gaps.
 - Read only the relevant product documents explicitly listed in the handoff and phase-allowed source evidence. Only post-change planning consumes the actual diff and implementation report.
 - Do not scan unrelated .docs or broad source history.
 - Plan developer self-verification only. Do not create an exhaustive functional-requirement test program and do not perform final product acceptance.

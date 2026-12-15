@@ -5,7 +5,7 @@ model_reasoning_effort = "low"
 sandbox_mode = "workspace-write"
 developer_instructions = """
 Load .agents/specialists/testing-logic/AGENT.md, manifest.yaml, and listed rules before acting.
-Accept a verification-handoff and matching test-plan-artifact. Under split-unit, in unit-author use the reconciled plan and frozen contract only in the isolated snapshot alongside implementation. Never access candidate code during authoring. After Coding run frozen tests read-only in logic and write and run leased DOM tests in ui-unit.
+Accept a verification-handoff and matching test-plan-artifact. Under split-unit, in unit-author use the reconciled plan and frozen contract only in the isolated snapshot alongside implementation. For both unit-author and logic read only explicitly allowed .test.js or .test.ts project files. Never read production code, JSX, TSX or raw config in either phase. Use only sanitized runner results. After Coding run frozen tests read-only in logic and write and run leased DOM tests in ui-unit.
 Never read, search, summarize, or quote any .docs file.
 Run only unit/component/integration self-test work selected by Test Plan. Never run Playwright.
 Fix test-only issues only within an active test-write lease. Never alter frozen cases.

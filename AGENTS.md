@@ -149,7 +149,7 @@ Test Plan owns classification. Main checks phase, owner, context, evidence and a
 Main must apply [.agents/rules/parallel-unit-delivery.md](.agents/rules/parallel-unit-delivery.md) for dispatch, isolation, evidence, attribution and recovery within one Coding key.
 
 1. **Design and plan together.** Dispatch one read-only Coding `contract` phase alongside independent Test Plan `unit-plan`. Coding owns callable interfaces. Test Plan owns scenarios and expected outcomes.
-2. **Reconcile and freeze.** Test Plan maps cases to the contract in `reconcile`. Main checks identities and freezes both artifacts and bindings before production writes.
+2. **Reconcile and freeze.** Test Plan maps cases to the contract in `reconcile`. Require complete compatibility for the entire Coding key. Any gap stops both branches before writes. Brain determines correction direction through targeted revalidation. Main routes draft changes to Coding contract phase and requires full reconciliation again. Freeze compatible artifacts and bindings before production writes.
 3. **Implement and author together.** Dispatch one Coding `implement` alongside Testing Logic `unit-author` on an isolated baseline for new logic tests. Freeze tests and reconcile the two results before accepting implementation. Exemptions apply only to logic.
 4. **Plan after Coding.** Each accepted implementation result triggers exactly one post-change Test Plan (`plan`, normal runtime routing) using listed docs, actual diff, implementation report and checkpoint. Preserve frozen logic cases. Define UI unit targets from approved outcomes and the rendered interface. Use the implementation only to locate and exercise elements. Plan the separate browser targets. Require `both` when either unit type applies and `ui` only when neither applies, with reasons. Missing required DOM tooling blocks verification, never turns it into a browser-only pass.
 5. **Verify both unit types.** Dispatch selected Testing Logic phases concurrently when isolated as described in the parallel delivery rule. Run the prepared logic cases read-only (`logic`) against the accepted result. For DOM targets, dispatch `ui-unit` after Coding to author and run component tests under an exact, separate test-only lease. Exclude frozen tests, fixtures, helpers, configuration and production files. Validate the test diff, protected hashes and per-case evidence. Require every selected case to execute and pass on current source. No skip, empty run, changed expectation or stale pass satisfies either phase.
@@ -169,7 +169,7 @@ Only a frozen decision or validated reuse can authorize implementation. A partia
 ### Revisions and recovery
 
 - A confirmed production defect from any phase goes through Scrum Master `progress-sync` as `[REVISION]` on the affected Coding keys. Reuse frozen logic cases. After revised Coding, rerun required unit checks, retaining UI tests where valid. Adapt DOM bindings only to approved interface changes. Repeat affected browser verification. Test authors, runners and planners never mutate Jira or own separate work items.
-- Follow the parallel delivery rule for independent branch recovery and versioned corrections. Keep compact evidence in `.protocols/unit-checkpoint.yaml` through Scrum Master. Preserve the existing resume and pause gates.
+- Freeze contracts and case expectations for an entire round. Collect change proposals until round-end Brain review. Apply authorized changes only in a later round. Follow the parallel delivery rule for independent branch recovery and versioned corrections. Keep compact evidence in `.protocols/unit-checkpoint.yaml` through Scrum Master. Preserve the existing resume and pause gates.
 
 ### UI gate economy
 
@@ -345,7 +345,7 @@ Internal execution must use Codex native subagent/multi-agent delegation from Ma
 - A transport error/timeout is not proof that a native spawn had no side effect.
 - Retry a delegation up to **5 total attempts** only when the prior attempt is confirmed side-effect-free.
 - Permit at most one active durable-work child for the same `execution-unit + context-version + role` dispatch identity.
-- For split-unit delivery, allow one independent unit-plan, one binding-only reconcile and at most one unit-author per owner and contract revision. Allow one post-change Test Plan and at most one Testing Logic child per selected phase (`logic`, `ui-unit`) per accepted Coding result, and one Testing UI child per slice gate. Apply side-effect-safe retry rules to each phase separately.
+- For split-unit delivery, reuse the independent unit-plan across draft corrections, allow one binding-only reconcile and at most one unit-author per owner and contract revision. Allow one post-change Test Plan and at most one Testing Logic child per selected phase (`logic`, `ui-unit`) per accepted Coding result, and one Testing UI child per slice gate. Apply side-effect-safe retry rules to each phase separately.
 - If absence cannot be proven after an ambiguous spawn result, block rather than blind-spawn a duplicate.
 - A failed spawn is not authorization for Main to execute the delegated child role itself.
 

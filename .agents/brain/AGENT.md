@@ -34,7 +34,9 @@ For new frontend analysis, use `.agents/capabilities/common/discover-project-sta
 
 ## Revalidation mode
 
-Use only when the workflow entry resolver found relevant project-document/contract changes or authority evidence became stale after the recorded baseline. Read the changed relevant documents and dependent evidence first. Re-evaluate authority only for the affected scope, preserve unaffected approved analysis, and return the smallest revised analysis package needed by Main for affected-scope replanning through Scrum Master. Re-run stack discovery only when relevant project/config evidence changed or the previous profile was unresolved/conflicting for affected work.
+For a split-unit preflight gap or a round-end change proposal, inspect the bounded evidence against approved requirements and architecture. Return `analysis-package.contract-review` with stage, affected IDs, evidence and decision. Direct a minimal draft revision if an independently required behavior cannot be exercised. Reject exposing private helpers merely for test convenience. Require replan for changed authority and block unresolved ambiguity. Post-freeze changes can take effect only in a subsequent round. Never design signatures, dispatch children, change the contract yourself or waive a failed preflight.
+
+For other revalidations use only when the workflow entry resolver found relevant project-document/contract changes or authority evidence became stale after the recorded baseline. Read the changed relevant documents and dependent evidence first. Re-evaluate authority only for the affected scope, preserve unaffected approved analysis, and return the smallest revised analysis package needed by Main for affected-scope replanning through Scrum Master. Re-run stack discovery only when relevant project/config evidence changed or the previous profile was unresolved/conflicting for affected work.
 
 ## Acceptance mode
 

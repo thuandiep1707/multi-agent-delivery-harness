@@ -1,6 +1,8 @@
 kind: implementation-report
 jira-execution-key: "<execution-unit-key>"
 context-version: "<version>"
+execution-round: null
+change-proposals: [] # [{contract-id, current-version, affected-ids, reason, evidence, proposed-change}]
 status: "<completed|blocked|failed>"
 contract-version: null
 contract-sha256: null

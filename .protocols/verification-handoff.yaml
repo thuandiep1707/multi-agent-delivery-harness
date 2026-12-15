@@ -3,12 +3,14 @@ working-project: "<project-name>"
 context-version: "<version>"
 profile: "split-unit"
 phase: "<unit-plan|reconcile|unit-author|plan|logic|ui-unit|ui>"
+execution-round: null # assigned at freeze
+runner-metadata: null # approved command, framework, aliases, dependency metadata, sanitized outcomes only
 contract-version: null # required except for aggregated UI under split-unit
 confirmed-examples: [] # unit-plan, no proposed interface or implementation
-implementation-contract: null # reconcile and unit-author only
-frozen-digests: null # unit-author, see unit-checkpoint
+implementation-contract: null # draft for reconcile, frozen for unit-author and logic
+frozen-digests: null # unit-author and logic, see unit-checkpoint
 isolated-source-root: null # unit-author only, private baseline snapshot
-isolation-verified: false # Main must verify before unit-author
+isolation-verified: false # Main must verify before unit-author and logic
 unit-checkpoint: null # required for split-unit plan/logic/ui-unit, see unit-checkpoint.yaml
 
 parent:
@@ -24,10 +26,10 @@ source:
   current: "<current-source-state>" # unit-plan/reconcile/unit-author: baseline only, no candidate diff or implementation evidence
   changed-files: []
   diff-evidence: []
-  allowed-read-paths: []
+  allowed-read-paths: [] # logic: exact scoped .test.js or .test.ts only, no production diff
 
 implementation-evidence:
-  implementation-report: null # plan/logic/ui-unit path
+  implementation-report: null # post-change plan and ui-unit only, never logic
   test-plan-artifact: null # initial cases for reconcile, bound cases for unit-author, post-change plan for logic/ui-unit
   durable-ui-targets: []       # final UI path; persisted from completed Coding results
   previous-test-reports: []

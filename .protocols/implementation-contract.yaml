@@ -9,6 +9,11 @@ interfaces: # [] for no-logic
     requirement-refs: []
     module: "<project-relative path>"
     export: "<symbol>"
+    export-type: "<named|default>"
+    types: {} # reachable custom shapes only
+    dependencies: [] # required public setup and substitutable external inputs
+    effects: [] # observable side effects and events
+    lifecycle: null # initial state, providers and cleanup when needed
     kind: "<function|hook|store|other>"
     parameters: [] # ordered name, type, unit, optionality
     returns: {} # type, meaning and unit

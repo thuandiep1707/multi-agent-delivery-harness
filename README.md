@@ -146,7 +146,7 @@ Design when required
         ↓
 Coding designs callable interfaces  ║  Test Plan defines independent cases
         ↓
-Reconcile bindings and freeze contract and cases
+Reconcile every case. Any gap stops the item for Brain review before freeze
         ↓
 Coding implements  ║  Testing Logic writes tests on an isolated baseline
         ↓

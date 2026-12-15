@@ -38,6 +38,7 @@ contradictions: []
 risks: []
 required-capabilities: []
 open-questions: []
+contract-review: null # split-unit revalidation only: {stage: preflight|round-end, owner, contract-version, affected-ids, decision: revise-draft|retain|replan|blocked, direction, evidence}
 analysis-status: "<ready|blocked>"
 
 # Common metadata extension: embed the mapping from .protocols/scope-usage.yaml.

@@ -2,10 +2,14 @@
 kind: unit-checkpoint
 coding-execution-key: "<owner>"
 context-version: "<version>"
+execution-round: null
+change-proposals: [] # [{contract-id, current-version, affected-ids, reason, evidence, proposed-change}]
 contract-version: "<approved contract and case revision>"
 deferred-dom-requirements: [] # preserved even with exempt logic
 requirements: [] # stable references to approved rules/examples
 source-baseline: "<recoverable pre-change source identity>"
+compatibility: null # compatible required for frozen
+review-outcome: null # latest Brain direction if reviewed
 decision: "<pending|frozen>"
 implementation-contract: null # compact contract or durable reference
 behavioral-cases: [] # frozen inputs, outcomes, ids and sources or recoverable references

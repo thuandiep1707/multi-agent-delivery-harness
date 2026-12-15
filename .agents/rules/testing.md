@@ -6,13 +6,13 @@ Testing is not a separate Jira work stream. Test Plan, Testing Logic, and Testin
 
 ## Authority and boundary
 
-Use this order:
+For split-unit logic work (`unit-author` and `logic`), apply this hard project-file boundary before any general rule or capability:
 
-1. transient `verification-handoff`;
-2. current `test-plan-artifact`;
-3. bounded production source/current source state and existing tests needed by the selected targets;
-4. current test-runner/browser configuration;
-5. this rule and any routed testing capability.
+- Use the handoff, frozen contract and cases, approved bindings, runner metadata and scoped test files only. The project file allowlist is the intersection of explicit paths and exact case-sensitive suffixes `.test.js` or `.test.ts`. Resolve paths inside the assigned root. Reject links and escapes. Deny everything else including `.test.jsx`, `.test.tsx`, source, configuration, fixtures and helper files. Author only within the test lease. Execution has no writes.
+- No indirect access through shell, Git, generated tests, mocks, source maps, coverage, stack traces or logs. No source inspection through runtime reflection. Only the isolated runner may resolve contracted imports and load dependencies for execution. Consume only sanitized outcomes by case, assertion and failure category. Never mock the boundary under test. Missing inputs or unenforceable restrictions block the affected phase.
+- Only post-Coding UI phases (`ui-unit` and browser `ui`) may inspect explicitly listed component, markup, styling and UI framework files needed for their targets. Use a separate context. Do not transfer UI source back to logic roles.
+
+For other profiles follow the handoff, plan and authorized source and runner scope. Never broaden a lease.
 
 Never read `.docs`; Test Plan supplies approved expectations from the contract and phase-appropriate evidence.
 
@@ -73,7 +73,7 @@ Preserve the working repository's established conventions.
 
 Typical examples only:
 
-- unit/component: colocated `<name>.test.ts[x]`;
+- logic: scoped `<name>.test.js` or `<name>.test.ts`. UI components may use JSX or TSX;
 - integration: established module/integration test location;
 - browser: established Playwright/E2E location.
 

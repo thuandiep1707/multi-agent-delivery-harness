@@ -1,5 +1,7 @@
 kind: test-report
 context-version: "<version>"
+execution-round: null
+change-proposals: [] # [{contract-id, current-version, affected-ids, reason, evidence, proposed-change}]
 role: "<logic|ui>" # logic owns ui-unit, ui owns the browser gate
 phase: "<unit-author|logic|ui-unit|ui>"
 unit-checkpoint: null # unit-author returns preparation, logic and ui-unit report their own phase for current source

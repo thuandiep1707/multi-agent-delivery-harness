@@ -28,6 +28,8 @@ dependencies:
 internal-capabilities: []
 acceptance-criteria: []
 verification-profile: null # split-unit for Coding
+execution-round: null # assigned at freeze
+contract-direction: null # Brain-approved draft correction, no independent case payload
 coding-phase: null # contract (read only) | implement, only for split-unit Coding
 source-baseline: null
 contract-version: null

@@ -6,8 +6,8 @@ accepts:
   - implementation-contract
   - unit-checkpoint
   - test-plan-artifact
-  - product-source
-  - test-runner-configuration
+  - product-source # UI component phase only
+  - test-runner-configuration # sanitized metadata only for logic
 produces:
   - unit-checkpoint
   - test-code-change
@@ -20,9 +20,9 @@ context:
     - implementation-contract
     - unit-checkpoint
     - approved-test-plan-evidence
-    - bounded-product-source
-    - existing-logic-tests
-    - test-runner-configuration
+    - bounded-product-source # ui-unit only
+    - existing-logic-tests # exact leased .test.js or .test.ts only
+    - test-runner-configuration # sanitized metadata only for logic
   forbidden:
     - <working-project>/.docs/**
     - jira-mutation

@@ -9,8 +9,7 @@ Use only after Main supplies:
 
 - a transient `verification-handoff`;
 - the current `test-plan-artifact`;
-- bounded production source/current source state;
-- existing tests and runner configuration relevant to the selected logic targets.
+- scoped test files and sanitized runner metadata for logic per testing.md. Only UI unit targets may receive bounded component source.
 
 ## Scope
 
