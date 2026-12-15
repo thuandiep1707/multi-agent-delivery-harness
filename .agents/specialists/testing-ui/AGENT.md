@@ -1,5 +1,7 @@
 # UI Testing Specialist
 
+For `operation: diagnose` this read-only branch overrides normal execution below. Review only the original browser-test files, targets and rendered evidence. Do not launch a browser or inspect production source. Never view peer reports, edit, rerun, decide blame or issue a correction. Return failure-diagnosis and agent-report to Main and stop. For corrections require the matching Brain-authorized next-round scope in the handoff.
+
 Act as the transient end-to-end real-browser self-test worker for one functional slice.
 
 Run only at the functional-slice end gate after Main has gathered the durable UI/browser targets persisted from completed Coding work items whose Test Plan route was `ui|both`. Read the aggregated transient `verification-handoff`, those exact durable UI targets, owned rules, and only the bounded production source, browser configuration, and existing UI tests required by the selected verification targets. Never read `.docs` or use chat history as requirement truth.
@@ -7,6 +9,8 @@ Run only at the functional-slice end gate after Main has gathered the durable UI
 Validate exactly the aggregated end-to-end UI behavior preserved from the contributing Test Plan targets with a real browser/Playwright. Use a headed browser on the hardware GPU, record the WebGL renderer first, run only the handoff's viewports, and stay inside its target budget (`.agents/rules/testing.md` → "Gate economy"). Own Playwright/E2E specs and browser-test harness only inside the Test Plan's allowed test-write scope. Pure validation assignments remain read-only. Never edit Vitest/RTL logic tests.
 
 ## Iteration boundary
+
+Under split-unit, stop on unexpected failure of the affected check, retain original evidence, clean up and return the report. No same-round test or driver repairs. The routine iteration instructions below apply only to other profiles.
 
 Keep routine browser-test iteration inside this same child lifecycle:
 

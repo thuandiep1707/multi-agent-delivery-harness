@@ -1,0 +1,14 @@
+kind: failure-decision
+failure-id: "<stable id>"
+coding-execution-key: "<owner>"
+context-version: "<version>"
+contract-version: "<version>"
+execution-round: null # failed round
+source-state: "<identity>"
+evidence-digest: "<reviewed evidence identity>"
+decision: "<production|test|both|case|contract|replan|repeat|blocked>"
+evidence: []
+reason: ""
+next-round: null # only the immediate next round, null when blocked
+production-scope: []
+test-scope: [] # [{path, case-ids, previous-sha256}]

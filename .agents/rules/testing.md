@@ -34,7 +34,9 @@ Do not broaden the Test Plan scope, infer additional product requirements, or tu
 - Testing UI runs once at slice end using the aggregated UI targets.
 - For one functional-slice UI gate, Main dispatches at most one Testing UI child using the aggregated UI-relevant Test Plan artifacts.
 
-For writable, unfrozen tests keep routine test iteration local. In `unit-author`, stop once preparation evidence is complete, including expected baseline failures. For other writable verification use this loop:
+For split-unit, preserve evidence and stop the affected check on any unexpected failure. Never perform local test fixes or driver repairs in the failed round. Report to Main and clean up. For diagnosis return failure-diagnosis and agent-report only, with no writes or execution. Only a scoped Brain-authorized next round can apply a correction.
+
+For other profiles with writable, unfrozen tests keep routine test iteration local. In `unit-author`, stop once preparation evidence is complete, including expected baseline failures. For other writable verification use this loop:
 
 1. run the narrowest selected verification;
 2. diagnose against the Test Plan target and current production behavior;
@@ -53,7 +55,7 @@ Return to Main only when:
 
 A routine mismatch within the lease must not trigger a new Test Plan or new Testing child. A Testing result also never triggers Test Plan directly; the next post-change Test Plan cycle starts only after Main accepts a later implementation result. Corrections of proven case errors use the separate versioned pre-change planning path.
 
-A production defect ends the current Testing child. Return the defect evidence in `test-report` with the affected Coding work-item key(s). Main sends that confirmed evidence to Scrum Master `progress-sync`, which records `[REVISION]` on the same affected Coding work item(s) and keeps/returns them to the project-valid active state. Main then redispatches Coding on those same work items. Testing never reopens or mutates Jira directly.
+A suspected production defect ends the affected verification. Return observed evidence and owners to Main. Under split-unit every failure requires Brain review before any revision. Testing never mutates Jira.
 
 ## Failure attribution
 
@@ -95,7 +97,7 @@ These apply to every Testing UI gate and follow `AGENTS.md` → "UI gate economy
 - **Viewports:** run only `verification.viewports`. Never add mobile/tablet widths on your own.
 - **Browser mode:** launch a headed browser on the hardware GPU (`headless: false`, `--ignore-gpu-blocklist`, `--enable-gpu-rasterization`). Before measuring, read and record `UNMASKED_RENDERER_WEBGL`. If it reports SwiftShader, llvmpipe or another software renderer, return `blocked` with the renderer string instead of continuing slowly.
 - **Real vs fixture data:** load large real files once, only for the target that needs them. Use small labelled fixtures for structural checks. Label every fixture-based result; never report a fixture as real evidence.
-- **Driver hygiene:** keep drivers and evidence under the scratchpad, reuse earlier drivers/helpers when the handoff points to them, and fix a driver bug once instead of rerunning whole suites. A driver error is a test-only mismatch, not a product failure.
+- **Driver hygiene:** keep drivers and evidence under the scratchpad, reuse earlier drivers/helpers when the handoff points to them, and preserve driver failure evidence for review. A driver error is a test-only mismatch, not a product failure.
 - **Locale/account state:** restore any account preference you changed (locale, theme) before returning.
 
 ## Runtime resources

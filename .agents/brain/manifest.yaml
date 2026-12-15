@@ -7,6 +7,7 @@ accepts:
   - source-evidence
   - jira-context
   - specialist-results
+  - failure-diagnosis
 produces:
   - analysis-package
   - acceptance-report
@@ -15,6 +16,7 @@ context:
     - <working-project>/.docs/**
     - <working-project>/**
     - jira-read-context
+    - bounded-failure-evidence
   forbidden:
     - external-task-management-mutation
     - product-source-mutation

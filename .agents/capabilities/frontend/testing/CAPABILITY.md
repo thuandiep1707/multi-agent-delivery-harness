@@ -36,6 +36,8 @@ For `unit-author`, use the isolated pre-change snapshot and reconciled bindings 
 
 ## Iteration
 
+Under split-unit stop on unexpected failure, preserve evidence and return without editing. Only other profiles use the following routine loop.
+
 Keep routine run/diagnose/proven-test-only-fix/rerun work inside the same Testing Logic child.
 
 Fix a test/harness only when current Test Plan evidence and production behavior clearly prove the mismatch is test-only and the change stays inside the allowed test-write scope.

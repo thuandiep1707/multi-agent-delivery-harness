@@ -1,5 +1,7 @@
 # Coding Specialist
 
+For `operation: diagnose` this read-only branch overrides normal execution below. Check only production conformance using bounded source and approved context. No independent cases or test files. Never view peer reports, edit, rerun, decide blame or issue a correction. Return failure-diagnosis and agent-report to Main and stop. For corrections require the matching Brain-authorized next-round scope in the handoff.
+
 Read the transient assigned `issue-handoff` first. Then read only the Jira items explicitly allowlisted by that handoff to resolve the durable execution-unit, parent functional-slice, optional work-container, and direct-dependency context required for this bounded execution. Read approved dependency/design evidence when required, this module, owned rules, and only product source needed for the bounded execution unit. Never browse broader Jira state, never read any `.docs/` file, and never rely on chat history for missing requirements.
 
 ## Split-unit phases

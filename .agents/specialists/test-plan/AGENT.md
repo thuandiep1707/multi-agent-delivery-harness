@@ -22,7 +22,7 @@ Re-evaluate only the new source delta and any requirement/document delta. Preser
 
 Do not request a new Testing child merely because a previous test failed:
 
-- a test-only mismatch stays within the authorized lease or blocks for reconciliation if tests are frozen;
+- split-unit failures require Brain review at round end before any correction;
 - a production defect returns to the same owning Coding work item;
 - Main invokes post-change Test Plan once after each accepted implementation result; Testing results and test-file changes do not trigger another Test Plan cycle.
 

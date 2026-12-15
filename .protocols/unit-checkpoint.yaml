@@ -9,6 +9,7 @@ deferred-dom-requirements: [] # preserved even with exempt logic
 requirements: [] # stable references to approved rules/examples
 source-baseline: "<recoverable pre-change source identity>"
 compatibility: null # compatible required for frozen
+failure-reviews: [] # [{failure-id, recurrence-key, round, evidence-digest, state, decision-ref, consumed-round, previous-hashes, replacement-hashes}]
 review-outcome: null # latest Brain direction if reviewed
 decision: "<pending|frozen>"
 implementation-contract: null # compact contract or durable reference

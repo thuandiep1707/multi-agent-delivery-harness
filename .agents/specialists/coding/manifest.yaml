@@ -7,6 +7,7 @@ accepts:
   - design-artifact
   - product-source
 produces:
+  - failure-diagnosis
   - implementation-contract
   - source-code-change
   - implementation-report

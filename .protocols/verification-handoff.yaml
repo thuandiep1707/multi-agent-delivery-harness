@@ -1,4 +1,7 @@
 kind: verification-handoff
+operation: execute # execute | diagnose (read-only override of normal phase)
+failure-context: null # {failure-id, owner, originating-phase, source-state, evidence-digest, filtered-observations}
+correction: null # next round only, Main-filtered authorization for this role and scope
 working-project: "<project-name>"
 context-version: "<version>"
 profile: "split-unit"

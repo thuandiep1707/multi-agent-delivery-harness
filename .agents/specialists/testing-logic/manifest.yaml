@@ -9,6 +9,7 @@ accepts:
   - product-source # UI component phase only
   - test-runner-configuration # sanitized metadata only for logic
 produces:
+  - failure-diagnosis
   - unit-checkpoint
   - test-code-change
   - test-report
