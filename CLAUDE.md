@@ -25,9 +25,25 @@
 | `gpt-6.1-sol` | `opus` |
 | `gpt-6-luna` | `sonnet` |
 
-The Codex reasoning effort (`low`/`medium`/`high`) maps to the same Claude `effort` value.
+First resolve the base profile and all promotions under `AGENTS.md`. Apply the Claude-specific operation table below before dispatch. It takes precedence over the family mapping and default effort only for exact matches. Missing or uncertain eligibility keeps the base profile. Never use a cheaper model to bypass a blocker.
 
-Resulting dispatch defaults:
+### Claude operation overrides
+
+| Role | Operation or phase | Required evidence | Model | Effort |
+| --- | --- | --- | --- | --- |
+| scrum-master | resume-sync | Read-only bounded state retrieval | haiku | low |
+| scrum-master | progress-sync | Confirmed evidence and existing authorized mappings only | haiku | medium |
+| coding | implement | Routine direct-ui presentation only, no DOM interaction, logic, interface change, uncertainty, correction or stronger capability | haiku | medium |
+| test-plan | plan | Resolved test-plan-routine only | haiku | medium |
+| testing-logic | runner-check | Isolated approved control only | haiku | low |
+| testing-logic | logic | Read-only execution of frozen tests with fixed command and selectors | haiku | low |
+| brain | failure-review | Mandatory Level 3 failure arbitration in revalidation mode, including a combined failure and contract review | opus | medium |
+
+Use a fresh Opus child for failure arbitration regardless of agreement between specialists. Other Brain work, including ordinary contract revalidation and final acceptance, stays on Sonnet high. Never reuse an arbitration child for acceptance. Diagnosis, correction, setup writes, test authoring, DOM implementation and Jira finalization never select Haiku. A direct-ui scope mismatch follows the existing stop and review path, never an in-place escalation.
+
+Resolve provider support before dispatch. Use the Haiku alias only when its resolved deployment supports the requested effort and tools. If unsupported or unverified, use the previous Sonnet base profile for that operation and record the limitation. If Opus arbitration is unavailable, preserve the pending review and report the blocker. Never replay a possibly started dispatch or Jira write to change models. Record the requested and effective model and effort when observable, with unknown values left unset.
+
+### Base dispatch defaults for unmatched operations
 
 | Role / profile | `model` | `effort` |
 | --- | --- | --- |
@@ -45,7 +61,7 @@ Resulting dispatch defaults:
 | `test-plan-routine` | `sonnet` | `low` |
 | `test-plan-standard` / `test-plan-complex` / `test-plan-critical` | `sonnet` / `sonnet` / `opus` | `medium` / `high` / `medium` |
 
-Coding, Scrum Master, Testing Logic and Test Plan agent definitions intentionally pin no model/effort, matching the `AGENTS.md` rule that Main selects them before each dispatch. Routing triggers (which capability promotes which profile) remain exactly as defined in `AGENTS.md`.
+Brain, Coding, Scrum Master, Testing Logic and Test Plan use unpinned Claude definitions. Main chooses model and effort per dispatch. The overrides change only Claude compute allocation.
 
 `GEMINI_3_8_FLASH` in the visual-gap gate is the Stitch provider generation model, not a Claude agent model; it is unchanged.
 
