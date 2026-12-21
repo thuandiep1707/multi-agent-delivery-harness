@@ -14,7 +14,7 @@ reconciliation:
 completed-scope: []
 remaining-scope: []
 validation-state: []
-unit-checkpoint: null # split-unit branch states and recoverable evidence, no scratch paths
+unit-checkpoint: null # split-unit branch states and recoverable evidence, no scratch paths; unjoined authoring without a durable artifact is recorded pending, digest alone is not recoverable
 blockers: []
 next:
   jira-key: ""

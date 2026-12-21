@@ -20,6 +20,7 @@ source-baseline: "<recoverable pre-change source identity>"
 compatibility: null # compatible required for full freeze, null for direct-ui
 failure-reviews: [] # [{failure-id, recurrence-key, round, evidence-digest, state, decision-ref, consumed-round, previous-hashes, replacement-hashes}]
 review-outcome: null # latest Brain direction if reviewed
+milestone: null # freeze | join, last persisted durable milestone, see parallel-unit-delivery.md checkpoint milestones
 decision: "<pending|frozen>"
 implementation-contract: null # compact contract or durable reference
 behavioral-cases: [] # frozen inputs, outcomes, ids and sources or recoverable references

@@ -146,8 +146,8 @@ Browser targets follow the new post-change plan: the plan marks each target affe
 | Both settle | Join only matching complete evidence, otherwise route blockers and failures to the required review. |
 | Timeout or uncertain dispatch | Verify child and resource state. No duplicate start, blind retry or assumed completion. Apply the timeout and retry rules below. |
 | External edit during either branch | Preserve the edit. Stop affected transfers, compare each relevant input and destination against its preimage. Classify it with the external-edit table below and reconcile stale evidence before any new lease. |
-| Explicit pause | Stop new dispatch, capture recoverable branch artifacts and pending reviews before cleanup. Confirm the existing Jira handoff before reporting paused. |
-| Abrupt interruption | Rebuild from last durable evidence and current source. Never infer a pass or authorization from a file or hash alone. Missing evidence means pending. |
+| Explicit pause | Stop new dispatch, capture recoverable branch artifacts and pending reviews before cleanup. For unjoined authoring without a durable artifact record `authoring: pending` before cleaning scratch space. Report paused only when the checkpoint holds recoverable content, never digests alone, and the existing Jira handoff is confirmed. |
+| Abrupt interruption | Rebuild from the last durable milestone and current source using the resume matrix below. Never infer a pass or authorization from a file or hash alone. Missing evidence means pending. |
 
 ### Branch-failure table
 
@@ -178,6 +178,31 @@ Main compares source identity at three points only: join, before verification an
 | Outside both leases but a dependency of the tests | Mark prior verification evidence `stale` and rerun it at the verification step. |
 | Config or runner | Rerun `runner-check` before any further execution. |
 | Requirement or contract documents | Context-version changes. Follow `replan`. |
+
+### Checkpoint milestones
+
+An abrupt interruption leaves no chance to write a handoff, so two milestones are persisted while work runs. Both ride on a `progress-sync` Main already needs, such as the one that moves the owner to active before the production round, or the one that persists completion. They never add a Scrum Master dispatch of their own. Persist the freeze milestone before granting either lease. Persist the join milestone with the next sync, no later than completion. If an interruption comes before the join milestone was persisted, resume from the freeze milestone and verify on-disk work by hash.
+
+| Milestone | Persist on the owner checkpoint |
+| --- | --- |
+| After freeze of contract and cases | Recoverable contract, behavioral cases, bindings, `frozen-digests`, `execution-round`, `source-baseline`, `placement`. |
+| After join | `joined: true`, `transfer` records, `protected-files` hashes, production result identity and verification state. |
+
+There is deliberately no per-branch milestone. Production and test files are on disk, and a resumed run verifies their hashes against the frozen record. Child IDs, PIDs, ports, temporary paths and transcripts are never persisted.
+
+### Resume matrix
+
+On resume read the owner checkpoint, then compare it with current source before dispatching anything.
+
+| Last durable state | Main action |
+| --- | --- |
+| No freeze milestone | Run preflight again from the start. Nothing is reusable. |
+| Freeze, no join | Verify baseline and context-version. For each branch, reuse on-disk work only when the hashes it should have match the record and its leases and inputs are valid. Treat everything else as `pending` and dispatch only the missing branch. |
+| Test files in the cache are gone or hash-mismatched | Authoring is `pending`. Re-author from the frozen cases in the checkpoint. |
+| Join recorded, no verification result | Run verification again. Never infer a pass. |
+| Verification evidence recorded | Reuse it only when test hashes, source state and runner still match, otherwise apply the revision rerun matrix. |
+| Failure review pending | Keep the review pending. Dispatch no correction. |
+| Source changed while offline | Apply the external-edits table. |
 
 Use recoverable content or durable references alongside digests for contract, binding list, original cases, phase results and pending authorizations. For resumed writes verify ownership and source preimages including staged, unstaged and untracked files. Reuse a completed branch only when all relevant inputs and its result still match. Block if required original identities, independent inputs or mandatory comparison inputs are missing. No new local workflow state. No new cross-key scheduling.
 
