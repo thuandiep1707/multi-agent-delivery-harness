@@ -115,19 +115,69 @@ After join and post-change planning, for selected logic cases only, dispatch at 
 
 ## 3. Verification
 
-Run one post-change Test Plan on the accepted implementation. The conditional comparison in section 2 uses that same plan and does not change its route or add a unit type. Check the split-unit route table in AGENTS.md. For mixed work launch separate Testing Logic children for read-only frozen `logic` and writable `ui-unit` together when runner outputs, caches, source reads and leases are independent. Otherwise serialize just these checks. Use the post-change impact assessment. Prefer a full bounded rerun for cheap per-key unit checks. For expensive targets retain only demonstrably equivalent evidence, rerun uncertain targets and block if required evidence cannot be obtained. Test-only corrections rerun affected tests without another post-change plan. Pin exact test selectors, isolate coverage output and prevent automatic snapshot updates. No browser execution here. Match each assertion to the expected outcome, not merely its ID or pass count. Verify all selected cases ran and protected hashes still match. Merge evidence for the same production state. Only then persist completion and pending browser targets through Scrum Master.
+Run one post-change Test Plan on the accepted implementation. The conditional comparison in section 2 uses that same plan and does not change its route or add a unit type. Check the split-unit route table in AGENTS.md. For mixed work launch separate Testing Logic children for read-only frozen `logic` and writable `ui-unit` together when runner outputs, caches, source reads and leases are independent. Otherwise serialize just these checks. Use the post-change impact assessment. In round 1 always run every selected unit case. In a revision round apply the revision rerun matrix below. For expensive targets retain only demonstrably equivalent evidence, rerun uncertain targets and block if required evidence cannot be obtained. Test-only corrections rerun affected tests without another post-change plan. Pin exact test selectors, isolate coverage output and prevent automatic snapshot updates. No browser execution here. Match each assertion to the expected outcome, not merely its ID or pass count. Verify all selected cases ran and protected hashes still match. Merge evidence for the same production state. Only then persist completion and pending browser targets through Scrum Master.
+
+### Revision rerun matrix
+
+Selection is mechanical, never an agent judgment. Main supplies the changed-file list (the diff between the previous accepted source identity and the current one, including staged, unstaged and untracked files) and the runner's related-test command in `runner-metadata`, for example `vitest related` or `jest --findRelatedTests`. The runner, not an agent, resolves which frozen tests depend on the changed files. Selection runs only against frozen test files whose hashes still match.
+
+A passing case from an earlier round may be reused only when all hold: its test file hash is unchanged, the case passed with recorded evidence at a recorded source state, the runner did not select it, and none of the full-rerun triggers below fired. Otherwise run it.
+
+| Revision | Unit tests to run |
+| --- | --- |
+| Production fix after a failure | Every previously failed case, every case without a recorded pass, and every case the runner selects as related to the changed files. |
+| Brain-approved test-only correction | The corrected tests only. No post-change plan. |
+| Contract or case revision | Re-authored IDs, plus the related set from the changed files. |
+| Presentation only, direct-ui | Related DOM unit tests if any. No logic run. |
+| Requirement change | Follow `replan`. Nothing is reused across a context-version change. |
+
+Full-rerun triggers (run every selected case of the key): the runner has no related-test support, the changed-file list is unknown or incomplete, a change touches dependency manifests, lockfiles, runner or build configuration, setup files, global mocks, shared test utilities or environment, a case is `stale`, the contract version changed, or a prior pass has no recorded source state.
+
+Failures from a case that passed at the original source are regressions of the revision. A failing case that the baseline comparison proves also failed at the original source is a pre-existing defect: record it as a follow-up and do not block the delta. Without that comparison evidence, treat it as a normal failure and send it to Level 3.
+
+Browser targets follow the new post-change plan: the plan marks each target affected or unaffected with diff evidence, and a previously failed target is always rerun. Record every reused result with its reason. Limitation: runner dependency tracking cannot see dynamic imports, global side effects or shared state, which is why the triggers above fall back to a full rerun.
 
 ## 4. Branch coordination and recovery
 
 | Event | Main action |
 | --- | --- |
 | One result ready, peer running | Validate and hold the result, freeze valid authored tests, keep the peer running. No premature join. |
-| One side fails, blocks or is interrupted | Continue only work whose declared inputs, authority, leases and isolation still hold. Otherwise stop dependent work and preserve the verified subset. |
+| One side fails, blocks or is interrupted | Branches depend only on the frozen contract and cases, so one failure never stops the peer by itself. Apply the branch-failure table below. Continue only work whose declared inputs, authority, leases and isolation still hold. Otherwise stop dependent work and preserve the verified subset. |
 | Both settle | Join only matching complete evidence, otherwise route blockers and failures to the required review. |
-| Timeout or uncertain dispatch | Verify child and resource state. No duplicate start, blind retry or assumed completion. Apply existing retry rules only after proven absence of side effects. |
-| External edit during either branch | Preserve the edit. Stop affected transfers, compare each relevant input and destination against its preimage. Reconcile stale evidence before any new lease. |
+| Timeout or uncertain dispatch | Verify child and resource state. No duplicate start, blind retry or assumed completion. Apply the timeout and retry rules below. |
+| External edit during either branch | Preserve the edit. Stop affected transfers, compare each relevant input and destination against its preimage. Classify it with the external-edit table below and reconcile stale evidence before any new lease. |
 | Explicit pause | Stop new dispatch, capture recoverable branch artifacts and pending reviews before cleanup. Confirm the existing Jira handoff before reporting paused. |
 | Abrupt interruption | Rebuild from last durable evidence and current source. Never infer a pass or authorization from a file or hash alone. Missing evidence means pending. |
+
+### Branch-failure table
+
+| Event | Main action |
+| --- | --- |
+| Coding fails or blocks with no production source | Authoring continues and freezes its tests. The round ends without a join and goes to Brain review. No tests run. |
+| Authoring fails or blocks | Coding continues and its production result is held. The item cannot complete. Brain decides at round end whether to re-author next round. |
+| Both fail | End the round, keep the verified subset and send everything to Brain review. |
+| Coding writes outside its lease | Stop Coding, preserve the diff and reject the out-of-scope part. Authoring continues. |
+| Authoring reads a forbidden input (production source, JSX/TSX, raw config) | Mark the authored tests `tainted`. Discard them, keep production, and re-author next round with a fresh child. Never rerun a tainted test as evidence. |
+| Authority or context-version changes during the round | Stop both branches and invalidate only affected artifacts. Follow targeted revalidation and replan. |
+
+### Timeout and retry
+
+- Main writes the timeout of each phase into its handoff. Defaults, adjustable per project: `unit-plan`/`reconcile`/`plan` 10 min, `unit-author` 20 min, `implement` 30 min, `logic`/`ui-unit` verification 10 min. A timeout on one branch never cancels its peer.
+- Retry only after proven absence of side effects, within the 5-attempt limit of `AGENTS.md`.
+- A timed-out writer is never restarted from scratch. Compare its lease against the recorded preimage. Unchanged means retry is allowed. Changed means record the branch `partial`, preserve the changes and continue with a fresh child from the preserved artifacts.
+- A test run that times out counts as a failure and goes through `failure-attribution.md`. Rerun once only when classified as a runner infrastructure failure, never as a way to pass.
+
+### External edits during a round
+
+Main compares source identity at three points only: join, before verification and on resume. It does not watch continuously.
+
+| Edit location | Main action |
+| --- | --- |
+| Inside the Coding lease | Keep the edit and never overwrite it. Mark the production result `stale` and re-verify it at join. |
+| A frozen test file | Not agent drift. Accept it only when the user confirms it as a valid replacement, then record the new hash. Otherwise treat it as an integrity incident. |
+| Outside both leases but a dependency of the tests | Mark prior verification evidence `stale` and rerun it at the verification step. |
+| Config or runner | Rerun `runner-check` before any further execution. |
+| Requirement or contract documents | Context-version changes. Follow `replan`. |
 
 Use recoverable content or durable references alongside digests for contract, binding list, original cases, phase results and pending authorizations. For resumed writes verify ownership and source preimages including staged, unstaged and untracked files. Reuse a completed branch only when all relevant inputs and its result still match. Block if required original identities, independent inputs or mandatory comparison inputs are missing. No new local workflow state. No new cross-key scheduling.
 

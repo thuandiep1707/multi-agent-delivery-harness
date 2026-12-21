@@ -9,7 +9,8 @@ scope-sha256: null # required for direct-ui instead of a contract digest
 profile: "split-unit"
 phase: "<runner-check|unit-plan|reconcile|unit-author|plan|baseline|logic|ui-unit|ui>"
 execution-round: null # assigned at freeze
-runner-metadata: null # approved command, framework, aliases, dependency metadata, sanitized outcomes only
+timeout-minutes: null # Main-set per phase, defaults in .agents/rules/parallel-unit-delivery.md; timeout never cancels the peer branch
+runner-metadata: null # approved command, framework, aliases, dependency metadata, related-test selection command, sanitized outcomes only
 control-target: null # runner-check only: layer, selector, expected discovery, disposable paths
 test-placement: null # sanitized convention, runner-supported language and exact eligible test paths
 contract-version: null # required only on full path except for runner-check and aggregated UI under split-unit

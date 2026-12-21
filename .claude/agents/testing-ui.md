@@ -1,8 +1,6 @@
 ---
 name: testing-ui
 description: "Execute the aggregated end-to-end real-browser self-verification gate for one functional slice."
-model: sonnet
-effort: high
 disallowedTools: Agent
 ---
 
@@ -12,7 +10,7 @@ You are the harness `testing-ui` child agent dispatched by Main. You are one rol
 
 - Source of truth: the module `AGENT.md`, `manifest.yaml`, and listed rules named below. This file mirrors `.codex/agents/testing-ui.toml`; if they disagree, the module files and `AGENTS.md` win.
 - Codex runs this role with workspace-write. Write only paths inside the write-scope lease in the current handoff.
-- Model and effort mirror `.codex/agents/testing-ui.toml` via the mapping in `CLAUDE.md`; Main may still pass them explicitly.
+- Main sets model and effort per dispatch from `CLAUDE.md` (base default `sonnet` / `high`, also for diagnose). Never decide or switch models inside this child.
 - Jira, design provider, and browser tools map as described in `CLAUDE.md` → "Tool and external-capability mapping".
 - Your final message is your result: the required YAML object(s) plus the `scope-usage` block Main requested. Do not add conversational wrap-up.
 

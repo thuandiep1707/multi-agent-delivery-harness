@@ -28,7 +28,7 @@ frozen-digests: null # {contract-sha256, cases-sha256, bindings-sha256}
 branches:
   production: {status: pending, source-evidence: []}
   authoring: {status: pending, source-evidence: []}
-# branch statuses: pending | partial | completed | blocked | exempt
+# branch statuses: pending | partial | completed | blocked | exempt | tainted (authoring read a forbidden input, discard tests) | stale (source changed externally, re-verify)
 joined: false
 state: "<partial|prepared|exempt>" # test preparation, independent of the decision
 exemption-reason: null # required for exempt, no logic cases or command then
@@ -48,5 +48,8 @@ protected-files: # tests and supporting files, [] for exempt
     sha256: ""
 command: null # exact bounded runner invocation, credential-free
 verification: # Main merges phase reports for the same source, never discards the other phase
-  logic: null # {source-state, status, executed-case-ids, evidence} or omission reason
+  logic: null # {source-state, status, executed-case-ids, evidence} or omission reason; status may be stale after an external edit
   ui-unit: null # {source-state, status, executed-case-ids, files, evidence} or omission reason
+reused-evidence: [] # [{case-id, test-sha256, prior-source-state, prior-result-ref, reason}] only for revision rounds, never round 1
+rerun-selection: null # {method: related|full, changed-files-ref, runner-command, selected-case-ids, full-rerun-trigger} per revision round
+external-edits: [] # [{path, location, kind, detected-at, preimage, action}] location: lease|frozen-test|test-dependency|config|requirement; detected at join, pre-verify or resume
