@@ -3,6 +3,7 @@ analysis-mode: "<new|revalidation>"
 jira-scope-key: ""
 objective: "<objective>"
 document-context:
+  documentation-roots: [] # project-relative roots that hold authoritative product documentation, resolved by Brain from the project convention (for example .docs, .analysis, docs). Never assumed; empty means unresolved and blocks authority readiness
   relevant-documents: []
   project-knowledge-baseline: "<git-commit-or-equivalent-baseline>"
   context-version: 1
@@ -46,6 +47,7 @@ assumptions:
   - statement: ""
     evidence: ""
 ambiguities: []
+behavior-gaps: [] # inputs inside the declared type domain that the documents neither define nor exclude. [{id, subject, input, readings: [two or more plausible results], conflicts-with: rule-id|null, native-behavior: "what the language/runtime does today, or null if not observed", decision: pending|define|exclude|accept-native, decided-by: user|null, doc-ref}]
 contradictions: []
 risks: []
 required-capabilities: []

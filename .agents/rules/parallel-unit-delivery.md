@@ -20,7 +20,7 @@ Count each spawn or continuation once. These targets exclude shared Brain, Jira,
 | --- | --- | --- | --- | --- |
 | presentation | none | implement | plan | 2 |
 | ui-behavior | none | implement | plan, ui-unit | 3 |
-| logic | contract, unit-plan, reconcile | implement, unit-author | plan, logic | 7 |
+| logic | contract, unit-plan, reconcile | implement, unit-author | plan, logic | 7 (5 on the light logic path: no post-change plan, Main-run verification when green) |
 | mixed | contract, unit-plan, reconcile | implement, unit-author | plan, logic, ui-unit | 8 |
 
 ## 1. Scope selection
@@ -51,7 +51,7 @@ Apply the context budget in AGENTS.md. Prefer fresh for logic execution. Always 
 
 For every phase send only identity, applicable controls, required evidence and routed inputs. Omit unused template branches and comments. Keep restrictions, required fields, explicit false values and meaningful empty lists. Use stable references where the role may resolve them. Never relay whole Jira descriptions, child history, raw logs or irrelevant rule packages. Execution receives only approved selectors, relevant case assertions, hashes, command and sanitized outcomes. Collect actual phase metrics in transient Main state. Count starts separately from continuations and separate elapsed time from tokens. Missing metrics remain unknown.
 
-## 1a. Independent design and cases## 1. Independent design and cases
+## 1a. Independent design and cases
 
 Start after authority, examples, dependency, Jira active-state and required visual gates. Capture one bounded source baseline including relevant staged, unstaged and untracked inputs. Bind both branches to owner, context-version, baseline and contract-version assigned by Main.
 
@@ -71,6 +71,36 @@ Any partial, incompatible, ambiguous or unverified mapping stops the entire owni
 | Both roles confirm no logic, with reason and DOM targets retained | Allow implementation and require post-change UI planning |
 | Brain approves a revised draft | Recheck every binding before freeze |
 | New dependency discovered after freeze | Keep this round immutable, finish feasible work and report the proposal to Brain |
+
+### Source identity
+
+Every `source-state`, `source-baseline` and `current` value is a canonical identity produced by `.agents/tools/source-identity.sh snapshot`, never free text and never written by a child. Main runs it on a bounded set: the key's lease paths, frozen and authored test files, listed documents, protected dependencies and the runner configuration. Reports carry only `src:` plus 16 hex characters. A `src:` value is only comparable with another taken from the same path set, so record the set (sorted paths) in the checkpoint once and reuse that exact set for every snapshot of the key; add a path only with a new baseline. Observed in trial 2: two snapshots with different sets gave two different values for the same state. The checkpoint keeps the full snapshot (`source-snapshots`) so that resume and the changed-file diff work without the original working tree.
+
+| Case | Recorded as |
+| --- | --- |
+| A new file git does not track | `untracked` with the git blob id of its raw bytes |
+| A tracked file edited and not staged | `modified`, working blob id and the HEAD blob |
+| A file partly staged | `staged+modified`, working blob id, HEAD blob and index blob |
+| A path in the set that does not exist yet (a destination preimage) or was deleted | `absent` |
+| A dirty file outside the set | Counted in `dirty-outside-set` (count and digest only). A change in it between two snapshots triggers the external-edit rule |
+| A symlink | `symlink` with its target text, never followed. In a lease it is rejected as already required |
+| A path git ignores | Hashed as `ignored` and flagged, since git cannot see it |
+| Not a git repository | `vcs: none` and `head: null`. Identity rests on file hashes only. A child may not claim the repository is not git |
+| Equal digests | The states are identical. No per-file comparison is needed |
+| Different digests | `snapshot diff` yields the changed paths. These feed the rerun selection |
+| A report whose `source-state` is not `src:` plus at least 12 hex characters | Rejected at the structural stop gate |
+
+Hashes are over raw bytes with no newline normalization. Take a snapshot before the production lease, at join, before each verification phase and at every accepted result. Compare before relying on a prior pass. A set Main left out cannot be seen per file and appears only through `dirty-outside-set`.
+
+### Tool check before dispatch
+
+Before any dispatch that names a runner, a validation tool or a format command, Main checks mechanically that each exists in the working project without network access (`node_modules/.bin/<tool>` or `npx --no-install <tool> --version`). Record each result as `tool-check` on the handoff.
+
+| Missing tool | Action |
+| --- | --- |
+| The test runner or a framework the frozen cases need | Block before any write and report the missing capability |
+| A generic project check named in `required-validation` (type check, lint) | Remove it from the required set and record `not-run: tool missing` as a limitation. Never require what cannot run |
+| The configured format command | Record `format-normalization: not-available`, as in the format rule |
 
 ### Frozen execution round
 
@@ -98,6 +128,8 @@ Main verifies and records the strongest available level per phase for the chosen
 - L2 `workspace` uses a separate test-only workspace with instructions. Runtime enforcement is unproven.
 - L3 `instruction` uses shared files with instructions. Runtime enforcement is unproven.
 
+Apply `.agents/rules/enforcement-and-reliability.md` for per-dispatch policy, role-private handoff directories, how an isolation level is established and how rules reach a child. Derive the level from policy and audit evidence, not from a child's statement.
+
 Record level, runtime-enforced, workspace-separated, read-policy, write-scope, evidence and limitations in handoffs, phase reports and compact checkpoints. Surface actual levels and limitations in the final report. A cwd or write sandbox alone cannot prove read enforcement. Allow L2/L3 with explicit limitations. Block actual leaks, missing scope, or an unmet explicit enforcement requirement. Invalidate exposed evidence and route to review.
 
 ### Join
@@ -107,6 +139,21 @@ Record level, runtime-enforced, workspace-separated, read-policy, write-scope, e
 - For private placement Main reserves exact destinations and compares live preimages immediately before installing verified bytes without overwriting concurrent edits. Only authorized next-round replacements may replace the specified previous hash. Recheck hashes and unchanged production diff. Record any partial transfer and reconcile before proceeding. On every exit including pause or failure preserve verified evidence, mark unrecoverable work pending, release leases and remove only owned scratch resources.
 - Accept implementation for one post-change plan only after join. Keep production diff and report separate from test changes. No Jira completion here.
 
+### Format normalization
+
+Format is a mechanical normalization of an accepted branch result, not a role decision. It runs once, at join, after both branches are valid and before the post-change Test Plan and any verification. It never runs after a verify pass is recorded.
+
+| Situation | Action | Hash and evidence |
+| --- | --- | --- |
+| Authored test file or implementation fails only the project's formatter check | Main runs the project's configured formatter (`test-infrastructure.format-command`) on that exact file only | Record before and after SHA-256. The after hash replaces the frozen hash as the new freeze value. Case ids and the case count must be unchanged. Logic verification must run after this step, never reuse a pass from before it |
+| Findings are lint rules other than format (unused symbol, rule violation) | Main does not edit | Return once to the owning author as a test-only correction with the exact findings. It is separate from the one `unit-author` per owner and contract revision, and it triggers no new post-change plan. If the corrected file still fails, treat the file as `tainted` and route it to Level 3 review |
+| No formatter is configured or its command is unknown | Do nothing | Record `format-normalization: not-available` in limitations. Never guess a style or install a tool |
+| After formatting the case count or ids differ, or the file no longer parses | Stop | Mark the branch `tainted`, preserve both versions and route through the normal failure path |
+| A formatted file would be changed after a verify pass | Not allowed | The earlier pass becomes `stale` and all selected cases rerun |
+| The requested fixer changes semantics (for example a lint `--fix` of unused code or rules) | Not allowed for Main | Only the configured formatter class (such as prettier) is permitted |
+
+Run the formatter only on files inside an existing lease or an authored test file, never on frozen artifacts outside the project, config or shared files. Verify the diff touches only those files. Persist `format-normalization` on the unit checkpoint. The author is never given a shell to format its own file.
+
 ### Conditional comparison
 
 Before writes Main records the reason and scope. Skip baseline execution for ordinary features, new functions and presentation. Require it for reproducible bug fixes, confirmed regressions, preservation refactors needing comparison or explicit before/after requests within this workflow. Quick fixes retain their own rules. Reuse matching verified evidence or secure reproducible original inputs before mutation, including dirty content. Prefer a bounded reconstruction and reserve a full disposable snapshot for genuine dependency needs. Never reset the live checkout, copy secrets or share writable outputs. Block a required comparison if original inputs cannot be verified.
@@ -115,7 +162,32 @@ After join and post-change planning, for selected logic cases only, dispatch at 
 
 ## 3. Verification
 
-Run one post-change Test Plan on the accepted implementation. The conditional comparison in section 2 uses that same plan and does not change its route or add a unit type. Check the split-unit route table in AGENTS.md. For mixed work launch separate Testing Logic children for read-only frozen `logic` and writable `ui-unit` together when runner outputs, caches, source reads and leases are independent. Otherwise serialize just these checks. Use the post-change impact assessment. In round 1 always run every selected unit case. In a revision round apply the revision rerun matrix below. For expensive targets retain only demonstrably equivalent evidence, rerun uncertain targets and block if required evidence cannot be obtained. Test-only corrections rerun affected tests without another post-change plan. Pin exact test selectors, isolate coverage output and prevent automatic snapshot updates. No browser execution here. Match each assertion to the expected outcome, not merely its ID or pass count. Verify all selected cases ran and protected hashes still match. Merge evidence for the same production state. Only then persist completion and pending browser targets through Scrum Master.
+Run one post-change Test Plan on the accepted implementation. The conditional comparison in section 2 uses that same plan and does not change its route or add a unit type. Check the split-unit route 2x2 and browser decision in AGENTS.md. For mixed work launch separate Testing Logic children for read-only frozen `logic` and writable `ui-unit` together when runner outputs, caches, source reads and leases are independent. Otherwise serialize just these checks. Use the post-change impact assessment. In round 1 always run every selected unit case. In a revision round apply the revision rerun matrix below. For expensive targets retain only demonstrably equivalent evidence, rerun uncertain targets and block if required evidence cannot be obtained. Test-only corrections rerun affected tests without another post-change plan. Pin exact test selectors, isolate coverage output and prevent automatic snapshot updates. No browser execution here. Match each assertion to the expected outcome, not merely its ID or pass count. Verify all selected cases ran and protected hashes still match. Merge evidence for the same production state. Only then persist completion and pending browser targets through Scrum Master.
+
+### Per-case evidence
+
+A pinned runner command must report the identity of each executed case, using a verbose or JSON reporter. Record the reporter in `runner-metadata.command`. Derive `executed-case-ids` and statuses from that output, never from a total. A result with only a count is `unverified` and cannot satisfy a required phase. The Testing Logic `logic` handoff pins such a reporter.
+
+### Main-run verification
+
+For a frozen `logic` phase Main may run the pinned runner command itself instead of dispatching Testing Logic, but only when every condition holds: round 1 or a revision round whose rerun selection is already decided; the command is read-only and exactly the pinned one; test and production hashes match before and after; the reporter is JSON or verbose. Main extracts only `{case-id, status}` pairs and the exit code and never reads stack traces, assertion text or source.
+
+| Outcome | Action |
+| --- | --- |
+| Every selected case passes, executed ids equal the frozen ids, hashes unchanged | Main records the phase as passed with the extracted pairs and the command |
+| Any failure, timeout, missing or extra id, hash change, or an unparsable reporter | Main reads nothing further and dispatches Testing Logic `logic` (and diagnosis as usual). A Main run never counts as attribution |
+| Any selected `ui-unit` case | Not eligible. These are authored and run by Testing Logic |
+
+### Light logic path (no post-change plan)
+
+Main may record a post-change plan reuse instead of dispatching Test Plan when every condition holds mechanically: Brain's `presentation-change` and `dom-interaction-change` are false for the key; the key is a first round with no revision; the contract has 1 to 3 interfaces and the frozen cases number at most 40; the logic checkpoint is prepared with no DOM targets; the implementation report shows `contract-conformance: matched`, no deviations in either the implementation report or the agent report (a command outside the handoff's list counts as a deviation and sends the key to the full path), and no known limitations beyond the contract's unspecified list; `public-contracts` is empty or names only interface ids of the frozen contract (a new export with no consumer outside the lease is not a boundary contract, and the search below proves there is none); and a repository search for each exported symbol outside the key's lease and test files returns zero results. Record the command and the counts.
+
+| Outcome | Action |
+| --- | --- |
+| All conditions met | Record `post-plan-reuse`: route `logic`, `browser-decision: not-required` with the search command and count, unit phases `[logic]` |
+| A symbol is found elsewhere, a deviation exists, or the contract changed after freeze | Dispatch the post-change Test Plan as usual |
+| Revision round, `ui-unit`, or Brain's flags true | Not eligible |
+| The earlier plan chose a route other than `logic` | Not eligible |
 
 ### Revision rerun matrix
 

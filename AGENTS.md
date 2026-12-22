@@ -7,7 +7,7 @@ This repository is the control project for a zero-setup Codex multi-agent workfl
 Use exactly these durable sources of truth:
 
 - **Control repository:** workflow entry points, agent behavior, internal capabilities, rules, protocols, and Codex configuration.
-- **Working project documentation:** human-owned product truth at an explicit user-resolved target or the project's established documentation convention. `.docs/` remains a valid/default surface when that is the project convention.
+- **Working project documentation:** human-owned product truth at an explicit user-resolved target or the project's established documentation convention. `.docs/` remains a valid/default surface when that is the project convention. Brain resolves the project's actual `documentation-roots` during analysis. Roles forbidden from authoritative documentation are denied every resolved root (`<root>/**`), never only `.docs/`, and a missing resolution blocks authority readiness.
 - **Jira:** work state and durable execution context.
 - **Working project source:** implementation truth.
 
@@ -148,25 +148,29 @@ A form that calculates a price and displays it needs separate calculation and re
 
 Brain reports structured scope facts for dispatch eligibility. Test Plan owns test classification. Main checks phase, owner, context, evidence and allowed route, and returns inconsistent results for reconciliation. Independent planning, binding reconciliation and post-change planning have distinct inputs. Never trigger either from a working-tree diff or a test failure alone.
 
-Main must apply [.agents/rules/parallel-unit-delivery.md](.agents/rules/parallel-unit-delivery.md) for dispatch, isolation, evidence, attribution and recovery within one Coding key.
+Main must apply [.agents/rules/parallel-unit-delivery.md](.agents/rules/parallel-unit-delivery.md) for dispatch, isolation, evidence, attribution and recovery within one Coding key. Main also applies [.agents/rules/enforcement-and-reliability.md](.agents/rules/enforcement-and-reliability.md), including its transcript audit, for hard versus soft rules, per-dispatch read/write/command policy, role-private handoff directories, how an isolation level is evidenced and how rules reach a child.
 
 Use the structured scope gate in the parallel delivery rule. For proven presentation or DOM-only work freeze the approved scope and logic exemption, go directly to implementation and then run the mandatory post-change plan. Preserve the browser gate. New business logic or a public interface change stops this shortcut. For all other work apply full preflight.
 
 1. **Design and plan together (full path).** Dispatch one read-only Coding `contract` phase alongside independent Test Plan `unit-plan`. Coding owns callable interfaces. Test Plan owns scenarios and expected outcomes.
 2. **Reconcile and freeze (full path).** Test Plan maps cases to the contract in `reconcile` or confirms unchanged no-logic decision reuse. Require complete compatibility for the entire Coding key. Any gap stops both branches before writes. Brain determines correction direction through targeted revalidation. Main routes draft changes to Coding contract phase and requires full reconciliation again. Freeze compatible artifacts and bindings before production writes.
 3. **Implement and author together (full path).** Continue the finished Coding contract child by default for a separate `implement` turn under the compatibility rules alongside Testing Logic `unit-author` for new logic tests without execution. Follow project convention for direct writes or use private test-only staging when absent. Report actual isolation and limitations. Freeze tests and reconcile the two results before accepting implementation. Exemptions apply only to logic.
-4. **Plan after Coding.** Each accepted implementation result triggers exactly one post-change Test Plan (`plan`, normal runtime routing) using listed docs, actual diff, implementation report and checkpoint. Preserve frozen logic cases. Define UI unit targets from approved outcomes and the rendered interface. Use the implementation only to locate and exercise elements. Plan the separate browser targets. Require `both` when either unit type applies and `ui` only when neither applies, with reasons. Missing required DOM tooling blocks verification, never turns it into a browser-only pass.
-5. **Verify both unit types.** Dispatch selected Testing Logic phases concurrently when isolated as described in the parallel delivery rule. Resolve required baseline comparisons separately under the parallel delivery rule. Run the prepared logic cases read-only (`logic`) against the accepted result. For DOM targets, dispatch `ui-unit` after Coding to author and run component tests under an exact, separate test-only lease. Exclude frozen tests, fixtures, helpers, configuration and production files. Validate the test diff, protected hashes and per-case evidence. Require a valid pass for every selected case, with reruns for changed or uncertain inputs and explicit proof of equivalence for any reused result. No skip, empty run, changed expectation or stale pass satisfies either phase.
+4. **Plan after Coding.** Each accepted implementation result triggers exactly one post-change Test Plan (`plan`, normal runtime routing), except on the light logic path where Main records a mechanical plan reuse under the parallel delivery rule using listed docs, actual diff, implementation report and checkpoint. Preserve frozen logic cases. Define UI unit targets from approved outcomes and the rendered interface. Use the implementation only to locate and exercise elements. Decide separately, with reasons, whether browser targets are required (browser decision below), plan them when they are, and derive the route from the two decisions. Missing required DOM tooling blocks verification, never turns it into a browser-only pass.
+5. **Verify both unit types.** Dispatch selected Testing Logic phases concurrently when isolated as described in the parallel delivery rule. Resolve required baseline comparisons separately under the parallel delivery rule. Run the prepared logic cases read-only (`logic`) against the accepted result, either through Testing Logic or, when every Main-run condition in the parallel delivery rule holds and the result is green, by Main with the pinned command. For DOM targets, dispatch `ui-unit` after Coding to author and run component tests under an exact, separate test-only lease. Exclude frozen tests, fixtures, helpers, configuration and production files. Validate the test diff, protected hashes and per-case evidence. Require a valid pass for every selected case, with reruns for changed or uncertain inputs and explicit proof of equivalence for any reused result. No skip, empty run, changed expectation or stale pass satisfies either phase.
 6. **Complete and verify in the browser.** Persist the Coding result only after every required unit phase passes. Include separate evidence or reasons for each unit type and pending browser targets with owners. Aggregate browser targets into one real-browser gate per functional slice. Preserve the visual-gap gate, browser economy, explicit user waivers and Brain acceptance boundary. Generic checks cannot replace any required phase.
 
-Post-change dispatch under `split-unit` always retains pending browser targets. Validate this mapping before dispatch.
+Post-change dispatch under `split-unit` decides unit evidence and browser evidence independently. Browser targets are planned whenever required and `not-required` is a valid result only with the recorded evidence below. Validate this mapping before dispatch.
 
-| Logic checkpoint | DOM unit targets | Post-change route | Required unit phases |
-| --- | --- | --- | --- |
-| prepared | yes | `both` | `logic`, `ui-unit` |
-| prepared | no | `both` | `logic` |
-| exempt | yes | `both` | `ui-unit` |
-| exempt | no | `ui` | none |
+| Unit phases required | Browser required | Route |
+| --- | --- | --- |
+| yes (`logic`, `ui-unit` or both) | yes | `both` |
+| yes | no | `logic` (unit evidence only, including `ui-unit`) |
+| none | yes | `ui` |
+| none | no | `none`, with a reason |
+
+Unit phases follow the logic checkpoint and DOM targets: a prepared logic checkpoint requires `logic`; DOM unit targets require `ui-unit`; an exempt logic checkpoint without DOM targets requires none.
+
+Browser decision. Test Plan records `browser-decision` with `required`, a reason and the importers it found. Browser is required when any of these holds: Brain's structured `presentation-change` or `dom-interaction-change` is true for the key; the change has an importer or rendering consumer outside the new files that a user can see; presentation-only work has no DOM assertion. It may be `not-required` only when Brain's flags are false and the plan lists the searched importers as none or as covered by another Coding key's own browser targets in the same slice. Main checks this mechanically and returns a plan that omits the reason or the importer evidence, or that contradicts Brain's flags. Brain acceptance judges a `not-required` outcome. The slice dispatches one Testing UI gate only when at least one of its keys carries required browser targets.
 
 Only a frozen contract decision, a frozen direct UI scope or validated reuse can authorize implementation. A partial checkpoint cannot authorize verification. Match every deferred DOM requirement to a post-change target or an explicit reason it requires a real browser. Preserve both phases' evidence when merging reports for the same source.
 
@@ -206,6 +210,7 @@ Rules:
 ## User interaction economy
 
 - Stay inside the requested scope. Defects found outside the requested change (including pre-existing ones) are recorded as a one-line follow-up in the next durable `[RESULT]`; they are not turned into questions, revisions, or proposed fixes unless the user asks. They never block acceptance of the requested delta.
+- **Behavior gaps.** Brain lists inputs the documents leave undefined in `behavior-gaps`. Main asks about all of them in one question round before delivery: `define` (amend the document, then cases), `exclude` (add to out-of-scope) or `accept-native` (record, not tested; not allowed when the gap contradicts a rule). A `doc-gap` returned later by a specialist is routed the same way. Roles never decide a gap themselves. Brain acceptance lists any `pending` gap as a residual, never as a pass.
 - After Brain returns `accepted`, Main dispatches Scrum Master `finalize` without asking the user. Ask only when an explicit earlier user instruction conflicts with closing (for example, "keep it open until X").
 - Ask the user only for decisions that change what gets built. When the user answers with a revision request but no detail, offer concrete options once.
 - When the user narrows scope, viewports, browser mode, or verification depth, apply it to every later handoff in the session and treat it as the project default.
@@ -266,6 +271,7 @@ Main may:
 - compose bounded transient `issue-handoff` objects for durable product work using compact Jira identity, exact Jira read allowlists, and transient execution controls; compose `verification-handoff` objects for transient developer self-verification;
 - route only manifest-allowed internal capabilities justified by current evidence;
 - capture mechanical Git baseline/diff evidence and transfer verified test files unchanged under the parallel delivery rule;
+- run the pinned frozen-test command and record only case ids and statuses, or record a post-plan reuse, on the light logic path under the parallel delivery rule, never for a failure, diagnosis or attribution;
 - reserve and release transient write-scope leases;
 - reconcile specialist reports against assigned scope and required evidence;
 - supervise runtime-resource cleanup;
@@ -352,7 +358,7 @@ Internal execution must use Codex native subagent/multi-agent delegation from Ma
 - A transport error/timeout is not proof that a native spawn had no side effect.
 - Retry a delegation up to **5 total attempts** only when the prior attempt is confirmed side-effect-free.
 - Permit at most one active durable-work child for the same `execution-unit + context-version + role` dispatch identity.
-- For split-unit delivery, count author and runner limits per execution round. Reuse the independent unit-plan across draft corrections, allow one binding-only reconcile and at most one unit-author per owner and contract revision. Allow one post-change Test Plan and at most one Testing Logic child per selected phase (`logic`, `ui-unit`, conditional `baseline`) per accepted Coding result, and one Testing UI child per slice gate. Apply side-effect-safe retry rules to each phase separately.
+- For split-unit delivery, count author and runner limits per execution round. Reuse the independent unit-plan across draft corrections, allow one binding-only reconcile and at most one unit-author per owner and contract revision, plus one lint-only test correction under the format normalization rule. Allow one post-change Test Plan and at most one Testing Logic child per selected phase (`logic`, `ui-unit`, conditional `baseline`) per accepted Coding result, and one Testing UI child per slice gate. Apply side-effect-safe retry rules to each phase separately.
 - If absence cannot be proven after an ambiguous spawn result, block rather than blind-spawn a duplicate.
 - A failed spawn is not authorization for Main to execute the delegated child role itself.
 
@@ -478,7 +484,7 @@ For `new`:
 11. On failure follow the three-level attribution rule. A specialist finding alone cannot authorize a revision.
 12. When all required unit phases pass or both are justifiably omitted, Main dispatches Scrum Master `progress-sync` to persist the Coding `[RESULT]` and complete that Coding work item. If Test Plan selected UI, the `[RESULT]` must also persist the bounded pending UI verification targets and their owning Coding key so they survive pause/resume.
 13. Only after Scrum Master confirms Coding completion may Main treat that Coding dependency as satisfied and continue dependency routing.
-14. When all required durable execution units for a functional slice are complete, Main checks their durable results. Under split-unit, the required browser gate must pass; missing pending targets require reconciliation unless valid UI pass evidence already covers the current scope. Under a different user-authorized profile, no required UI targets may allow the slice to proceed toward acceptance. If pending UI targets exist, Main composes one aggregated UI `verification-handoff` and dispatches exactly one Testing UI child for the functional-slice end-to-end gate.
+14. When all required durable execution units for a functional slice are complete, Main checks their durable results. Under split-unit, a key whose plan records `browser-decision: not-required` with accepted evidence contributes no target. Required browser targets must pass in the slice gate; required targets that were not persisted require reconciliation unless valid UI pass evidence already covers the current scope. Under a different user-authorized profile, no required UI targets may allow the slice to proceed toward acceptance. If pending UI targets exist, Main composes one aggregated UI `verification-handoff` and dispatches exactly one Testing UI child for the functional-slice end-to-end gate.
 15. Testing UI returns one `test-report` covering all contributing Coding work items. On pass, Main persists the functional-slice UI verification result through Scrum Master `progress-sync`; the slice becomes acceptance-ready. Only after Brain directs a production correction for the next round, Main sends the affected Coding key(s) and evidence to Scrum Master `progress-sync`, which records `[REVISION]` and returns those same Coding work items to active/in-progress; Main then resumes Coding from those items.
 16. Main dispatches Brain for final acceptance only when all required durable execution units are complete and every required functional-slice UI gate is passed or not required.
 17. If Brain returns `revision-required` or `blocked`, Main keeps the Jira scope non-terminal and routes only the affected scope through revalidation/replan/revision.

@@ -10,7 +10,7 @@ case-checks: [] # [{case-id, C01, C02, C03, C04, C05, C06}] all required to pass
 binding-gaps: [] # unresolved => blocked, preserve original cases
 exemption-reason: null # required for unit-plan none
 deferred-dom-requirements: [] # retain through reconcile, requirement references for post-change planning
-unit-phases: [] # post-change subset of [logic, ui-unit]. Nonempty => both, empty => ui
+unit-phases: [] # post-change subset of [logic, ui-unit]. Route from the 2x2 with browser-decision: unit phases and browser => both, unit only => logic, browser only => ui, neither => none
 unit-omissions: {} # post-change reasons keyed by omitted unit phase
 plan-mode: "<initial|delta-revalidation>"
 
@@ -19,11 +19,12 @@ documents:
   project-knowledge-baseline: "<verified-baseline>"
 
 source:
-  baseline: "<pre-change-source-state>"
-  current: "<current-source-state>"
+  baseline: "src:<16 hex>" # canonical pre-change source-state
+  current: "src:<16 hex>" # canonical current source-state
   changed-files: []
 
-testing-route: "<none|logic|ui|both>"
+testing-route: "<none|logic|ui|both>" # post-change: both = unit and browser, logic = unit evidence only, ui = browser only, none needs a reason
+browser-decision: null # post-change: {required, reason, importers-searched: [], importers-found: [], covered-by-keys: []}; not-required needs reason plus importer evidence and must not contradict Brain flags
 
 verification-timing:
   logic: "<author-alongside-coding|after-coding|not-required>"

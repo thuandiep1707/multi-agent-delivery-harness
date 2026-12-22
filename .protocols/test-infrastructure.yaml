@@ -2,6 +2,7 @@ kind: test-infrastructure
 project-scope: ""
 source-identity: "" # relevant manifests, lockfile, configuration and runner environment
 capabilities: [] # [{layer, framework, command, discovery, status: ready|missing|unknown, evidence}]
+format-command: null # {command, evidence, scope} the project's configured formatter for one file (for example from lint-staged), or null when absent; never inferred
 convention: null # established path and suffix evidence or null for root tests/ fallback
 missing: []
 approval-ref: null # user or project policy covering exact changes

@@ -12,8 +12,8 @@ scope:
   coding-execution-keys: [] # one for logic; one-or-more for final UI
 
 baseline-comparison: null # baseline only, original identity and per-case observations, never candidate pass
-source-state: "<verified-phase-source-state>" # original for baseline, pre-change identity only for unit-author
-test-plan-source-state: "<source-state-covered-by-plan>"
+source-state: "src:<16 hex>" # canonical source-state of the verified phase; original for baseline, pre-change identity only for unit-author
+test-plan-source-state: "src:<16 hex>" # source-state covered by the plan
 status: "<prepared|passed|failed|blocked>" # prepared only for unit-author, never counts as passed
 
 verification-target-results:

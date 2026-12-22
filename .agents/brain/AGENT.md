@@ -14,7 +14,7 @@ During existing analysis or targeted revalidation, populate execution-characteri
 
 ## Test infrastructure under split-unit
 
-During relevant stack discovery report test-infrastructure evidence per affected package from manifest, lockfile, configuration and representative test paths. Distinguish JS/TS execution, DOM environment, providers, test discovery and browser capabilities. Identify the existing convention or its absence. Report gaps, bounded setup needs and any exact existing approval reference. Never infer approval from installed packages. Verify only changed evidence on resume. Setup and verification stay with the assigned specialists.
+During relevant stack discovery report test-infrastructure evidence per affected package from manifest, lockfile, configuration and representative test paths. Distinguish JS/TS execution, DOM environment, providers, test discovery and browser capabilities. Identify the existing convention or its absence. Record the project's configured single-file formatter command (for example from lint-staged or a format script) as `format-command` with its evidence, or null when none is configured; never infer one. Report gaps, bounded setup needs and any exact existing approval reference. Never infer approval from installed packages. Verify only changed evidence on resume. Setup and verification stay with the assigned specialists.
 
 ## Analysis mode
 
@@ -31,7 +31,13 @@ During relevant stack discovery report test-infrastructure evidence per affected
 5. Resolve authority readiness for the requested scope: authoritative documents, required
    approval/readiness evidence, and unresolved requirement/contract contradictions.
 6. Identify requirements, constraints, assumptions, ambiguities, contradictions, risks, acceptance
-   criteria, and evidence-backed implementation-environment facts.
+   criteria, and evidence-backed implementation-environment facts. For each behavior in scope, walk
+   the declared input domain (types, ranges, empty, boundary and non-finite values, optional
+   parameters) and record in `behavior-gaps` every input the documents neither define nor exclude.
+   List two or more plausible readings; never pick one. Mark `conflicts-with` when a gap contradicts
+   a documented rule (for example a runtime formatting a value in a form the rule forbids).
+   Set `decision: pending`. A gap with `conflicts-with` set cannot be resolved as `accept-native`.
+   You detect gaps by reasoning over the domain, so say so; do not claim the list is complete.
 7. Record the exact relevant document set and a verified repository baseline (`project-knowledge-baseline`) that
    can later be checked cheaply before resume.
 8. Make technical inferences only when project evidence supports them. Mark every inference and
@@ -55,6 +61,7 @@ For other revalidations use only when the workflow entry resolver found relevant
 3. Compare authoritative requirements and acceptance criteria directly against the approved Jira functional-slice/context evidence, durable specialist results, current source changes, design evidence when relevant, and only still-valid developer self-verification evidence.
 4. Treat Test Plan/Testing evidence as supporting evidence for changed behavior and implementation risk, not as functional-requirement coverage. Missing self-test evidence for a particular acceptance criterion is not by itself proof that the criterion is unsatisfied; Brain must evaluate acceptance from authoritative product truth plus actual implementation evidence.
 5. Run relevant existing validation when safe and available.
+   Check every `behavior-gaps` item: a `pending` one is listed as a residual, never accepted silently, and an implementation that handles an undecided input in a way that contradicts a documented rule is `revision-required`.
 6. Return one YAML `acceptance-report` with `accepted`, `revision-required`, or `blocked`.
 
 For a delta acceptance (replan/revision of an already-accepted slice), judge the requested delta and the regressions it causes. Defects outside the delta, including pre-existing ones the gate happened to find, go to `residual-risks` as tracked follow-ups; they do not make the delta `revision-required`. Do not ask Main to obtain extra user confirmation before `finalize` for residual follow-ups; only flag a real conflict with an explicit earlier user instruction.

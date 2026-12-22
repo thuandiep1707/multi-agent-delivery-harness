@@ -5,7 +5,8 @@ context-version: "<version>"
 contract-version: null # full path only
 scope-sha256: null # direct-ui identity instead of contract-version
 execution-round: null # failed round
-source-state: "<identity>"
+# evidence-digest: the canonical src: identity of the failing state plus the path of its preserved copy; Brain never has to guess a digest
+source-state: "src:<16 hex> # from .agents/tools/source-identity.sh, never free text"
 evidence-digest: "<reviewed evidence identity>"
 decision: "<production|test|both|case|contract|replan|repeat|blocked>"
 evidence: []

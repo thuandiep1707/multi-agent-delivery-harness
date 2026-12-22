@@ -22,7 +22,7 @@ context:
     - approved-dependency-evidence
     - <working-project>/**
   forbidden:
-    - <working-project>/.docs/**
+    - <working-project>/<documentation-roots>/**  # every root Brain resolved; .docs is only the default
     - jira-mutation
 internal-capabilities:
   - .agents/capabilities/frontend/migrate-legacy-frontend-module/CAPABILITY.md

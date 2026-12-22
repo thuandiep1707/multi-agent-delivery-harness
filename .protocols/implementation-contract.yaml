@@ -2,7 +2,7 @@ kind: implementation-contract
 coding-execution-key: "<owner>"
 context-version: "<version>"
 contract-version: "<revision>"
-source-baseline: "<pre-change identity>"
+source-baseline: "src:<16 hex>" # canonical source-state, see source-identity.sh
 status: "<ready|no-logic|blocked>"
 interfaces: # [] for no-logic
   - id: "<boundary>"

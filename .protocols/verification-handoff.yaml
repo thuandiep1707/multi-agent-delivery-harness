@@ -3,6 +3,7 @@ operation: execute # execute | diagnose (read-only override of normal phase)
 failure-context: null # {failure-id, owner, originating-phase, source-state, evidence-digest, filtered-observations}
 correction: null # next round only, Main-filtered authorization for this role and scope
 working-project: "<project-name>"
+control-root: null # absolute path of the harness checkout this dispatch reads from; children read harness files only from it
 context-version: "<version>"
 preflight: null # direct-ui | full for split-unit
 scope-sha256: null # required for direct-ui instead of a contract digest
@@ -10,6 +11,8 @@ profile: "split-unit"
 phase: "<runner-check|unit-plan|reconcile|unit-author|plan|baseline|logic|ui-unit|ui>"
 execution-round: null # assigned at freeze
 timeout-minutes: null # Main-set per phase, defaults in .agents/rules/parallel-unit-delivery.md; timeout never cancels the peer branch
+tool-check: [] # [{tool, check, result: present|missing, action}] from the pre-dispatch tool check
+format-command: null # from test-infrastructure; Main runs it at join, authors and runners never do
 runner-metadata: null # approved command, framework, aliases, dependency metadata, related-test selection command, sanitized outcomes only
 control-target: null # runner-check only: layer, selector, expected discovery, disposable paths
 test-placement: null # sanitized convention, runner-supported language and exact eligible test paths
@@ -19,6 +22,7 @@ implementation-contract: null # draft for reconcile, frozen for unit-author, bas
 frozen-digests: null # unit-author, baseline and logic, see unit-checkpoint
 placement: null # direct | test-only-cache for unit-author
 assigned-root: null # transient only, no peer paths
+forbidden-paths: [] # roles other than Test Plan and Brain: one glob per Brain documentation root (root/**) plus .docs/**. Test Plan may read only the document paths listed here under documents.relevant-documents
 isolation:
   level: null # enforced | workspace | instruction
   runtime-enforced: false
@@ -27,6 +31,11 @@ isolation:
   write-scope: []
   evidence: []
   limitations: []
+  role-private-dir: null # per-dispatch input directory, never shared with another role
+  policy-ref: null # per-dispatch default-deny policy in the host private cache, paths and commands only
+  audit-ref: null # per-dispatch hook audit log reference, read by Main only
+  transcript-audit: null # {status: clean|limitations|violations|unavailable, policy-ref, findings-count} from .agents/tools/audit-child-transcript.sh, see enforcement-and-reliability.md section 3a
+phase-instructions: null # optional bounded phase excerpt, {source-paths, digest, text}; only for a runtime that cannot read harness files, never replaces role loading
 baseline-comparison: null # {reason, original-source-id, case-ids, runner-ref} only for baseline
 unit-checkpoint: null # required for split-unit plan/baseline/logic/ui-unit, filtered per role, see unit-checkpoint.yaml
 
@@ -39,8 +48,8 @@ documents:
   project-knowledge-baseline: "<verified-baseline>"
 
 source:
-  baseline: "<pre-change-source-state>"
-  current: "<current-source-state>" # unit-plan/reconcile/unit-author: baseline only, no candidate diff or implementation evidence
+  baseline: "src:<16 hex>" # canonical pre-change source-state, see source-identity.sh
+  current: "src:<16 hex>" # canonical current source-state; unit-plan/reconcile/unit-author: baseline only, no candidate diff or implementation evidence
   changed-files: []
   diff-evidence: []
   allowed-read-paths: [] # logic: exact scoped .test.js or .test.ts only, no production diff

@@ -6,6 +6,7 @@ operation: execute # execute | diagnose (read-only override of normal phase)
 failure-context: null # {failure-id, owner, originating-phase, source-state, evidence-digest, filtered-observations}
 correction: null # next round only, Main-filtered authorization for this role and scope
 working-project: "<project-name>"
+control-root: null # absolute path of the harness checkout this dispatch reads from; children read harness files only from it
 context-version: "<version>"
 preflight: null # direct-ui | full for split-unit
 scope-sha256: null # required for direct-ui instead of a contract digest
@@ -26,7 +27,7 @@ scope:
   included: []
   excluded: []
 allowed-source-paths: []
-forbidden-paths:
+forbidden-paths: # Main fills one glob per Brain `documentation-roots` entry (root/**), plus ".docs/**" as a default. Relative to the working project, case-sensitive.
   - ".docs/**"
 dependencies:
   completed: []
@@ -38,13 +39,13 @@ execution-round: null # assigned at freeze
 contract-direction: null # Brain-approved draft correction, no independent case payload
 runner-setup: null # approved test-infrastructure subset with approval-ref and exact paths
 coding-phase: null # runner-setup | contract (read only) | implement, only for split-unit Coding
-source-baseline: null
+source-baseline: null # canonical "src:<16 hex>" source-state
 contract-version: null
 implementation-contract: null # implement only, no independent cases
 scope-evidence: null # direct-ui only, approved references, source identity and explicit characteristics
 unit-prerequisite: null # implement: frozen decision and context with scope digest (direct-ui) or contract version and digest (full)
 validation-baseline: []
-required-validation: []
+required-validation: [] # only tools that passed the tool check; missing generic checks are dropped with a recorded limitation
 required-capabilities: []
 expected-outputs: []
 resume-checkpoint:

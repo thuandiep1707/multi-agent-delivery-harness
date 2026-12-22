@@ -28,6 +28,7 @@ reason:
   capability: ""
   message: ""
 recommended-follow-up: []
+doc-gaps: [] # [{subject, input, readings: [two or more], conflicts-with: rule-id|null}] behavior not defined by the handoff. Report instead of choosing one; Main routes it to the user once
 
 # Common metadata extension: embed the mapping from .protocols/scope-usage.yaml.
 # null means missing audit metadata, never known-empty usage; business fields remain unchanged.

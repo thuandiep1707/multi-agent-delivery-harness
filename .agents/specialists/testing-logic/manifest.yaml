@@ -26,7 +26,7 @@ context:
     - existing-logic-tests # exact leased .test.js or .test.ts only
     - test-runner-configuration # sanitized metadata only for logic
   forbidden:
-    - <working-project>/.docs/**
+    - <working-project>/<documentation-roots>/**  # every root Brain resolved; .docs is only the default
     - jira-mutation
     - production-source-mutation
 internal-capabilities:

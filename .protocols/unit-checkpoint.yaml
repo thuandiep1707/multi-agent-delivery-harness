@@ -16,7 +16,8 @@ placement: null # direct | test-only-cache
 isolation-by-phase: [] # [{phase, level, runtime-enforced, workspace-separated, read-policy, write-scope, evidence, limitations}]
 baseline-comparison: null # {required, reason, original-source-id, case-ids, status, evidence-ref} separate from candidate
 transfer: [] # [{path, preimage, result-hash, verified}] no temporary paths
-source-baseline: "<recoverable pre-change source identity>"
+source-baseline: "src:<16 hex>" # canonical source-state; the full snapshot object is stored in source-snapshots below
+source-snapshots: [] # [{source-state, snapshot}] full source-identity.sh objects for baseline and each accepted state, needed for resume and for the changed-file diff
 compatibility: null # compatible required for full freeze, null for direct-ui
 failure-reviews: [] # [{failure-id, recurrence-key, round, evidence-digest, state, decision-ref, consumed-round, previous-hashes, replacement-hashes}]
 review-outcome: null # latest Brain direction if reviewed
@@ -53,4 +54,7 @@ verification: # Main merges phase reports for the same source, never discards th
   ui-unit: null # {source-state, status, executed-case-ids, files, evidence} or omission reason
 reused-evidence: [] # [{case-id, test-sha256, prior-source-state, prior-result-ref, reason}] only for revision rounds, never round 1
 rerun-selection: null # {method: related|full, changed-files-ref, runner-command, selected-case-ids, full-rerun-trigger} per revision round
+main-run: null # {command, reporter, pairs: [{case-id, status}], exit-code, hashes-before-after, result: passed|dispatched} when Main ran the frozen logic phase itself
+post-plan-reuse: null # {conditions-met, search-command, symbol-counts, route, browser-decision} when the post-change plan was skipped on the light logic path
+format-normalization: null # {command-ref, files: [{path, before-sha256, after-sha256}], case-ids-unchanged, rerun-ref, status: applied|not-needed|not-available|blocked}; formatter-only, before any verify pass, never lets a pre-format pass stand
 external-edits: [] # [{path, location, kind, detected-at, preimage, action}] location: lease|frozen-test|test-dependency|config|requirement; detected at join, pre-verify or resume
