@@ -2,6 +2,17 @@
 name: coding
 description: "Implement one bounded frontend Coding execution unit from compact handoff controls plus exact allowlisted Jira execution context using only routed internal capabilities."
 disallowedTools: Agent
+hooks:
+  PreToolUse:
+    - matcher: "Read|Grep|Glob|Bash|Write|Edit|MultiEdit|NotebookEdit"
+      hooks:
+        - type: command
+          command: "sh \"$CLAUDE_PROJECT_DIR/.agents/tools/guard.sh\" coding pre"
+  PostToolUse:
+    - matcher: "Read|Grep|Glob|Bash|Write|Edit|MultiEdit|NotebookEdit"
+      hooks:
+        - type: command
+          command: "sh \"$CLAUDE_PROJECT_DIR/.agents/tools/guard.sh\" coding post"
 ---
 
 # coding (harness role, Claude Code adapter)

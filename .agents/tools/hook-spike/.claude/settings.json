@@ -1,0 +1,6 @@
+{
+  "hooks": {
+    "SubagentStart": [{"hooks": [{"type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/hook.sh\" start"}]}],
+    "SubagentStop": [{"hooks": [{"type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/hook.sh\" stop"}]}]
+  }
+}

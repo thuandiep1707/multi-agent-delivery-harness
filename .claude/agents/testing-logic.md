@@ -2,6 +2,17 @@
 name: testing-logic
 description: "Write logic tests alongside implementation without running them and verify both unit types after joining."
 disallowedTools: Agent
+hooks:
+  PreToolUse:
+    - matcher: "Read|Grep|Glob|Bash|Write|Edit|MultiEdit|NotebookEdit"
+      hooks:
+        - type: command
+          command: "sh \"$CLAUDE_PROJECT_DIR/.agents/tools/guard.sh\" testing-logic pre"
+  PostToolUse:
+    - matcher: "Read|Grep|Glob|Bash|Write|Edit|MultiEdit|NotebookEdit"
+      hooks:
+        - type: command
+          command: "sh \"$CLAUDE_PROJECT_DIR/.agents/tools/guard.sh\" testing-logic post"
 ---
 
 # testing-logic (harness role, Claude Code adapter)

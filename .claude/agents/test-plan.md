@@ -2,6 +2,17 @@
 name: test-plan
 description: "Plan independent logic cases, reconcile callable interfaces, then plan DOM and browser checks."
 disallowedTools: Write, Edit, NotebookEdit, Agent
+hooks:
+  PreToolUse:
+    - matcher: "Read|Grep|Glob|Bash|Write|Edit|MultiEdit|NotebookEdit"
+      hooks:
+        - type: command
+          command: "sh \"$CLAUDE_PROJECT_DIR/.agents/tools/guard.sh\" test-plan pre"
+  PostToolUse:
+    - matcher: "Read|Grep|Glob|Bash|Write|Edit|MultiEdit|NotebookEdit"
+      hooks:
+        - type: command
+          command: "sh \"$CLAUDE_PROJECT_DIR/.agents/tools/guard.sh\" test-plan post"
 ---
 
 # test-plan (harness role, Claude Code adapter)

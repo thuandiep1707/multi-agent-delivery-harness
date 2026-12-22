@@ -2,6 +2,17 @@
 name: brain
 description: "Analyze project truth, detect the existing implementation environment, revalidate changed requirements, and perform final acceptance without managing execution."
 disallowedTools: Agent
+hooks:
+  PreToolUse:
+    - matcher: "Read|Grep|Glob|Bash|Write|Edit|MultiEdit|NotebookEdit"
+      hooks:
+        - type: command
+          command: "sh \"$CLAUDE_PROJECT_DIR/.agents/tools/guard.sh\" brain pre"
+  PostToolUse:
+    - matcher: "Read|Grep|Glob|Bash|Write|Edit|MultiEdit|NotebookEdit"
+      hooks:
+        - type: command
+          command: "sh \"$CLAUDE_PROJECT_DIR/.agents/tools/guard.sh\" brain post"
 ---
 
 # brain (harness role, Claude Code adapter)

@@ -1,0 +1,75 @@
+# Role and phase table for dispatch prompts and audit policies. See .agents/rules/enforcement-and-reliability.md section 3b.
+# Keep in step with each role's manifest.yaml and the policy table in that rule. Paths are relative to control-root.
+common-templates: [.protocols/agent-report.yaml, .protocols/scope-usage.yaml]
+roles:
+  brain:
+    module: .agents/brain
+    shell: limited  # none | limited
+    shell-verbs: [git, ls, grep, rg, cat, head, tail, wc, find]
+    phases:
+      analysis:
+        templates: [.protocols/analysis-package.yaml, .protocols/test-infrastructure.yaml]
+        rules: [.agents/brain/rules/context-and-authority.md, .agents/rules/environment-evidence.md, .agents/rules/working-project-instruction-boundary.md]
+      revalidation:
+        templates: [.protocols/analysis-package.yaml]
+        rules: [.agents/brain/rules/context-and-authority.md, .agents/rules/working-project-instruction-boundary.md]
+      acceptance:
+        templates: [.protocols/acceptance-report.yaml]
+        rules: [.agents/brain/rules/context-and-authority.md]
+      failure-review:
+        templates: [.protocols/failure-decision.yaml]
+        rules: [.agents/brain/rules/context-and-authority.md, .agents/rules/failure-attribution.md]
+  coding:
+    module: .agents/specialists/coding
+    shell: limited  # none | limited
+    shell-verbs: []
+    phases:
+      contract:
+        templates: [.protocols/implementation-contract.yaml]
+        rules: [.agents/rules/unit-test-scope.md, .agents/specialists/coding/rules/context-boundary.md]
+      implement:
+        templates: [.protocols/implementation-report.yaml]
+        rules: [.agents/specialists/coding/rules/context-boundary.md, .agents/rules/frontend-coding.md]
+      diagnose:
+        templates: [.protocols/failure-diagnosis.yaml]
+        rules: [.agents/specialists/coding/rules/context-boundary.md, .agents/rules/failure-attribution.md]
+  test-plan:
+    module: .agents/specialists/test-plan
+    shell: none  # none | limited
+    shell-verbs: []
+    phases:
+      unit-plan:
+        templates: [.protocols/test-plan-artifact.yaml]
+        rules: [.agents/rules/unit-test-scope.md, .agents/specialists/test-plan/rules/context-boundary.md]
+      reconcile:
+        templates: [.protocols/test-plan-artifact.yaml]
+        rules: [.agents/rules/unit-test-scope.md, .agents/specialists/test-plan/rules/context-boundary.md]
+      plan:
+        templates: [.protocols/test-plan-artifact.yaml]
+        rules: [.agents/rules/unit-test-scope.md, .agents/specialists/test-plan/rules/context-boundary.md]
+  testing-logic:
+    module: .agents/specialists/testing-logic
+    shell: none  # none | limited
+    shell-verbs: []
+    phases:
+      unit-author:
+        templates: [.protocols/test-report.yaml]
+        rules: [.agents/rules/unit-test-scope.md, .agents/rules/testing.md]
+      logic:
+        templates: [.protocols/test-report.yaml]
+        rules: [.agents/rules/unit-test-scope.md]
+        shell: limited
+        shell-verbs: [git]
+      baseline:
+        templates: [.protocols/test-report.yaml]
+        rules: [.agents/rules/unit-test-scope.md]
+        shell: limited
+        shell-verbs: [git]
+      ui-unit:
+        templates: [.protocols/test-report.yaml]
+        rules: [.agents/rules/unit-test-scope.md, .agents/rules/testing.md]
+        shell: limited
+        shell-verbs: [git]
+      diagnose:
+        templates: [.protocols/failure-diagnosis.yaml]
+        rules: [.agents/rules/failure-attribution.md]
