@@ -67,7 +67,36 @@ Stages 4 and 5 may iterate per chapter. Later stages consume upstream outputs; d
 
 ### Control-repository exception
 
-A manual about **this harness itself** reads the control repository as its source of truth but never writes into it. Its Markdown sources, assets, brand profile, and `manual.json` live in a **temporary cache** outside every repository: the runtime's session scratch folder when one exists, otherwise a new folder under the OS temp directory. Tell the user the cache path. The cache may be deleted when the session ends; keep it only if the user asks. `docx`/`pdf` still go only to the user-entered output path.
+A manual about **this harness itself** reads the control repository as its source of truth but never writes into it. Its Markdown sources, assets, brand profile, `manual.json`, shot list and capture report live in `<user-output-path>/source/`, outside every repository, exactly like a `docx`/`pdf`-only manual. Never keep them only in a session scratch or OS temp folder: those were deleted between sessions and a capture playbook and a pending document draft were lost.
+
+## Durable artifacts
+
+Everything needed to continue, rebuild, or approve later is a **durable artifact** and lives at its resolved durable location (working project for `md`, otherwise `<user-output-path>/source/`):
+
+- Markdown sources, assets (cleaned captures, diagram `.mmd` + `.png`), brand profile, `manual.json`;
+- the shot list and the capture report (current state, history, provenance);
+- any playbook or handoff given to another agent or tool to capture images (with its version and SHA-256);
+- drafts awaiting approval, including drafts produced by other workflows that the manual shows. Saving a draft durably does not approve it and does not write it into product docs.
+
+Temporary folders hold only raw, unredacted captures and intermediate renders. Before returning `ready-for-approval`, `finalized`, `blocked`, or before any cleanup:
+
+1. promote every durable artifact still in a temporary folder to its durable location;
+2. read it back, compare SHA-256, and check that every link and image path in the sources resolves;
+3. only then delete the temporary copy, and report a relocation map (old path → new path) in the package result.
+
+A handoff or report never points at a temporary path as the canonical location.
+
+## Reporting outcome
+
+Report three layers separately; never one word "xong" for all of them:
+
+| Layer | Values |
+| --- | --- |
+| Product workflow shown in the manual (when the manual drives a demo run) | pending · paused · accepted-finalized · blocked |
+| Capture | complete · complete-with-conditional-exclusions · actionable-missing · has-substitutions |
+| Document | draft · needs-clarification · ready-for-approval · finalized |
+
+Every capture report lists the total number of shots, the shots still actionable (with the exact next action, all at once), conditional shots not observed, and substitutions (replay, supplemental run, illustration).
 
 ## Boundaries
 

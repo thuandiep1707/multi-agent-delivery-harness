@@ -28,6 +28,8 @@ Propose chapters in this default order and drop the ones the product does not ne
 
 When the manual is organised in a few large parts (for example by reader need), each part is a chapter ("Chương 1 — …") whose topics are numbered sections `1.1`, `1.2` (grouped `chapters` entry in `manual/publishing`); never "Phần I" with separately numbered chapters. Cross-references say "Chương 2", "mục 1.4".
 
+Settle these conventions in the outline, once, so they are not changed after chapters exist (each late change cost a full rewrite pass): reader groups and the chapter per need; numbering (`manual/publishing`); terminology rule below; which image fidelity is acceptable (real capture only, or illustrations allowed); list of figures. Ask the user about any of them that the request does not decide.
+
 Return the outline with each chapter's template, the tasks/concepts it covers (by `manual_context` id), and the surfaces needing visuals. Do not write chapters before approval.
 
 ## 2. Page templates
@@ -36,7 +38,12 @@ Use exactly the templates in `references/page-templates.md`. Each chapter is one
 
 ## 3. Content conventions
 
-- **Language:** Vietnamese prose; keep English technical terms verbatim. On first use in a chapter, explain the term once: "functional slice (lát cắt chức năng)". Every such term must exist in the glossary. Exception, chosen per manual in the outline (`terms: glossary-only`), typically for non-developer readers such as BA: keep the English term everywhere with no inline translation or Vietnamese substitute, and explain every such term only in a final glossary chapter (`Bảng chú thích thuật ngữ`), the last chapter of the manual.
+- **Language:** Vietnamese prose; keep English technical terms verbatim.
+  - Terms every IT/BA reader already uses stay in English and are never translated or glossed: task, test, UI, gate, quality gate, session, role, scope, blocker, comment, handoff, planning, acceptance, requirement, spec, dependency, evidence, rule, browser, server, process, folder, app, cleanup, quick-fix, commit, push, repo. Write "Task 1–4", not "Việc 1–4"; "blocker", not "blocker (điều kiện chặn công việc)".
+  - Concepts specific to the product (for the harness: Main, Brain, Scrum Master, Test Plan, execution unit, functional slice, work graph, visual-gap gate, the `[RESULT]`/`[HANDOFF]`/`[BLOCKER]`/`[REVISION]` labels) get one short explanation on first use and a glossary row.
+  - The glossary holds only product-specific terms, not basic IT words.
+  - Apply the same terms to diagram labels and captions, not only to prose.
+  - Verbatim quotes of real output and text inside screenshots stay as captured.
 - **Voice:** short sentences; imperative for steps ("Mở…", "Chạy…"); address the reader as "bạn". No marketing adjectives.
 - **Formatting:** commands, file names, paths, config keys, and literal values in `backticks`. Agent roles capitalized: Main, Brain, Scrum Master. UI labels in **bold** exactly as shown on screen.
 - **Steps:** numbered list; one action per step; the expected result follows the step as a separate sentence starting "Kết quả:".
@@ -54,4 +61,6 @@ Use exactly the templates in `references/page-templates.md`. Each chapter is one
 - Each statement about behavior must trace to `manual_context` evidence.
 - A how-to page must be executable by the target reader without guessing; list prerequisites first.
 - Keep chapters under ~2,500 words; split otherwise.
+- Facts that come from a real run (counts, ids, status wording, UI labels) are written from the capture report and transcripts. Before captures exist, describe the step by its meaning and leave the specifics to fill in; never write expected numbers or literals as facts.
+- Do not write page numbers or page counts by hand in the text; refer by section number or title.
 - Write the shot-list entries for a chapter while writing it (see `manual/visual-capture`); reference images by their final path.
