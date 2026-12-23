@@ -15,6 +15,22 @@ assets-changed: []
 published: []                # built files with size
 questions: []                # needs-clarification: consolidated, content-changing questions only
 capture-assist: []           # needs-capture-assist: [{shot-id, instruction, why-agent-cannot}]
+outcome:                     # three separate layers; never one combined "done"
+  product: "<not-applicable|pending|paused|accepted-finalized|blocked>"
+  capture: "<not-applicable|complete|complete-with-conditional-exclusions|actionable-missing|has-substitutions>"
+  document: "<draft|needs-clarification|ready-for-approval|finalized>"
+capture-summary:             # counted from the shot list, not by hand
+  shots-total: 0
+  done: 0
+  actionable-missing: []     # [{shot-id, next-action}] — every one, in one list
+  conditional-not-observed: []   # [{shot-id, reason}]
+  substitutions: []          # [{shot-id, fidelity: historical-replay|supplemental-run|ai-illustration, why}]
+  unique-images: 0           # distinct files used in the manual (one file in two places counts once)
+durable-artifacts:
+  location: ""               # working project (md) or <output-path>/source/
+  promoted: []               # [{path, sha256}] verified by read-back after relocation
+  relocation-map: []         # [{from, to}]
+  temporary-remaining: []    # must be empty before ready-for-approval/finalized
 review:
   result: "<not-run|passed|findings>"
   findings: []

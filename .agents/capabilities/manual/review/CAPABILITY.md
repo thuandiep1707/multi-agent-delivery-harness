@@ -12,6 +12,8 @@ Final quality gate before `ready-for-approval`. Review the package as one unit: 
 - Every behavior statement traces to `manual_context` evidence; no invented commands, flags, menu labels, or outputs.
 - Commands and paths in the text exist in the current source.
 - Conflicts found during analysis are either resolved by the user or listed in the status chapter.
+- Counts, ids, status words and UI labels in the text match the capture report and transcripts (not the playbook or plan).
+- No image claims more than its `evidence-scope`; replays, supplemental runs and illustrations are captioned as such, never as the original moment.
 
 ### Reader
 - Each how-to page is executable by the target audience without guessing; prerequisites are listed first.
@@ -20,17 +22,25 @@ Final quality gate before `ready-for-approval`. Review the package as one unit: 
 ### Consistency
 - Each chapter follows its page template and front matter.
 - Content conventions from `manual/authoring` hold: callout types, comparison tables, figure/table captions, heading levels, term spelling.
-- Visuals follow `manual/visual-capture`: shot-list entry exists, consistent width, annotation color, naming, alt text, caption.
+- Visuals follow `manual/visual-capture`: shot-list entry exists, consistent width, annotation color, naming, alt text, caption; chat excerpts keep their composer; UI not altered.
+- Terminology follows `manual/authoring` in prose, tables, captions and diagram labels alike.
+- Section, figure and table references point at numbers that exist in the built document.
 
 ### Safety
-- No secret, token, email, personal data, private Jira key/URL, or user-name path in text or images. Inspect every image, not only the text.
+- No secret, token, email, personal data, private Jira key/URL, or user-name path in text or images. Inspect every image, not only the text; OCR or regex hits alone do not clear an image.
 - Output locations follow the workflow's output location policy: Markdown in source; `docx`/`pdf` only at the user-entered path outside every repository.
 
 ### Publishing
 - The build completed without contrast or missing-asset errors.
 - The `.docx` opens with cover, info table, table of contents, numbered figures/tables, header, and footer.
 - The `.pdf` page numbers in the table of contents are filled; fonts render (embedded or the declared fallback is reported).
-- Render at least the cover, the table of contents, and one page per template to PNG and look at them.
+- Render at least the cover, the table of contents, the list of figures, and one page per template to PNG and look at them.
+- Every table-of-contents and list-of-figures entry links to the page it names (check the PDF link targets, not only the printed numbers).
+- No page is left more than ~40% blank by a figure or table pushed to the next page, except chapter ends.
+
+### Durability
+- All durable artifacts (sources, assets, shot list, capture report, playbooks, pending drafts) are at the durable location; `durable-artifacts.temporary-remaining` is empty; links and image paths resolve after relocation.
+- The package result reports the three outcome layers and the complete `capture-summary`.
 
 ## Result
 
