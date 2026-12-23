@@ -284,3 +284,26 @@ Use recoverable content or durable references alongside digests for contract, bi
 - Never edit, replace or rebind a frozen contract or change expected outcomes within a round. Collect proposals with evidence and affected IDs. Finish independent work against the original contract. Mark impossible checks blocked without forcing incorrect code, joining mismatched results or claiming completion. Once both branches and feasible checks settle, Main sends the round summary and proposals to Brain for targeted revalidation before completion. No drift means normal verification and acceptance continue.
 - If Brain directs contract or case revision, Main starts the next preflight for the same key with a new draft version. Invalidate only affected artifacts, preserve unaffected evidence, require complete reconciliation and freeze before the next round. Re-author affected tests only from approved independent inputs under section 2. A test-only repair never triggers post-change planning. A revised production result always triggers one new post-change plan.
 - On interruption stop new dispatch per pause rules. On a branch failure preserve the independent branch if its inputs remain valid. Do not accept or close the item while a required result is missing. Track each branch separately. Preserve completed source and verified tests when safe. For unjoined tests without a recoverable artifact, record authoring as pending before cleaning scratch space. Have Scrum Master carry compact recoverable contract, cases, bindings, hashes and branch states in the existing owner checkpoint. Keep transcripts, raw handoffs, temporary paths and process state out of Jira. On resume verify approved context, identities, baseline, artifacts and current file hashes. Reuse valid results, dispatch only missing work, and reassess isolation per phase. Require runnable original source only for outstanding mandatory comparisons.
+
+## 6. Lean lane
+
+A shorter route for one pure module. It replaces the Coding `contract`, Test Plan `unit-plan` and `reconcile` dispatches and the post-change plan with mechanical steps in `.agents/tools/lean.sh`.
+
+Use it only when all of these hold: the change is one new or existing module with its test file; no UI, DOM, provider, dependency or cross-module contract; the approved document states the signature in its first rule and lists its rules in a table whose codes are `E<n>`. Otherwise use the full path.
+
+1. Brain analysis lists behavior gaps (compact answer). Main asks the user once; the answers are written into the document.
+2. `lean.sh prepare` freezes the document and builds both handoffs from its rule table and example rows, verbatim. Main writes no spec text.
+3. Dispatch Coding and Testing Logic together. Neither may read the other's file. Each answers in at most 8 lines.
+4. `lean.sh join` formats, lints, typechecks, runs the tests and checks that every rule code has a test. Main reads its one-line verdict. A failure leaves the lane: use the attribution rules on the full path.
+5. A fresh Brain child performs acceptance.
+
+What this lane gives up: there is no independent case plan frozen before authoring, and no model check that the two handoffs agree beyond the shared verbatim text, typecheck and tests. A wrong document makes code and tests wrong together.
+
+Commands, run from the control repository:
+
+```sh
+sh .agents/tools/lean.sh prepare <control-root> <out-dir> <project-root> <doc-rel> <module-rel> <test-rel>
+sh .agents/tools/lean.sh join <out-dir>
+```
+
+`prepare` builds `<out-dir>/code/prompt.txt` and `<out-dir>/test/prompt.txt`; each child is told only to read its prompt file and follow it. `<out-dir>` belongs under `<control-root>/.claude/runtime/`. The Brain gap and acceptance dispatches name the absolute project root.

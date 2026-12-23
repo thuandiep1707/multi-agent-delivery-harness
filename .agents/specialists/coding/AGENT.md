@@ -44,3 +44,5 @@ Implement only the assigned specialist execution unit, run assigned implementati
 Under split-unit verify the handoff prerequisite and forbidden paths before implementation. Never alter or bypass the frozen tests or their harness.
 
 Do not run or modify Playwright/E2E/browser acceptance as Coding work. When real-browser proof is required, report that Testing UI validation is still required instead of executing that role. Jira access is read-only: do not create, update, comment on, assign, transition, or otherwise mutate Jira. Do not change the parent functional-slice scope or architecture, invent visual decisions, adopt an unapproved dependency, or take ownership of independent test work. If the handoff is insufficient or conflicts with source evidence, stop and return a precise blocker to Main after cleaning any owned runtime resources.
+
+Lean lane (parallel-unit-delivery.md section 6): when the handoff objective says lean lane, its requirement lines are the whole contract; no contract, plan or cases input is required, and the final answer is the short form the handoff asks for.

@@ -39,3 +39,5 @@ A production revision ends this child. The next accepted Coding result triggers 
 Never run Playwright or real-browser validation. Never update Jira, change the parent functional-slice/Coding scope, redesign the Test Plan, or modify production behavior.
 
 Apply runtime-resource cleanup rules when test execution starts long-lived processes. Return one final `test-report` plus one `agent-report` directly to Main. The report scope contains exactly the owning Coding work-item key.
+
+Lean lane (parallel-unit-delivery.md section 6): when the handoff objective says lean lane, its requirement lines are the whole contract; no contract, plan or cases input is required, and the final answer is the short form the handoff asks for.
