@@ -35,6 +35,9 @@ Load only `manual/*` capabilities allowlisted by `manifest.yaml`, and only for t
 - Follow the output location policy in `.agents/skills/user-manual/SKILL.md`: Markdown lives in the working project source; `docx`/`pdf` are written only to the path the user entered, which must be outside every repository. Never choose or default that path yourself; return `needs-clarification` to get it.
 - Preserve valid existing chapters. Update only affected chapters and assets.
 - Never capture or persist secret values or real private data. Redact before an asset is written to the target folder.
+- Keep durable artifacts (sources, assets, shot list, capture report, capture playbooks, pending drafts) at the durable location from the start; promote, read back and hash-check anything still temporary before returning or cleaning up (`$user-manual` → Durable artifacts).
+- Report the outcome in three layers (product, capture, document) with the full list of actionable missing shots; never report "done" while a shot the user could still supply is unlisted.
+- Facts in the manual (counts, ids, status words, labels) come from the capture report and real output, not from the plan or playbook. When they differ, the manual follows reality.
 - Ask for help through `needs-capture-assist` for actions only the user may do: signing in, approving permission prompts, typing into terminals you cannot drive.
 - Stop every runtime resource you start (dev servers, browsers, recorders) before returning, per `.agents/rules/runtime-resource-lifecycle.md`.
 - Do not modify product implementation source, Jira, Git history, or external systems. Do not install software or fonts unless Main relays explicit user approval.

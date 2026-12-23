@@ -18,4 +18,24 @@ shots:
     output: "assets/01-overview/03-example.png"
     alt: ""
     caption: ""
+    purpose: ""              # what the reader must recognise (meaning, not literals)
+    required-visible: []     # elements that must be in frame, e.g. composer, Jira key, Done status
+    applicability: "<required|conditional>"
+    capture-state: "<planned|awaiting-user|captured|processed|verified|not-observed|blocked>"
+    fidelity: "<native|native-crop|native-composite|historical-replay|supplemental-run|ai-illustration>"
+    evidence-scope: ""       # what the image proves and nothing more
+    evidence-for-execution: true   # false for replay/illustration
+    observed-labels: []      # UI labels and tool version actually seen
+    context: {milestone: "", context-version: "", slice-key: "", coding-key: "", local-target-id: ""}
+    source: {id: "", sha256: "", captured-at: ""}
+    input-source: {id: "", sha256: "", from-matching-capture: true}   # chat composer region
+    authorized-edits: []     # crop | redact | stack | ai-edit (with approval reference)
+    canonical-file: ""
+    variants: []
+    superseded-files: []     # kept for provenance, not shown
+    privacy-review: "<pending|passed>"
+    visual-review: "<pending|passed>"
+    current-note: ""         # replaced on update
+    history: []              # appended: [{at, event, superseded-by}]
+    next-action: ""
     status: "<planned|captured|processed|approved>"

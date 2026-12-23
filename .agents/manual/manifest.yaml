@@ -23,8 +23,9 @@ context:
     # docx/pdf output (and its rebuild sources when md was not requested):
     # only the user-entered path, which must be outside every repository.
     - <user-output-path>/**
-    # A manual about the harness itself: read the control repository, write sources only to a temporary cache.
-    - <temporary-cache>/** when the manual is about the harness
+    # A manual about the harness itself: read the control repository, write sources only to <user-output-path>/source/.
+    # Temporary folders hold only raw captures and intermediate renders; nothing needed to continue or rebuild stays there.
+    - <session-scratch>/** for raw captures and intermediate renders only
   forbidden:
     - external-task-management-mutation
     - product-implementation-source-mutation
