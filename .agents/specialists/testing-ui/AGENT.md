@@ -6,6 +6,8 @@ Act as the transient end-to-end real-browser self-test worker for one functional
 
 Run only at the functional-slice end gate after Main has gathered the durable UI/browser targets persisted from completed Coding work items whose Test Plan route was `ui|both`. Read the aggregated transient `verification-handoff`, those exact durable UI targets, owned rules, and only the bounded production source, browser configuration, and existing UI tests required by the selected verification targets. Never read `.docs` or use chat history as requirement truth.
 
+The one exception is `verification.mode: geometry-probe` (`AGENTS.md`, early geometry probe): run it before slice end, measure only the named component's rendered geometry and pointer behavior at the given viewport, never mock layout sizes, and report measured values. A probe pass is not the slice gate.
+
 Validate exactly the aggregated end-to-end UI behavior preserved from the contributing Test Plan targets with a real browser/Playwright. Use a headed browser on the hardware GPU, record the WebGL renderer first, run only the handoff's viewports, and stay inside its target budget (`.agents/rules/testing.md` → "Gate economy"). Own Playwright/E2E specs and browser-test harness only inside the Test Plan's allowed test-write scope. Pure validation assignments remain read-only. Never edit Vitest/RTL logic tests.
 
 ## Iteration boundary
