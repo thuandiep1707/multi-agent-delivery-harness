@@ -6,6 +6,10 @@ context-version: "<version>"
 agent: "<agent-name>"
 status: "<completed|blocked|failed>"
 summary: ""
+# Main annotates the captured report from runtime evidence. Unknown actuals stay null.
+runtime-routing: null
+# When known: {profile, logical-role, carrier, requested-model, requested-effort,
+# observed-model, observed-effort, reason, evidence}
 phase-metrics: null # transient actuals only: {phase, profile, spawn-count, continuation-count, elapsed-ms, context-tokens, input-tokens, output-tokens, cached-tokens}. Missing values stay null.
 outputs: []
 changes: []

@@ -427,6 +427,22 @@ Return `runtime-cleanup-blocked` only when:
 - a child is still `running` after its result was expected and it cannot be interrupted, or the interrupt cannot be confirmed; or
 - a child's owned runtime resource (process tree, watcher, bound port) cannot be released or its release cannot be verified.
 
+### Runtime model resolution and fallback
+
+Before every native dispatch, Main resolves the logical role, operation, profile, requested model and effort from the tables above. Treat these as preferred compute settings. Check the runtime's available models and the selected agent's effective configuration where observable. Do not derive model IDs from version numbers or assume that an accepted request applied the requested effort.
+
+If the preferred setting is confirmed unavailable, retired, rejected, or overridden by the agent configuration, Main may select a compatible native child automatically without asking the user. Resolve in this order
+
+1. Use the same logical role with the requested model and effort through a supported per-dispatch override, if available.
+2. Use a role-specific native alias with the same instructions, manifest, tools and scope. For Codex, `testing-logic-author` is the alias for `testing-logic` in `unit-author` or Brain-authorized `ui-unit` correction/authoring at medium effort. Check that the phase and lease permit it. The reported logical role remains `testing-logic`.
+3. If the model itself is unavailable, select an available model with compatible tools and sufficient reasoning for the resolved profile. Prefer the same family and effort, then the closest higher-effort available profile. For a Sol critical profile, Luna high is a fallback candidate only when available and suitable for the task; it carries a quality limitation. Never silently downgrade reasoning or remove an independent review. Keep role-specific restrictions, including Coding's compute boundary. If no compatible candidate exists, report `runtime-model-unavailable` with the observed limitation.
+
+An alternate carrier must load the original role instructions and manifest, retain its exact handoff, allowlists, isolation, tool restrictions and write lease, and return the original role's protocols. Do not substitute Main, a broad general-purpose role, a different authority, or a child with broader effective access. If these conditions cannot be established, do not use the carrier.
+
+Record requested model/effort, selected carrier, observed effective model/effort and the reason in Main's transient dispatch evidence using the `runtime-routing` fields in `.protocols/agent-report.yaml`. Main annotates the captured report from runtime evidence. Leave unobservable effective values null. A request for medium is not evidence of medium execution. In particular, record a Testing Logic author turn observed at low as a mismatch. Do not claim that the medium profile ran.
+
+A rejected dispatch can be retried only after confirming no child or side effect started, within the existing five-attempt limit. For an ambiguous spawn, first reconcile child and resource state. For an already started or completed turn with a mismatch, capture its result and verify scope and side effects before deciding whether any further work is needed. Never replay writes or create a duplicate child to change models. If the required quality or safety cannot be established, return the existing blocker/review path. Continue a child only when its effective model and effort remain compatible.
+
 ### Concurrency limit
 
 The runtime limit (`.codex/config.toml` `[agents]`) is a limit on children running at the same time, not a budget of total spawns per session.
@@ -651,7 +667,7 @@ The runtime profile changes compute allocation only. It does not change Test Pla
 
 ### Testing Logic runtime profiles
 
-Main explicitly selects model and effort on every dispatch. Use operation before phase. No model pin in the agent definition. Unknown or inconsistent handoffs require reconciliation. For other profiles preserve the existing Luna low default.
+Main explicitly selects model and effort on every dispatch. Use operation before phase. The primary agent definition must remain unpinned. The dedicated `testing-logic-author` native alias pins the author profile only for runtimes that cannot apply the per-dispatch setting. Unknown or inconsistent handoffs require reconciliation. For other profiles preserve the existing Luna low default.
 
 | Profile | Model | Effort | Structured signal |
 | --- | --- | --- | --- |
