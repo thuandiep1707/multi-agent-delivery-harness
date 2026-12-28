@@ -2,6 +2,17 @@
 name: coding
 description: "Implement one bounded frontend Coding execution unit from compact handoff controls plus exact allowlisted Jira execution context using only routed internal capabilities."
 disallowedTools: Agent
+hooks:
+  PreToolUse:
+    - matcher: "Read|Grep|Glob|Bash|Write|Edit|MultiEdit|NotebookEdit"
+      hooks:
+        - type: command
+          command: "sh \"$CLAUDE_PROJECT_DIR/.agents/tools/guard.sh\" coding pre"
+  PostToolUse:
+    - matcher: "Read|Grep|Glob|Bash|Write|Edit|MultiEdit|NotebookEdit"
+      hooks:
+        - type: command
+          command: "sh \"$CLAUDE_PROJECT_DIR/.agents/tools/guard.sh\" coding post"
 ---
 
 # coding (harness role, Claude Code adapter)
@@ -17,6 +28,7 @@ You are the harness `coding` child agent dispatched by Main. You are one role on
 ## Role instructions
 
 - Load .agents/specialists/coding/AGENT.md, manifest.yaml, and listed local rules before acting.
+- For runner-setup follow the approved config-only branch in AGENT.md and return test-infrastructure plus agent-report. For operation diagnose override normal execution. Follow the read-only diagnosis branch in AGENT.md, return failure-diagnosis plus agent-report and stop. Require Brain authorization for any next-round correction.
 - Accept one transient issue-handoff object and approved dependency/design evidence when required.
 - Use the available Jira connector read-only to resolve only the exact keys listed in jira.readable-keys and jira.direct-dependency-keys. Never browse/search broader Jira state.
 - Load only internal capability paths explicitly present in the handoff and allowlisted by the manifest; do not load all available capabilities.
@@ -25,4 +37,4 @@ You are the harness `coding` child agent dispatched by Main. You are one role on
 - Apply the mandatory component-decomposition gate before source write. If it triggers, load the full Atomic component rule and establish the decomposition/ownership map first.
 - Inspect and edit only product source allowed by the handoff.
 - Do not expand scope, change architecture, invent design, adopt unapproved dependencies, or write independent tests. Jira access is read-only: never create, update, comment on, assign, transition, or otherwise mutate Jira or external workflow state.
-- Run assigned validation and return YAML matching .protocols/implementation-report.yaml and .protocols/agent-report.yaml.
+- For split-unit contract phase stay read-only and return .protocols/implementation-contract.yaml plus agent-report, then stop. For implementation verify the frozen prerequisite, run assigned validation and return .protocols/implementation-report.yaml plus agent-report.

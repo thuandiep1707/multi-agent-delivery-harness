@@ -25,9 +25,25 @@
 | `gpt-6.1-sol` | `opus` |
 | `gpt-6-luna` | `sonnet` |
 
-The Codex reasoning effort (`low`/`medium`/`high`) maps to the same Claude `effort` value.
+First resolve the base profile and all promotions under `AGENTS.md`. Apply the Claude-specific operation table below before dispatch. It takes precedence over the family mapping and default effort only for exact matches. Missing or uncertain eligibility keeps the base profile. Never use a cheaper model to bypass a blocker.
 
-Resulting dispatch defaults:
+### Claude operation overrides
+
+| Role | Operation or phase | Required evidence | Model | Effort |
+| --- | --- | --- | --- | --- |
+| scrum-master | resume-sync | Read-only bounded state retrieval | haiku | low |
+| scrum-master | progress-sync | Confirmed evidence and existing authorized mappings only | haiku | medium |
+| coding | implement | Routine direct-ui presentation only, no DOM interaction, logic, interface change, uncertainty, correction or stronger capability | haiku | medium |
+| test-plan | plan | Resolved test-plan-routine only | haiku | medium |
+| testing-logic | runner-check | Isolated approved control only | haiku | low |
+| testing-logic | logic | Read-only execution of frozen tests with fixed command and selectors | haiku | low |
+| brain | failure-review | Mandatory Level 3 failure arbitration in revalidation mode, including a combined failure and contract review | opus | medium |
+
+Use a fresh Brain child for failure arbitration regardless of agreement between specialists. Prefer Opus medium and apply the fallback rule when unavailable. Other Brain work, including ordinary contract revalidation and final acceptance, stays on Sonnet high. Never reuse an arbitration child for acceptance. Diagnosis, correction, setup writes, test authoring, DOM implementation and Jira finalization never select Haiku. A direct-ui scope mismatch follows the existing stop and review path, never an in-place escalation.
+
+Resolve provider support before dispatch using the runtime fallback rules in `AGENTS.md`. Use Haiku only when the deployment supports the requested effort and tools. If unsupported or unverified, use the Sonnet base profile for that operation and record the limitation. If Opus arbitration is unavailable, use a fresh Brain with Sonnet high only when it is available and suitable for independent arbitration. Record the limitation and keep the review pending if no suitable model exists. Never replay a possibly started dispatch or Jira write to change models. Record requested and observed model and effort, with unknown values left unset.
+
+### Base dispatch defaults for unmatched operations
 
 | Role / profile | `model` | `effort` |
 | --- | --- | --- |
@@ -35,15 +51,21 @@ Resulting dispatch defaults:
 | `document` | `opus` | `high` |
 | `manual` | `sonnet` | `high` |
 | `design` | `sonnet` | `medium` |
-| `testing-logic` | `sonnet` | `low` |
+| `testing-routine` (including conditional baseline comparison) | `sonnet` | `low` |
+| `testing-author` / `testing-correction` | `sonnet` | `medium` |
+| `testing-diagnosis` | `sonnet` | `high` |
+| Coding diagnosis | `sonnet` | `medium` minimum, retain `high` for complex |
 | `testing-ui` | `sonnet` | `high` |
 | `coding-routine` / `coding-reasoning` / `coding-complex` | `sonnet` | `low` / `medium` / `high` |
 | `scrum-reasoning` / `scrum-routine` / `scrum-checkpoint` | `opus` / `sonnet` / `sonnet` | `medium` / `low` / `medium` |
+| `test-plan-routine` | `sonnet` | `low` |
 | `test-plan-standard` / `test-plan-complex` / `test-plan-critical` | `sonnet` / `sonnet` / `opus` | `medium` / `high` / `medium` |
 
-Coding, Scrum Master, and Test Plan agent definitions intentionally pin no model/effort, matching the `AGENTS.md` rule that Main selects them before each dispatch. Routing triggers (which capability promotes which profile) remain exactly as defined in `AGENTS.md`.
+Brain, Coding, Scrum Master, Testing Logic and Test Plan use unpinned Claude definitions. Main chooses model and effort per dispatch. The overrides change only Claude compute allocation.
 
 `GEMINI_3_8_FLASH` in the visual-gap gate is the Stitch provider generation model, not a Claude agent model; it is unchanged.
+
+Use a non-fork child for explicit effort. Continue Coding contract → implementation via SendMessage only with unchanged model and effort, completed first turn, passed preflight and compatible scope. Otherwise dispatch a fresh child. Use the AGENTS.md direct-ui exception and dispatch budgets unchanged. Report unsupported or overridden effort as a runtime limitation, never claim measured savings without usage data.
 
 ## Child-agent lifecycle mapping
 
@@ -71,7 +93,7 @@ These map the `AGENTS.md` sections "UI gate economy", "Quick-fix lane" and "User
 - **Browser for Testing UI.** Use a headed Playwright browser launched by the Testing UI child (`channel: 'msedge'` or Chrome, `headless: false`, `--ignore-gpu-blocklist`, `--enable-gpu-rasterization`), not headless SwiftShader and not the built-in browser pane (its GPU is limited). The child records `UNMASKED_RENDERER_WEBGL` before measuring. Pass the browser mode, viewports and target budget in the `verification-handoff`.
 - **Handoffs as files.** Write long `verification-handoff` / gate instructions to a YAML file in the scratchpad and pass its path. Keep the `Agent` prompt short. Do not read gate JSON or screenshots back into Main unless a decision needs them; rely on the child's report.
 - **Failed gate evidence.** A failed or unknown-attribution gate target is a decision that needs them (`AGENTS.md` → "Failed gates: look before deciding"). Open the failed-state PNG and the last passing-state PNG of the same screen with `Read` before dispatching a revision, changing docs, or asking the user. Two images are enough; do not read the whole evidence folder.
-- **Coding child rotation.** Each completion notification reports the child's `subagent_tokens`. When a reused `coding` child reports more than about 150k, do not `SendMessage` it again: start a fresh `coding` child with a compact handoff file (`AGENTS.md` → "Context budget for a reused child"). A child at 300k+ answering a one-line request is the signal that rotation was missed.
+- **Coding child rotation.** Follow AGENTS.md context thresholds using reported context size only. Do not interpret cumulative token usage as live context. Respect the same mandatory fresh-context boundaries.
 - **Fold Jira operations.** Before an `Agent` call to `scrum-master`, check whether the mutation can ride with the next dispatch that is needed anyway (`AGENTS.md` → "Fold small Jira operations into the next checkpoint"). One `scrum-master` start costs roughly 80–150k tokens regardless of how little it writes.
 - **Background task hygiene.** When a child's completion notification says it is still "waiting on its own background work", or `ListAgents` still lists it as running after its report arrived, stop it with `TaskStop` and check for leftover processes by command line. Do not let polling loops outlive their gate.
 - **Stopped gates.** After the user stops a gate (`killed`), Main is fallback cleanup supervisor. Find the child's dev server from its PID file or command line (`npm run dev >NUL`), confirm the start time matches the gate, stop that tree only, and verify the port is free.

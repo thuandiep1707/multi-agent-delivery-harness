@@ -1,12 +1,17 @@
 name: testing-logic
 role: developer-logic-self-test
-description: Execute per-task bounded non-browser developer self-verification for one owning Coding work item after Test Plan selects logic coverage.
+description: "Write logic tests alongside implementation without running them and verify both unit types after joining."
 accepts:
   - verification-handoff
+  - implementation-contract
+  - unit-checkpoint
   - test-plan-artifact
-  - product-source
-  - test-runner-configuration
+  - product-source # UI component phase only
+  - test-runner-configuration # sanitized metadata only for logic
 produces:
+  - test-infrastructure
+  - failure-diagnosis
+  - unit-checkpoint
   - test-code-change
   - test-report
   - agent-report
@@ -14,21 +19,25 @@ produces:
 context:
   allowed:
     - transient-verification-handoff
+    - implementation-contract
+    - unit-checkpoint
     - approved-test-plan-evidence
-    - bounded-product-source
-    - existing-logic-tests
-    - test-runner-configuration
+    - bounded-product-source # ui-unit only
+    - existing-logic-tests # exact leased .test.js or .test.ts only
+    - test-runner-configuration # sanitized metadata only for logic
   forbidden:
-    - <working-project>/.docs/**
+    - <working-project>/<documentation-roots>/**  # every root Brain resolved; .docs is only the default
     - jira-mutation
     - production-source-mutation
 internal-capabilities:
   - .agents/capabilities/frontend/testing/CAPABILITY.md
 rules:
+  - .agents/rules/unit-test-scope.md
   - .agents/rules/testing.md
   - .agents/rules/runtime-resource-lifecycle.md
 capabilities:
   required:
     - workspace-read
-    - workspace-write
-    - test-runner
+  conditional:
+    - workspace-write # leased authoring or controls only
+    - test-runner # execution only, never unit-author

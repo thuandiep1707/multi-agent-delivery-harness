@@ -1,19 +1,25 @@
 kind: test-report
+isolation: null # per-phase verification-handoff.isolation shape, omit peer inputs and scratch paths
 context-version: "<version>"
-role: "<logic|ui>"
+execution-round: null
+change-proposals: [] # [{contract-id, current-version, affected-ids, reason, evidence, proposed-change}]
+role: "<logic|ui>" # logic owns ui-unit, ui owns the browser gate
+phase: "<unit-author|baseline|logic|ui-unit|ui>"
+unit-checkpoint: null # unit-author returns preparation, logic and ui-unit report their own phase for current source
 
 scope:
   functional-slice-key: "<functional-slice-key>"
   coding-execution-keys: [] # one for logic; one-or-more for final UI
 
-source-state: "<verified-current-source-state>"
-test-plan-source-state: "<source-state-covered-by-plan>"
-status: "<passed|failed|blocked>"
+baseline-comparison: null # baseline only, original identity and per-case observations, never candidate pass
+source-state: "src:<16 hex>" # canonical source-state of the verified phase; original for baseline, pre-change identity only for unit-author
+test-plan-source-state: "src:<16 hex>" # source-state covered by the plan
+status: "<prepared|passed|failed|blocked>" # prepared only for unit-author, never counts as passed
 
 verification-target-results:
   - target-id: "vt-1"
     coding-execution-key: "<origin-coding-key>"
-    status: "<passed|failed|blocked|not-run>"
+    status: "<prepared|passed|failed|blocked|not-run>"
     evidence: []
 
 changed-files: []
@@ -24,8 +30,11 @@ scenarios:
   skipped: []
 
 failure-analysis:
-  - failure: ""
-    cause: "<test-only-mismatch|production-defect|harness-environment|authority-ambiguous|unknown>"
+  - failure-id: ""
+    evidence-digest: null # Main binds the frozen bundle before diagnosis
+    source-evidence: [] # primary evidence references, attribution is advisory
+    failure: ""
+    cause: "<test-only-mismatch|case-error|contract-drift|production-defect|harness-environment|authority-ambiguous|unknown>"
     attribution: "<current-change|pre-existing|unknown>"
     affected-coding-execution-keys: []
     evidence: []

@@ -7,6 +7,7 @@ accepts:
   - product-source
   - test-runner-configuration
 produces:
+  - failure-diagnosis
   - test-code-change
   - test-report
   - agent-report
@@ -19,7 +20,7 @@ context:
     - existing-ui-tests
     - browser-configuration
   forbidden:
-    - <working-project>/.docs/**
+    - <working-project>/<documentation-roots>/**  # every root Brain resolved; .docs is only the default
     - jira-mutation
     - production-source-mutation
 internal-capabilities: []
