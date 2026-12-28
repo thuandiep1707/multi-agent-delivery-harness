@@ -1,0 +1,14 @@
+kind: failure-diagnosis
+failure-id: "<stable id>"
+coding-execution-key: "<owner>"
+context-version: "<version>"
+contract-version: null # full path only
+scope-sha256: null # direct-ui identity instead of contract-version
+execution-round: null
+source-state: "src:<16 hex> # from .agents/tools/source-identity.sh, never free text"
+evidence-digest: "<shared frozen evidence identity>"
+role: "<coding|testing-logic|testing-ui>"
+own-conformance: "<satisfied|violated|unknown>"
+observations: [] # sanitized facts and primary evidence references
+limitations: []
+# Advisory only. No correction permission.

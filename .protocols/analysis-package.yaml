@@ -3,6 +3,7 @@ analysis-mode: "<new|revalidation>"
 jira-scope-key: ""
 objective: "<objective>"
 document-context:
+  documentation-roots: [] # project-relative roots that hold authoritative product documentation, resolved by Brain from the project convention (for example .docs, .analysis, docs). Never assumed; empty means unresolved and blocks authority readiness
   relevant-documents: []
   project-knowledge-baseline: "<git-commit-or-equivalent-baseline>"
   context-version: 1
@@ -13,6 +14,17 @@ authority:
 scope:
   included: []
   excluded: []
+execution-characteristics: # per approved scope, unknown facts stay null
+  - scope-refs: []
+    context-version: null
+    source-baseline: null
+    outcome-refs: []
+    evidence-refs: []
+    presentation-change: null
+    dom-interaction-change: null
+    independent-business-logic: null
+    public-interface-change: null
+    uncertainty: null
 requirements:
   functional: []
   non-functional: []
@@ -21,6 +33,7 @@ architecture-direction:
   summary: ""
   decisions: []
   protected-boundaries: []
+test-infrastructure: null # .protocols/test-infrastructure.yaml, scoped to affected project/package
 implementation-environment:
   detected: []
   unresolved: []
@@ -34,10 +47,13 @@ assumptions:
   - statement: ""
     evidence: ""
 ambiguities: []
+behavior-gaps: [] # inputs inside the declared type domain that the documents neither define nor exclude. [{id, subject, input, readings: [two or more plausible results], conflicts-with: rule-id|null, native-behavior: "what the language/runtime does today, or null if not observed", decision: pending|define|exclude|accept-native, decided-by: user|null, doc-ref}]
 contradictions: []
 risks: []
 required-capabilities: []
 open-questions: []
+failure-review: [] # one entry per failure using .protocols/failure-decision.yaml
+contract-review: null # split-unit revalidation only: {stage: preflight|round-end, owner, contract-version, affected-ids, decision: revise-draft|retain|replan|blocked, direction, evidence}
 analysis-status: "<ready|blocked>"
 
 # Common metadata extension: embed the mapping from .protocols/scope-usage.yaml.

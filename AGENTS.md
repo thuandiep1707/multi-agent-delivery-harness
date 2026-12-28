@@ -7,7 +7,7 @@ This repository is the control project for a zero-setup Codex multi-agent workfl
 Use exactly these durable sources of truth:
 
 - **Control repository:** workflow entry points, agent behavior, internal capabilities, rules, protocols, and Codex configuration.
-- **Working project documentation:** human-owned product truth at an explicit user-resolved target or the project's established documentation convention. `.docs/` remains a valid/default surface when that is the project convention.
+- **Working project documentation:** human-owned product truth at an explicit user-resolved target or the project's established documentation convention. `.docs/` remains a valid/default surface when that is the project convention. Brain resolves the project's actual `documentation-roots` during analysis. Roles forbidden from authoritative documentation are denied every resolved root (`<root>/**`), never only `.docs/`, and a missing resolution blocks authority readiness.
 - **Jira:** work state and durable execution context.
 - **Working project source:** implementation truth.
 
@@ -131,32 +131,68 @@ Apply this gate to every frontend task and user-facing frontend workflow, includ
 
 ## Developer self-verification evidence
 
-Developer self-verification evidence is scoped to the Coding change and is not a permanent global PASS:
+### Configured frontend verification profile: split-unit
 
-- after a Coding result, Test Plan reads only the handoff-listed relevant docs plus the bounded actual source diff/current source needed to understand that change;
-- Test Plan alone decides the smallest self-test route `none|logic|ui|both` and verification scope within the user's configured verification profile;
-- Testing Logic is transient per-Coding-work-item verification; Testing UI is transient end-to-end verification at the functional-slice end gate; neither is a separate Jira work item or standalone QA workflow;
-- product acceptance remains Brain's responsibility; Test Plan does not attempt exhaustive functional-requirement coverage;
-- each accepted Coding result triggers exactly one Test Plan cycle for that Coding change;
-- Logic targets selected by `logic|both` run before that Coding work item is completed; UI targets selected by `ui|both` are persisted with the Coding `[RESULT]` and deferred to the functional-slice end gate;
-- Testing results never trigger Test Plan directly; a production defect returns through Main -> Scrum Master `progress-sync` as a durable `[REVISION]` on the affected Coding work item(s), then Coding runs again, and only the next accepted Coding result triggers the next Test Plan cycle;
-- source/diff state is verification evidence and scope-check input, not the workflow trigger for Test Plan.
+Use `split-unit` for frontend delivery (new, resume, replan and revisions). Include the profile in Coding and verification handoffs. Plan-only stops before these phases. Quick fixes and non-frontend work keep their existing boundaries. The general routes remain available under other explicitly configured profiles.
 
-### Configured frontend verification profile: UI-only
+Apply [.agents/rules/unit-test-scope.md](.agents/rules/unit-test-scope.md) to assess every changed behavior, justify omissions and retain project test files. When no project convention exists use root `tests/**/*.test.ts` or `tests/**/*.test.js`. Browser drivers remain in private scratch by default. Apply the setup, dispatch and recovery rules in the parallel delivery rule before granting any production lease.
 
-The user has explicitly configured frontend delivery to use UI-only verification. This is the current default for frontend delivery, including new work, resume, replan, and revisions, until the user changes it. It does not change verification policy for non-frontend work. The general `none|logic|ui|both` protocol remains available for a different user-authorized profile; the following constraints override broader route instructions while UI-only is active.
+Classify each assertion by what it needs to observe. A single Coding key can include both unit types.
 
-- Main includes the UI-only constraint in every relevant Coding and verification handoff. Test Plan remains responsible for the bounded verification scope and runs exactly once per accepted Coding result; its route must be `ui`. Main reconciles an incompatible route instead of dispatching Testing Logic or silently skipping UI.
-- Do not dispatch Testing Logic, generate unit/integration test code, or run unit/integration suites for this profile. Coding does not own test implementation. Testing UI may use existing browser automation or a transient real-browser driver within its bounded handoff; repository test-file changes require an explicit write-scope lease. Do not mandate build, lint, or typecheck as a substitute for UI verification. Existing explicitly required project checks remain separate from the UI gate and never count as its pass evidence.
-- Test Plan selects the smallest relevant user flows, states, interactions, expected outcomes, and owning Coding keys. Persist those bounded UI targets with the Coding `[RESULT]`; aggregate them into one Testing UI gate when the functional slice's required execution units are complete.
-- Testing UI must exercise those user flows end-to-end in an actual browser against the running application. Source review, screenshots without interaction, mocked test results, or generic quality checks do not prove this gate passed.
-- Missing browser/runtime access or other required UI setup returns a bounded blocker; it never authorizes `none`, a fabricated pass, or acceptance with required UI unverified. Missing pending targets in a UI-only slice must be reconciled before acceptance, not interpreted as permission to skip the gate.
-- A UI production defect follows Main -> Scrum Master `progress-sync` -> durable `[REVISION]` on the affected Coding key(s) -> Coding -> one Test Plan cycle for the next accepted Coding result -> the affected functional-slice Testing UI gate. Testing reports alone never trigger Test Plan.
-- On resume, reuse valid durable UI targets and results for the current scope. An earlier UI waiver or non-browser result does not satisfy newly requested UI verification; Main must reconcile the affected gate through the existing bounded handoff/Jira path. Preserve the mandatory Stitch visual-gap gate throughout this profile.
+| Unit type | Example | When Testing Logic writes it |
+| --- | --- | --- |
+| `logic-function` | Compute a discount, validate input, transform data or update state without rendering | Alongside implementation without execution after freezing independent cases and the callable interface |
+| `ui-unit` | Render a component, click a control and check its accessible name, disabled state or displayed result | After Coding, using the component and DOM with the project unit runner |
+
+A form that calculates a price and displays it needs separate calculation and rendering cases. Do not defer logic because it lives in a component file. A pure styling change without an observable DOM assertion may require browser verification alone. Testing UI still owns real-browser end-to-end verification at slice end. The `ui` route denotes that browser gate.
+
+Brain reports structured scope facts for dispatch eligibility. Test Plan owns test classification. Main checks phase, owner, context, evidence and allowed route, and returns inconsistent results for reconciliation. Independent planning, binding reconciliation and post-change planning have distinct inputs. Never trigger either from a working-tree diff or a test failure alone.
+
+Main must apply [.agents/rules/parallel-unit-delivery.md](.agents/rules/parallel-unit-delivery.md) for dispatch, isolation, evidence, attribution and recovery within one Coding key. Main also applies [.agents/rules/enforcement-and-reliability.md](.agents/rules/enforcement-and-reliability.md), including its transcript audit, for hard versus soft rules, per-dispatch read/write/command policy, role-private handoff directories, how an isolation level is evidenced and how rules reach a child.
+
+Use the structured scope gate in the parallel delivery rule. For proven presentation or DOM-only work freeze the approved scope and logic exemption, go directly to implementation and then run the mandatory post-change plan. Preserve the browser gate. New business logic or a public interface change stops this shortcut. For all other work apply full preflight.
+
+1. **Design and plan together (full path).** Dispatch one read-only Coding `contract` phase alongside independent Test Plan `unit-plan`. Coding owns callable interfaces. Test Plan owns scenarios and expected outcomes.
+2. **Reconcile and freeze (full path).** Test Plan maps cases to the contract in `reconcile` or confirms unchanged no-logic decision reuse. Require complete compatibility for the entire Coding key. Any gap stops both branches before writes. Brain determines correction direction through targeted revalidation. Main routes draft changes to Coding contract phase and requires full reconciliation again. Freeze compatible artifacts and bindings before production writes.
+3. **Implement and author together (full path).** Continue the finished Coding contract child by default for a separate `implement` turn under the compatibility rules alongside Testing Logic `unit-author` for new logic tests without execution. Follow project convention for direct writes or use private test-only staging when absent. Report actual isolation and limitations. Freeze tests and reconcile the two results before accepting implementation. Exemptions apply only to logic.
+4. **Plan after Coding.** Each accepted implementation result triggers exactly one post-change Test Plan (`plan`, normal runtime routing), except on the light logic path where Main records a mechanical plan reuse under the parallel delivery rule using listed docs, actual diff, implementation report and checkpoint. Preserve frozen logic cases. Define UI unit targets from approved outcomes and the rendered interface. Use the implementation only to locate and exercise elements. Decide separately, with reasons, whether browser targets are required (browser decision below), plan them when they are, and derive the route from the two decisions. Missing required DOM tooling blocks verification, never turns it into a browser-only pass.
+5. **Verify both unit types.** Dispatch selected Testing Logic phases concurrently when isolated as described in the parallel delivery rule. Resolve required baseline comparisons separately under the parallel delivery rule. Run the prepared logic cases read-only (`logic`) against the accepted result, either through Testing Logic or, when every Main-run condition in the parallel delivery rule holds and the result is green, by Main with the pinned command. For DOM targets, dispatch `ui-unit` after Coding to author and run component tests under an exact, separate test-only lease. Exclude frozen tests, fixtures, helpers, configuration and production files. Validate the test diff, protected hashes and per-case evidence. Require a valid pass for every selected case, with reruns for changed or uncertain inputs and explicit proof of equivalence for any reused result. No skip, empty run, changed expectation or stale pass satisfies either phase.
+6. **Complete and verify in the browser.** Persist the Coding result only after every required unit phase passes. Include separate evidence or reasons for each unit type and pending browser targets with owners. Aggregate browser targets into one real-browser gate per functional slice. Preserve the visual-gap gate, browser economy, explicit user waivers and Brain acceptance boundary. Generic checks cannot replace any required phase.
+
+Post-change dispatch under `split-unit` decides unit evidence and browser evidence independently. Browser targets are planned whenever required and `not-required` is a valid result only with the recorded evidence below. Validate this mapping before dispatch.
+
+| Unit phases required | Browser required | Route |
+| --- | --- | --- |
+| yes (`logic`, `ui-unit` or both) | yes | `both` |
+| yes | no | `logic` (unit evidence only, including `ui-unit`) |
+| none | yes | `ui` |
+| none | no | `none`, with a reason |
+
+Unit phases follow the logic checkpoint and DOM targets: a prepared logic checkpoint requires `logic`; DOM unit targets require `ui-unit`; an exempt logic checkpoint without DOM targets requires none.
+
+Browser decision. Test Plan records `browser-decision` with `required`, a reason and the importers it found. Browser is required when any of these holds: Brain's structured `presentation-change` or `dom-interaction-change` is true for the key; the change has an importer or rendering consumer outside the new files that a user can see; presentation-only work has no DOM assertion. It may be `not-required` only when Brain's flags are false and the plan lists the searched importers as none or as covered by another Coding key's own browser targets in the same slice. Main checks this mechanically and returns a plan that omits the reason or the importer evidence, or that contradicts Brain's flags. Brain acceptance judges a `not-required` outcome. The slice dispatches one Testing UI gate only when at least one of its keys carries required browser targets.
+
+Only a frozen contract decision, a frozen direct UI scope or validated reuse can authorize implementation. A partial checkpoint cannot authorize verification. Match every deferred DOM requirement to a post-change target or an explicit reason it requires a real browser. Preserve both phases' evidence when merging reports for the same source.
+
+### Revisions and recovery
+
+- For split-unit failures apply [.agents/rules/failure-attribution.md](.agents/rules/failure-attribution.md). Main checks evidence, dispatches independent read-only diagnosis when needed and always requests Brain review at round end. Only a matching Brain decision permits a correction in the next round. Diagnosis is separate from verification and never consumes a verification dispatch or triggers Test Plan.
+- A Brain-confirmed production defect from any phase goes through Scrum Master `progress-sync` as `[REVISION]` on the affected Coding keys. Reuse frozen logic cases. After revised Coding, rerun required unit checks, retaining UI tests where valid. Adapt DOM bindings only to approved interface changes. Repeat affected browser verification. Test authors, runners and planners never mutate Jira or own separate work items.
+- Freeze contracts and case expectations for an entire round. Collect change proposals until round-end Brain review. Apply authorized changes only in a later round. Follow the parallel delivery rule for independent branch recovery and versioned corrections. Keep compact evidence in `.protocols/unit-checkpoint.yaml` through Scrum Master. Preserve the existing resume and pause gates.
+
+### Early geometry probe
+
+jsdom has no layout. A unit test that mocks `offsetHeight`, `getBoundingClientRect` or another layout size proves the arithmetic only, never the rendered geometry, and Test Plan records every rendered-geometry outcome as a browser target.
+
+When a key creates or changes a component whose behavior depends on real layout (drag or pointer mapping, a slider thumb and ticks, positioned overlays, canvas or map hit areas), Main dispatches one Testing UI child with `verification.mode: geometry-probe` as soon as the accepted Coding result is reachable in a running page, and always before a second correction of that component. The probe measures only that component's geometry and pointer behavior at one configured viewport, under the same write-blocking, serving and cleanup rules as a gate. It does not replace or shrink the slice gate, is not counted as the slice's one Testing UI child, and is dispatched at most once per component per contract revision. A probe failure follows the normal failure-attribution path. If the component cannot be reached yet, record why and probe at the first point where it can.
+
+### Correction limit per component
+
+Count correction rounds per component (or module) across all keys and all sources: unit phases, probe, gate, review and user report. Findings batched into one round count once. After two correction rounds on the same component, do not dispatch a third. Main sends every finding so far to Brain for targeted revalidation of the component's design and contract. Only a matching Brain decision authorizes further work, which goes to a fresh Coding child at `coding-complex` with the full finding list, replacing the design where needed instead of patching the latest symptom. If Brain cannot name a different approach, persist a blocker.
 
 ### UI gate economy
 
-Real-browser gates are the most expensive step in delivery. These rules keep them bounded without weakening the UI-only pass criteria above.
+Real-browser gates are the most expensive step in delivery. These rules keep them bounded without weakening the browser pass criteria above.
 
 - **Target budget.** A gate verifies only (1) the behavior the user actually requested in the current delta and (2) the one or two regressions the chosen fix can directly cause (for example, raising a z-index → dialogs/menus/popovers must still paint above it). Main trims Brain's proposed gate targets to that set before the Test Plan dispatch and states the budget in the `verification-handoff` (`verification.target-budget`). Test Plan must stay inside it. Do not add i18n sweeps, lifecycle round-trips, opacity/legend/fixture checks, failure-toast checks, or other regression sweeps unless the diff touches that behavior.
 - **Viewport set.** Use only the configured viewport set (`verification.viewports`). Current user-configured default for frontend delivery: `1920x1080`, `1440x900`, `1366x768` (desktop and laptop only). Do not add mobile/tablet/other widths unless the user asks. Findings at unconfigured viewports are out of scope.
@@ -184,9 +220,12 @@ Rules:
 ## User interaction economy
 
 - Stay inside the requested scope. Defects found outside the requested change (including pre-existing ones) are recorded as a one-line follow-up in the next durable `[RESULT]`; they are not turned into questions, revisions, or proposed fixes unless the user asks. They never block acceptance of the requested delta.
+- **Behavior gaps.** Brain lists inputs the documents leave undefined in `behavior-gaps`. Main asks about all of them in one question round before delivery: `define` (amend the document, then cases), `exclude` (add to out-of-scope) or `accept-native` (record, not tested; not allowed when the gap contradicts a rule). A `doc-gap` returned later by a specialist is routed the same way. Roles never decide a gap themselves. Brain acceptance lists any `pending` gap as a residual, never as a pass.
 - After Brain returns `accepted`, Main dispatches Scrum Master `finalize` without asking the user. Ask only when an explicit earlier user instruction conflicts with closing (for example, "keep it open until X").
 - Ask the user only for decisions that change what gets built. When the user answers with a revision request but no detail, offer concrete options once.
 - When the user narrows scope, viewports, browser mode, or verification depth, apply it to every later handoff in the session and treat it as the project default.
+- **Control-affecting values are explicit decisions.** A numeric value that sets how strongly or when the product acts (input deflection, speed or rate limit, timeout, confirm window, threshold, retry count) and that the user or approved documents did not state is never approved as part of a draft's bulk defaults. Document Agent lists each one with its unit and its effect at the extreme, and Main asks about them as separate items in the question round, with the recommended value first. Put them in the example table when one exists.
+- **One question round up front.** Before the first production dispatch Main collects, in one round, everything the whole run will need from the user: open behavior gaps, control-affecting values, permission to change test-environment state the gate depends on (for example returning a simulated device to its starting state) and any download or external action the gate or design comparison will need. Record the answers in every later handoff. A permission asked for in this round covers only what was named. Ask again later only for something that could not have been known.
 - **Example table before code.** When a request defines a rule with several edge cases (how inputs map to outputs: folder structures to groups, names to matches, fallbacks, error conditions), Main writes a compact example table first: one row per case, concrete input, resulting output or error, including the ambiguous cases and the choice made for each. Main shows it to the user once and dispatches Coding only after the user confirms or corrects it; the confirmed table goes into the handoff as the acceptance examples. A later change to the rule updates the table first. This applies in every lane, including the quick-fix lane. Skip it for rules with one obvious behavior. Coding a grouping rule before its examples were agreed led to four rewrites, with flattening, renaming, and special-folder logic written and then deleted.
 
 ## Pause intent detection
@@ -243,7 +282,8 @@ Main may:
 - choose the next dependency-ready specialist execution unit;
 - compose bounded transient `issue-handoff` objects for durable product work using compact Jira identity, exact Jira read allowlists, and transient execution controls; compose `verification-handoff` objects for transient developer self-verification;
 - route only manifest-allowed internal capabilities justified by current evidence;
-- capture mechanical Git baseline/diff evidence;
+- capture mechanical Git baseline/diff evidence and transfer verified test files unchanged under the parallel delivery rule;
+- run the pinned frozen-test command and record only case ids and statuses, or record a post-plan reuse, on the light logic path under the parallel delivery rule, never for a failure, diagnosis or attribution;
 - reserve and release transient write-scope leases;
 - reconcile specialist reports against assigned scope and required evidence;
 - supervise runtime-resource cleanup;
@@ -275,7 +315,7 @@ Scrum Master returns `.protocols/jira-work-report.yaml`.
 
 ### Coding runtime profiles
 
-Coding remains one logical implementation role. Main must select its runtime model and reasoning effort before every Coding dispatch from the already-routed `issue-handoff.internal-capabilities`. The Coding agent config must not pin a model or reasoning effort that overrides this routing.
+Coding remains one logical implementation role. Main selects the base profile before every Coding dispatch from the already-routed `issue-handoff.internal-capabilities`. The Coding agent config must not pin a model or reasoning effort that overrides this routing.
 
 | Profile | Model | Reasoning effort | Capability trigger |
 | --- | --- | --- | --- |
@@ -283,7 +323,9 @@ Coding remains one logical implementation role. Main must select its runtime mod
 | `coding-reasoning` | `gpt-6-luna` | `medium` | `nextjs-state-management` or `nextjs-tanstack-query`. |
 | `coding-complex` | `gpt-6-luna` | `high` | `migrate-legacy-frontend-module` or `integrate-third-party-frontend`. |
 
-When multiple internal capabilities are routed, the strongest required profile wins. Main must not inspect additional source, parse free-form task prose, count files/acceptance criteria/dependencies, or promote merely because the Coding execution is a revision. Missing architecture, unresolved ownership, unapproved dependency/design/runtime decisions, or an execution unit that is too broad for safe implementation must return through the existing blocker/replan path rather than being compensated for with a stronger Coding profile.
+For split-unit Coding diagnosis only, apply a medium floor after capability routing. Keep high when required. Contract and implementation use the same capability policy.
+
+When multiple internal capabilities are routed, the strongest required profile wins. The only history-based promotion is the correction limit per component, which routes `coding-complex`. Main must not inspect additional source, parse free-form task prose, count files/acceptance criteria/dependencies, or promote merely because the Coding execution is a revision. Missing architecture, unresolved ownership, unapproved dependency/design/runtime decisions, or an execution unit that is too broad for safe implementation must return through the existing blocker/replan path rather than being compensated for with a stronger Coding profile.
 
 Coding runtime profiles change compute allocation only. They do not change Coding authority, Jira/source/context boundaries, validation ownership, internal-capability permissions, output protocols, or blocker behavior. Coding does not use a Sol profile; work that would require Coding to make architecture-level decisions is outside the Coding role boundary.
 
@@ -328,7 +370,7 @@ Internal execution must use Codex native subagent/multi-agent delegation from Ma
 - A transport error/timeout is not proof that a native spawn had no side effect.
 - Retry a delegation up to **5 total attempts** only when the prior attempt is confirmed side-effect-free.
 - Permit at most one active durable-work child for the same `execution-unit + context-version + role` dispatch identity.
-- For self-verification, permit exactly one Test Plan dispatch per accepted Coding result, at most one Testing Logic child for that Test Plan artifact, and at most one Testing UI child for a functional-slice end gate. Testing reports or test-file mutations never create a new Test Plan cycle.
+- For split-unit delivery, count author and runner limits per execution round. Reuse the independent unit-plan across draft corrections, allow one binding-only reconcile and at most one unit-author per owner and contract revision, plus one lint-only test correction under the format normalization rule. Allow one post-change Test Plan and at most one Testing Logic child per selected phase (`logic`, `ui-unit`, conditional `baseline`) per accepted Coding result, and one Testing UI child per slice gate, plus any early geometry probe. Apply side-effect-safe retry rules to each phase separately.
 - If absence cannot be proven after an ambiguous spawn result, block rather than blind-spawn a duplicate.
 - A failed spawn is not authorization for Main to execute the delegated child role itself.
 
@@ -385,6 +427,22 @@ Return `runtime-cleanup-blocked` only when:
 - a child is still `running` after its result was expected and it cannot be interrupted, or the interrupt cannot be confirmed; or
 - a child's owned runtime resource (process tree, watcher, bound port) cannot be released or its release cannot be verified.
 
+### Runtime model resolution and fallback
+
+Before every native dispatch, Main resolves the logical role, operation, profile, requested model and effort from the tables above. Treat these as preferred compute settings. Check the runtime's available models and the selected agent's effective configuration where observable. Do not derive model IDs from version numbers or assume that an accepted request applied the requested effort.
+
+If the preferred setting is confirmed unavailable, retired, rejected, or overridden by the agent configuration, Main may select a compatible native child automatically without asking the user. Resolve in this order
+
+1. Use the same logical role with the requested model and effort through a supported per-dispatch override, if available.
+2. Use a role-specific native alias with the same instructions, manifest, tools and scope. For Codex, `testing-logic-author` is the alias for `testing-logic` in `unit-author` or Brain-authorized `ui-unit` correction/authoring at medium effort. Check that the phase and lease permit it. The reported logical role remains `testing-logic`.
+3. If the model itself is unavailable, select an available model with compatible tools and sufficient reasoning for the resolved profile. Prefer the same family and effort, then the closest higher-effort available profile. For a Sol critical profile, Luna high is a fallback candidate only when available and suitable for the task; it carries a quality limitation. Never silently downgrade reasoning or remove an independent review. Keep role-specific restrictions, including Coding's compute boundary. If no compatible candidate exists, report `runtime-model-unavailable` with the observed limitation.
+
+An alternate carrier must load the original role instructions and manifest, retain its exact handoff, allowlists, isolation, tool restrictions and write lease, and return the original role's protocols. Do not substitute Main, a broad general-purpose role, a different authority, or a child with broader effective access. If these conditions cannot be established, do not use the carrier.
+
+Record requested model/effort, selected carrier, observed effective model/effort and the reason in Main's transient dispatch evidence using the `runtime-routing` fields in `.protocols/agent-report.yaml`. Main annotates the captured report from runtime evidence. Leave unobservable effective values null. A request for medium is not evidence of medium execution. In particular, record a Testing Logic author turn observed at low as a mismatch. Do not claim that the medium profile ran.
+
+A rejected dispatch can be retried only after confirming no child or side effect started, within the existing five-attempt limit. For an ambiguous spawn, first reconcile child and resource state. For an already started or completed turn with a mismatch, capture its result and verify scope and side effects before deciding whether any further work is needed. Never replay writes or create a duplicate child to change models. If the required quality or safety cannot be established, return the existing blocker/review path. Continue a child only when its effective model and effort remain compatible.
+
 ### Concurrency limit
 
 The runtime limit (`.codex/config.toml` `[agents]`) is a limit on children running at the same time, not a budget of total spawns per session.
@@ -394,6 +452,8 @@ The runtime limit (`.codex/config.toml` `[agents]`) is a limit on children runni
 - If the runtime itself refuses a spawn because of a thread limit, Main may continue an existing `finished` child of the same role and profile with a compact new handoff instead (subject to the context-budget rule below and the one-active-child-per-dispatch-identity rule), or wait for a `running` child to finish and retry. If neither is possible, report the runtime's refusal to the user as `runtime-capacity-exhausted`, with the runtime's own error message. This is not `runtime-cleanup-blocked`.
 
 ### Context budget for a reused child
+
+For split-unit only, apply these trial thresholds before continuing a compatible Coding child. Under 32k reported context tokens prefer reuse. From 32k to below 64k reuse if most prior evidence is still needed. From 64k to below 100k prefer fresh. At 100k or above rotate at the phase boundary. If unavailable use fresh unless documented context overlap supports reuse. Never use cumulative billed tokens as context size. The general ceiling below still applies outside this optimization.
 
 Continuing the same child keeps its knowledge of the code, but every continuation re-reads its whole context. A Coding child reused for many follow-ups in one session grew past 400k tokens, so one-line changes were paying for all of it.
 
@@ -445,15 +505,15 @@ For `new`:
 4. Scrum Master discovers the current Jira project schema, creates/reconciles the semantic work graph, performs authorized Jira mutations, and returns compact `jira-work-report`.
 5. Main retires Scrum Master and routes the smallest valid internal capabilities for dependency-ready execution units.
 6. Before dispatching a Coding work item, Main uses Scrum Master `progress-sync` when needed to move that same Jira work item from its project-valid todo/open state into the resolved active/in-progress state.
-7. Main dispatches dependency-ready specialists, respecting runtime capacity and write-scope leases.
+7. Apply the direct UI or full split-unit path and join above for one Coding key at a time. Preserve the specialist capacity and lease rules.
 8. For each returned durable-work specialist result, Main verifies assigned scope, context-version, protocol/evidence validity, source diff, runtime cleanup, and that the child is no longer running.
-9. Each accepted Coding result triggers exactly one Test Plan cycle. Main composes a bounded `verification-handoff` from the relevant docs, source diff/current source, and implementation report.
-10. Test Plan returns a route within the configured verification profile: `ui` under the current UI-only profile. Only under a different user-authorized profile may it select `none|logic|ui|both`; if Logic is selected there, Main dispatches exactly one Testing Logic child for that Coding work item.
-11. Under a profile permitting Logic, a Logic production defect returns as `test-report`; Main sends the confirmed evidence to Scrum Master `progress-sync`, which records `[REVISION]` on the same Coding work item and keeps/returns it to active/in-progress. Main then redispatches Coding, and only the next accepted Coding result starts a new Test Plan cycle. UI-only delivery skips this Logic step.
-12. When Logic passes or is not required, Main dispatches Scrum Master `progress-sync` to persist the Coding `[RESULT]` and complete that Coding work item. If Test Plan selected UI, the `[RESULT]` must also persist the bounded pending UI verification targets and their owning Coding key so they survive pause/resume.
+9. Each accepted Coding implementation result triggers exactly one post-change Test Plan cycle. Main composes a bounded `verification-handoff` from the relevant docs, source diff/current source, and implementation report.
+10. Follow the split-unit plan. Run frozen logic tests read-only when present. Write and run required DOM unit tests after Coding, even with a logic exemption.
+11. On failure follow the three-level attribution rule. A specialist finding alone cannot authorize a revision.
+12. When all required unit phases pass or both are justifiably omitted, Main dispatches Scrum Master `progress-sync` to persist the Coding `[RESULT]` and complete that Coding work item. If Test Plan selected UI, the `[RESULT]` must also persist the bounded pending UI verification targets and their owning Coding key so they survive pause/resume.
 13. Only after Scrum Master confirms Coding completion may Main treat that Coding dependency as satisfied and continue dependency routing.
-14. When all required durable execution units for a functional slice are complete, Main checks their durable results. Under UI-only, the required browser gate must pass; missing pending targets require reconciliation unless valid UI pass evidence already covers the current scope. Under a different user-authorized profile, no required UI targets may allow the slice to proceed toward acceptance. If pending UI targets exist, Main composes one aggregated UI `verification-handoff` and dispatches exactly one Testing UI child for the functional-slice end-to-end gate.
-15. Testing UI returns one `test-report` covering all contributing Coding work items. On pass, Main persists the functional-slice UI verification result through Scrum Master `progress-sync`; the slice becomes acceptance-ready. On a production defect, Main sends the affected Coding key(s) and evidence to Scrum Master `progress-sync`, which records `[REVISION]` and returns those same Coding work items to active/in-progress; Main then resumes Coding from those items.
+14. When all required durable execution units for a functional slice are complete, Main checks their durable results. Under split-unit, a key whose plan records `browser-decision: not-required` with accepted evidence contributes no target. Required browser targets must pass in the slice gate; required targets that were not persisted require reconciliation unless valid UI pass evidence already covers the current scope. Under a different user-authorized profile, no required UI targets may allow the slice to proceed toward acceptance. If pending UI targets exist, Main composes one aggregated UI `verification-handoff` and dispatches exactly one Testing UI child for the functional-slice end-to-end gate.
+15. Testing UI returns one `test-report` covering all contributing Coding work items. On pass, Main persists the functional-slice UI verification result through Scrum Master `progress-sync`; the slice becomes acceptance-ready. Only after Brain directs a production correction for the next round, Main sends the affected Coding key(s) and evidence to Scrum Master `progress-sync`, which records `[REVISION]` and returns those same Coding work items to active/in-progress; Main then resumes Coding from those items.
 16. Main dispatches Brain for final acceptance only when all required durable execution units are complete and every required functional-slice UI gate is passed or not required.
 17. If Brain returns `revision-required` or `blocked`, Main keeps the Jira scope non-terminal and routes only the affected scope through revalidation/replan/revision.
 18. If Brain returns `accepted`, Main dispatches Scrum Master `finalize` with the current acceptance report.
@@ -465,7 +525,7 @@ For `resume`:
 2. verify relevant docs/authority validity markers;
 3. dispatch Brain targeted revalidation only when those markers are stale or changed;
 4. Main chooses the next dependency-ready execution unit from confirmed Jira state;
-5. route durable work through the same Main/Scrum Master boundaries; an active Coding work item resumes from its latest durable Jira result/revision state. Test Plan runs only after Main accepts a Coding result in the resumed session, not merely because the working tree differs.
+5. route durable work through the same Main/Scrum Master boundaries; an active Coding work item resumes from its latest durable Jira result/revision state. Validate or recover the unit checkpoint before further Coding. Only an accepted Coding result triggers post-change planning.
 
 For `replan`:
 
@@ -588,21 +648,35 @@ One child agent = one configured role. Never execute another role.
 
 Main is the Orchestrator and is not represented by a child-agent module.
 
-Test Plan owns testing classification and returns exactly one route within the configured verification profile: `ui` under UI-only, or `none|logic|ui|both` under a different user-authorized profile. Main routes a valid result mechanically and never reclassifies from source or Git diff.
+Test Plan owns the phase-specific routes above. Main routes valid results mechanically and never reclassifies from source or Git diff.
 
 ### Test Plan runtime profiles
 
-Test Plan remains one logical role. Main must select its runtime model and reasoning effort before every Test Plan dispatch using only structured workflow/implementation evidence already available for the accepted Coding result. The Test Plan agent config must not pin a model or reasoning effort that overrides this routing.
+Test Plan remains one logical role. Use `test-plan-standard` for unit-plan and reconcile. The low-cost routine profile only applies to the post-change plan. Select the profile before every post-change Test Plan dispatch using only structured workflow/implementation evidence already available for the accepted Coding result. The Test Plan agent config must not pin a model or reasoning effort that overrides this routing.
 
 | Profile | Model | Reasoning effort | Promotion trigger |
 | --- | --- | --- | --- |
-| `test-plan-standard` | `gpt-6-luna` | `medium` | Default when no stronger structured signal is present. |
+| `test-plan-routine` | `gpt-6-luna` | `low` | Post-change only for confirmed direct UI with matching scope, no production revision, no deviations, limitations or changed public contracts. |
+| `test-plan-standard` | `gpt-6-luna` | `medium` | Default when routine does not apply and no stronger structured signal is present. |
 | `test-plan-complex` | `gpt-6-luna` | `high` | Confirmed production-defect revision, non-empty implementation `deviations`, or non-empty `known-limitations`. |
 | `test-plan-critical` | `gpt-6.1-sol` | `medium` | Non-empty implementation `public-contracts`, whose entries are restricted by the Coding contract to changed logical boundary contracts. |
 
-Routing is promotion-only: `standard < complex < critical`, and the strongest applicable profile wins. Main must not downgrade from missing signals, interpret free-form prose to estimate difficulty, read additional product documents/source merely to choose a profile, or treat model routing as a substitute for workflow-integrity checks. Missing/invalid required reports, context-version mismatch, out-of-scope source mutation, or another invalid Coding result must be reconciled or blocked before Test Plan routing rather than promoted to a stronger model.
+Routing is promotion-only: `routine < standard < complex < critical`, and the strongest applicable profile wins. Main must not downgrade from missing signals, interpret free-form prose to estimate difficulty, read additional product documents/source merely to choose a profile, or treat model routing as a substitute for workflow-integrity checks. Missing/invalid required reports, context-version mismatch, out-of-scope source mutation, or another invalid Coding result must be reconciled or blocked before Test Plan routing rather than promoted to a stronger model.
 
 The runtime profile changes compute allocation only. It does not change Test Plan authority, context boundaries, `none|logic|ui|both` ownership, output protocols, or Main's prohibition on reclassifying Test Plan results. Model selection is an efficiency/quality-margin policy, not a correctness dependency.
+
+### Testing Logic runtime profiles
+
+Main explicitly selects model and effort on every dispatch. Use operation before phase. The primary agent definition must remain unpinned. The dedicated `testing-logic-author` native alias pins the author profile only for runtimes that cannot apply the per-dispatch setting. Unknown or inconsistent handoffs require reconciliation. For other profiles preserve the existing Luna low default.
+
+| Profile | Model | Effort | Structured signal |
+| --- | --- | --- | --- |
+| `testing-diagnosis` | `gpt-6-luna` | high | operation diagnose, always fresh |
+| `testing-correction` | `gpt-6-luna` | medium | Brain-approved test replacement lease, unit-author or ui-unit |
+| `testing-author` | `gpt-6-luna` | medium | unit-author or ui-unit |
+| `testing-routine` | `gpt-6-luna` | low | runner-check, conditional baseline or read-only logic execution |
+
+Testing UI and Brain retain their configured high effort. Never infer a model ID from a version number. Use the Claude adapter table for Claude Code.
 
 Each child module's `manifest.yaml` is authoritative for inputs, outputs, context allowlist, rules, external/runtime capabilities, and internal-capability allowlist.
 

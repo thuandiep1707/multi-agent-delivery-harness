@@ -3,9 +3,13 @@ role: frontend-implementation-specialist
 description: Implement one bounded frontend specialist execution unit from a transient Jira-derived handoff using only the internal capabilities selected for this execution unit.
 accepts:
   - issue-handoff
+  - implementation-contract
   - design-artifact
   - product-source
 produces:
+  - test-infrastructure
+  - failure-diagnosis
+  - implementation-contract
   - source-code-change
   - implementation-report
   - agent-report
@@ -13,11 +17,12 @@ produces:
 context:
   allowed:
     - transient-issue-handoff
+    - implementation-contract
     - bounded-jira-read-context
     - approved-dependency-evidence
     - <working-project>/**
   forbidden:
-    - <working-project>/.docs/**
+    - <working-project>/<documentation-roots>/**  # every root Brain resolved; .docs is only the default
     - jira-mutation
 internal-capabilities:
   - .agents/capabilities/frontend/migrate-legacy-frontend-module/CAPABILITY.md
@@ -26,6 +31,7 @@ internal-capabilities:
   - .agents/capabilities/frontend/nextjs-tanstack-query/CAPABILITY.md
   - .agents/capabilities/frontend/shadcn/CAPABILITY.md
 rules:
+  - .agents/rules/unit-test-scope.md
   - .agents/specialists/coding/rules/context-boundary.md
   - .agents/specialists/coding/rules/component-decomposition-gate.md
   - .agents/rules/frontend-coding.md
@@ -33,5 +39,5 @@ rules:
 capabilities:
   required:
     - workspace-read
-    - workspace-write
+    - workspace-write # implementation only, contract phase has no write lease
     - jira-read

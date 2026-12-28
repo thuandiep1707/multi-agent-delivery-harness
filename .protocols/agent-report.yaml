@@ -1,10 +1,16 @@
 kind: agent-report
+isolation: null # per-phase verification-handoff.isolation shape, omit peer inputs and scratch paths
 # For transient verification roles, this is the parent Coding Jira execution key.
 jira-execution-key: "<execution-unit-key>"
 context-version: "<version>"
 agent: "<agent-name>"
 status: "<completed|blocked|failed>"
 summary: ""
+# Main annotates the captured report from runtime evidence. Unknown actuals stay null.
+runtime-routing: null
+# When known: {profile, logical-role, carrier, requested-model, requested-effort,
+# observed-model, observed-effort, reason, evidence}
+phase-metrics: null # transient actuals only: {phase, profile, spawn-count, continuation-count, elapsed-ms, context-tokens, input-tokens, output-tokens, cached-tokens}. Missing values stay null.
 outputs: []
 changes: []
 validation:
@@ -26,6 +32,7 @@ reason:
   capability: ""
   message: ""
 recommended-follow-up: []
+doc-gaps: [] # [{subject, input, readings: [two or more], conflicts-with: rule-id|null}] behavior not defined by the handoff. Report instead of choosing one; Main routes it to the user once
 
 # Common metadata extension: embed the mapping from .protocols/scope-usage.yaml.
 # null means missing audit metadata, never known-empty usage; business fields remain unchanged.

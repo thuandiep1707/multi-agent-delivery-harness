@@ -1,13 +1,17 @@
 ---
 name: plan-frontend-testing
-description: Plan the smallest developer self-verification scope for one Coding change from bounded relevant product docs, the actual source diff/current source, implementation evidence, and prior verification evidence. Use only for Test Plan; do not write or execute tests.
+description: Plan pre-change unit cases from approved requirements and post-change verification from bounded implementation evidence. Use only for Test Plan; do not write or execute tests.
 ---
 
 # Plan Frontend Testing
 
 ## Purpose
 
-Plan developer self-verification for the current implementation change.
+For `unit-plan`, follow the pre-change phase in the Test Plan module. Return only non-DOM unit cases grounded in requirements without access to the proposed contract (`logic`) or a justified presentation exemption (`none`). Stop before the post-change instructions below.
+
+For `reconcile`, bind the independent cases to the callable contract without revising their meaning. Return the preserved plan with bindings or explicit gaps and stop.
+
+For split-unit `plan`, keep `test-write-scope.logic` empty. Include `logic` for frozen cases and `ui-unit` for component interactions or rendered state. Give only `ui-unit` a separate component test lease. Include deferred DOM requirements even when logic was exempt. Select `both` for any nonempty `unit-phases`, otherwise `ui`. Always retain the separate browser gate. Apply the broader route choices below only under other authorized profiles.
 
 This capability does not define a standalone tester/QA workflow. It does not attempt exhaustive functional-requirement testing and does not replace Brain final acceptance.
 
@@ -33,7 +37,7 @@ Choose exactly one route:
 - `none`: no additional Logic/UI self-test is justified for the current Coding change;
 - `logic`: unit/component/integration self-test is required after this Coding result;
 - `ui`: real-browser UI self-test is required at the functional-slice end gate;
-- `both`: run Logic after this Coding result and retain UI/browser targets for the functional-slice end gate.
+- `both`: run the selected non-browser phases after this Coding result and retain UI/browser targets for the functional-slice end gate.
 
 Test Plan alone owns this classification. Main and Scrum Master must not reinterpret it. Timing is fixed by the harness: Logic is per Coding result; UI is end-to-end at the functional-slice end gate.
 

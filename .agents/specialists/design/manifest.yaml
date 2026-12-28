@@ -12,7 +12,7 @@ context:
     - bounded-jira-read-context
     - design-provider-state
   forbidden:
-    - <working-project>/.docs/**
+    - <working-project>/<documentation-roots>/**  # every root Brain resolved; .docs is only the default
     - <working-project>/source-mutation
     - jira-mutation
 internal-capabilities:

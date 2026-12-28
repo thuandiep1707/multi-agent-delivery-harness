@@ -55,9 +55,11 @@ NEW/REPLAN
 -> Scrum Master planning/replan
 -> close Scrum Master
 -> Main routes dependency-ready durable execution units
--> Design/Coding execution + Main reconciliation
--> after Coding change: transient Test Plan from relevant docs + actual source diff
--> transient Testing Logic/UI only when selected
+-> Design when required
+-> freeze direct-ui scope when proven, otherwise run parallel contract design and unit-plan then reconcile and freeze
+-> Coding alongside logic test authoring without execution when applicable, then join
+-> post-change Test Plan from relevant docs, unit checkpoint and actual source diff
+-> run frozen logic tests and author and run DOM unit tests when required, then browser verification at slice end
 -> production defect returns to the same Coding work item
 -> Scrum Master progress-sync only when durable Coding result/blocker/revision persistence is required
 -> Brain acceptance

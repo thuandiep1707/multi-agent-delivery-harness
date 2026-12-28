@@ -1,0 +1,23 @@
+kind: implementation-contract
+coding-execution-key: "<owner>"
+context-version: "<version>"
+contract-version: "<revision>"
+source-baseline: "src:<16 hex>" # canonical source-state, see source-identity.sh
+status: "<ready|no-logic|blocked>"
+interfaces: # [] for no-logic
+  - id: "<boundary>"
+    requirement-refs: []
+    module: "<project-relative path>"
+    export: "<symbol>"
+    export-type: "<named|default>"
+    types: {} # reachable custom shapes only
+    dependencies: [] # required public setup and substitutable external inputs
+    effects: [] # observable side effects and events
+    lifecycle: null # initial state, providers and cleanup when needed
+    kind: "<function|hook|store|other>"
+    parameters: [] # ordered name, type, unit, optionality
+    returns: {} # type, meaning and unit
+    execution: "<sync|async>"
+    errors: []
+    source: "<existing|proposed>"
+reason: null
