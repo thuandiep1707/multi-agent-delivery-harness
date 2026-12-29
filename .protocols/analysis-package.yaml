@@ -25,6 +25,8 @@ execution-characteristics: # per approved scope, unknown facts stay null
     independent-business-logic: null
     public-interface-change: null
     uncertainty: null
+    logic-risk: null # high | standard, null means full preflight
+    logic-risk-reason: null
 requirements:
   functional: []
   non-functional: []

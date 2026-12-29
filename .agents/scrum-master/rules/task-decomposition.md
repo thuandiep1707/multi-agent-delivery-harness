@@ -39,6 +39,8 @@ Do not split primarily by file, component, hook, API helper, or technical layer.
 
 Only execution units are executable by specialists. For each functional slice create only the execution units actually required by evidence.
 
+Plan two or three Coding execution units per functional slice (`AGENTS.md` slice economy). Do not give each layer or module its own unit; when more are needed, record why on the slice.
+
 Do not create empty or fake execution units merely to make every functional slice have the same shape. When a specialist category is unnecessary, omit it and record the reason on the functional slice when that reason would otherwise be ambiguous.
 
 Test Plan, Testing Logic, and Testing UI are transient developer self-verification roles in the frontend delivery workflow. Do not create separate Jira work items for those roles. Their verification evidence belongs to the owning Coding work item and is coordinated transiently by Main.

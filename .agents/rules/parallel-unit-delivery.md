@@ -1,6 +1,6 @@
 # Parallel code and unit tests for one Coding key
 
-Main applies this rule only in split-unit delivery. Keep one active Coding child at most. No cross-key scheduling, new role, Jira item or global concurrency change. Start independent branches with fresh native children without inherited chat context. Use the planned Coding continuation below for implementation. Reserve capacity for both and send both handoffs before waiting for results. Handle either completion order. On dispatch failure reconcile actual child state before retrying. Preserve valid work and report unavailable prerequisites without pretending the pair ran.
+Main applies this rule only in split-unit delivery. Keep one active Coding child per key, and more than one key only as `AGENTS.md` slice economy allows. No new role, Jira item or global concurrency change. Start independent branches with fresh native children without inherited chat context. Use the planned Coding continuation below for implementation. Reserve capacity for both and send both handoffs before waiting for results. Handle either completion order. On dispatch failure reconcile actual child state before retrying. Preserve valid work and report unavailable prerequisites without pretending the pair ran.
 
 ## 0. Scope, setup and dispatch economy
 
@@ -20,6 +20,7 @@ Count each spawn or continuation once. These targets exclude shared Brain, Jira,
 | --- | --- | --- | --- | --- |
 | presentation | none | implement | plan | 2 |
 | ui-behavior | none | implement | plan, ui-unit | 3 |
+| standard-risk logic (test-after) | none | implement | plan, unit-author, logic | 4 (3 with Main-run), plus ui-unit |
 | logic | contract, unit-plan, reconcile | implement, unit-author | plan, logic | 7 (5 on the light logic path: no post-change plan, Main-run verification when green) |
 | mixed | contract, unit-plan, reconcile | implement, unit-author | plan, logic, ui-unit | 8 |
 
@@ -41,7 +42,9 @@ Main records the no-logic reason, immutable scope, source identity, context, out
 
 **Escape.** Coding stops before any unapproved logic or interface write. If a mismatch appears later, withhold completion and invalidate the direct exemption. Preserve edits and the original baseline. Send the gap to Brain at the round boundary, then run full preflight on corrected scope before further production writes. Recover original scope, identities and independent inputs before authoring. Require runnable original source only for required comparisons. Never use candidate code to supply independent expected outcomes.
 
-**Full path.** Apply sections 1a and 2 to logic, mixed and uncertain scopes. Only skip redundant steps for still-valid frozen artifacts with identical owner, authorized scope, baseline and version. Preserve the preflight stop rule on every gap.
+**Test-after path.** For keys that `AGENTS.md` slice economy classes as `logic-risk: standard` with known `public-interface-change: false` and `uncertainty: false`. Freeze the approved scope, outcome references and digest as for direct UI, with `preflight: test-after` and the logic checkpoint pending. Coding implements from the approved outcomes and reports the callable bindings. The post-change Test Plan derives each expected outcome from the documents and examples, never from the implementation, and uses the diff only to bind cases to callables. Freeze those cases, dispatch Testing Logic `unit-author`, then run `logic`. The authoring role still reads no production source. A failure goes through attribution as usual. If Coding or Test Plan finds a changed public boundary or a high-risk condition, stop and use full preflight.
+
+**Full path.** Apply sections 1a and 2 to `logic-risk: high`, changed boundaries and uncertain scopes. Only skip redundant steps for still-valid frozen artifacts with identical owner, authorized scope, baseline and version. Preserve the preflight stop rule on every gap.
 
 ### Context and child economy
 
@@ -253,7 +256,7 @@ Main compares source identity at three points only: join, before verification an
 
 ### Checkpoint milestones
 
-An abrupt interruption leaves no chance to write a handoff, so two milestones are persisted while work runs. Both ride on a `progress-sync` Main already needs, such as the one that moves the owner to active before the production round, or the one that persists completion. They never add a Scrum Master dispatch of their own. Persist the freeze milestone before granting either lease. Persist the join milestone with the next sync, no later than completion. If an interruption comes before the join milestone was persisted, resume from the freeze milestone and verify on-disk work by hash.
+An abrupt interruption leaves no chance to write a handoff, so two milestones are persisted while work runs. Both ride on a `progress-sync` Main already needs, such as the one that moves the owner to active before the production round, or the one that persists completion. They never add a Scrum Master dispatch of their own. Persist the freeze milestone with the next sync that happens anyway; until then an interrupted key restarts its preflight. Persist the join milestone with the next sync, no later than completion. If an interruption comes before the join milestone was persisted, resume from the freeze milestone and verify on-disk work by hash.
 
 | Milestone | Persist on the owner checkpoint |
 | --- | --- |
@@ -276,7 +279,7 @@ On resume read the owner checkpoint, then compare it with current source before 
 | Failure review pending | Keep the review pending. Dispatch no correction. |
 | Source changed while offline | Apply the external-edits table. |
 
-Use recoverable content or durable references alongside digests for contract, binding list, original cases, phase results and pending authorizations. For resumed writes verify ownership and source preimages including staged, unstaged and untracked files. Reuse a completed branch only when all relevant inputs and its result still match. Block if required original identities, independent inputs or mandatory comparison inputs are missing. No new local workflow state. No new cross-key scheduling.
+Use recoverable content or durable references alongside digests for contract, binding list, original cases, phase results and pending authorizations. For resumed writes verify ownership and source preimages including staged, unstaged and untracked files. Reuse a completed branch only when all relevant inputs and its result still match. Block if required original identities, independent inputs or mandatory comparison inputs are missing. No new local workflow state.
 
 ## 5. Attribution and recovery
 

@@ -6,6 +6,8 @@ Apply `.agents/rules/unit-test-scope.md`. Record behavior assessments, distinct 
 
 ## Split-unit phases
 
+For test-after, the only planning phase is `plan`: require the matching scope digest, derive every logic case from documents and examples, bind it to the actual callable, and never take an expected value from the code.
+
 For direct-ui, the only planning phase is `plan`. Independently assess the actual diff against approved scope and outcomes. Require the matching scope digest and exempt logic checkpoint, without a fabricated contract. Record each omission reason. Select browser only for static presentation or DOM unit plus browser for interactions. If unexpected business logic or a changed public boundary appears, return blocked for full preflight after Brain review. Never derive expectations from the implementation.
 
 - `unit-plan` runs alongside read-only Coding contract design. Use only listed docs, approved examples and sanitized runner metadata. No production source or proposed interface. Specify independent non-DOM cases with stable IDs, concrete inputs, expected outcomes and requirement references. Select `logic` with `author-alongside-coding` or justified `none`. Record DOM requirements separately. Use the supplied convention or root tests/ fallback from unit-test-scope.md. Propose exact paths during reconcile and post-change planning.

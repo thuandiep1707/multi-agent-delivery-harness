@@ -10,7 +10,7 @@ For new frontend analysis, use `.agents/capabilities/common/discover-project-sta
 
 ## Scope evidence for split-unit
 
-During existing analysis or targeted revalidation, populate execution-characteristics per bounded scope from approved outcomes and source evidence already needed. Provide explicit booleans only when supported. Use null for missing facts and flag ambiguity, mixed ownership or uncertain impact. Examples include static spacing (presentation), toggling a panel (DOM), validation (logic), or calculation with rendered feedback (mixed). Do not infer absence of business behavior from file names alone. Do not select test routes or design implementation. No extra Brain pass merely to obtain an optimization.
+During existing analysis or targeted revalidation, populate execution-characteristics per bounded scope from approved outcomes and source evidence already needed. Provide explicit booleans only when supported. Set `logic-risk` to `high` or `standard` as `AGENTS.md` slice economy defines it, with a reason. Use null for missing facts and flag ambiguity, mixed ownership or uncertain impact. Examples include static spacing (presentation), toggling a panel (DOM), validation (logic), or calculation with rendered feedback (mixed). Do not infer absence of business behavior from file names alone. Do not select test routes or design implementation. No extra Brain pass merely to obtain an optimization.
 
 ## Test infrastructure under split-unit
 

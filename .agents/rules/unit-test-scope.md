@@ -21,6 +21,8 @@ For new independent business logic prefer a callable boundary when consistent wi
 
 Use only requirements, approved examples, defined boundaries and errors, directly affected regressions or confirmed relevant historical defects. Select a minimal representative per distinct outcome and the relevant sides of specified boundaries. Merge redundant inputs. Never invent handling for unspecified nulls, types, rounding or errors. Escalate material ambiguity. Reconciliation can discover gaps but cannot rewrite independent outcomes. After freeze, use round-end review for changes.
 
+Size the set to the documents, not to the input space. Every case cites one documented rule or acceptance criterion. Default to one case per rule, plus only the boundary sides the document specifies. Do not enumerate combinations or parameterize beyond the listed representatives, and write one test per case. A key needing more than two cases for one rule, or more than 30 cases in total, states the reason in the plan; Main returns a plan that omits it.
+
 ## Project files
 
 Keep both unit types in working project source. Reuse established paths and naming when compatible with the role's read policy. Existing file reuse requires matching behavior and scope. If no convention exists use repository-root `tests/**/*.test.ts` or `tests/**/*.test.js`. Mirror the project-relative module hierarchy below `tests/`, dropping a leading `src/`. Preserve package directories. Use the project runner's supported TS or JS language. A TSX or JSX component can use a non-JSX rendering API in a .ts or .js test. Example for a mixed module:

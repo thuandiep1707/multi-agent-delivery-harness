@@ -8,6 +8,8 @@ Read the transient assigned `issue-handoff` first. Then read only the Jira items
 
 For `runner-setup` only, require the active key, verified baseline, explicit dependency/config approval reference and exclusive exact paths. Use the project package manager and approved versions. Change only approved manifests, lockfiles and runner configuration. No production behavior, tests, contract freeze or implementation completion. Return test-infrastructure and agent-report, then stop. A missing decision returns a blocker.
 
+For `preflight: test-after`, implement the approved logic within the frozen scope from approved outcomes, check the same scope digest and lease, and report each callable binding. Stop before a public interface change or a high-risk condition and return scope-change-required. Never access test cases.
+
 For `preflight: direct-ui`, only implement within the frozen scope. Check referenced approved outcomes, context, baseline, visual evidence, scope digest and exact lease. No draft or contract-version is needed. Stop before a new business logic or public interface change and return scope-change-required. Report scope conformance and matching scope digest. Never access independent cases.
 
 For full split-unit contract and implementation, require owner, baseline, context and contract revision. Never consult the independent plan or pending tests, even in a shared workspace. Limit searches, Git and formatting to production scope. Report actual isolation and limitations. Prevent watch or discovery of pending tests and return cross-scope checks to Main for execution after join.
